@@ -37,18 +37,47 @@
     update();
   });
 
-  // Ürün kategori filtresi
+  // Ürün filtresi: tür (kedi/köpek) + kategori
   var grid = document.querySelector("[data-product-grid]");
   if (grid) {
-    document.querySelectorAll("[data-filter]").forEach(function (chip) {
+    var state = { tur: "all", cat: "all" };
+    var countEl = document.querySelector("[data-result-count]");
+    var emptyEl = document.querySelector("[data-empty]");
+    function setActive(attr, val) {
+      document.querySelectorAll("[" + attr + "]").forEach(function (c) {
+        var on = c.getAttribute(attr) === val;
+        c.classList.toggle("is-active", on);
+        c.setAttribute("aria-pressed", String(on));
+      });
+    }
+    function apply() {
+      var n = 0;
+      grid.querySelectorAll("[data-cat]").forEach(function (item) {
+        var okTur = state.tur === "all" || (" " + item.getAttribute("data-species") + " ").indexOf(" " + state.tur + " ") > -1;
+        var okCat = state.cat === "all" || item.getAttribute("data-cat") === state.cat;
+        item.hidden = !(okTur && okCat);
+        if (!item.hidden) n++;
+      });
+      if (countEl) countEl.textContent = n + " ürün gösteriliyor";
+      if (emptyEl) emptyEl.classList.toggle("hidden", n > 0);
+    }
+    document.querySelectorAll("[data-tur]").forEach(function (chip) {
       chip.addEventListener("click", function () {
-        var f = chip.getAttribute("data-filter");
-        document.querySelectorAll("[data-filter]").forEach(function (c) { c.classList.toggle("is-active", c === chip); });
-        grid.querySelectorAll("[data-cat]").forEach(function (item) {
-          item.hidden = !(f === "all" || item.getAttribute("data-cat") === f);
-        });
+        state.tur = chip.getAttribute("data-tur");
+        setActive("data-tur", state.tur);
+        history.replaceState(null, "", state.tur === "all" ? location.pathname : "#" + state.tur);
+        apply();
       });
     });
+    document.querySelectorAll("[data-filter]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        state.cat = chip.getAttribute("data-filter");
+        setActive("data-filter", state.cat);
+        apply();
+      });
+    });
+    var h = location.hash.replace("#", "");
+    if (h === "kedi" || h === "kopek") { state.tur = h; setActive("data-tur", h); apply(); }
   }
 
   // Yıl

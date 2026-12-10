@@ -61,6 +61,10 @@ body { font-feature-settings: "ss01"; }
 .chip { display: inline-flex; align-items: center; padding: .5rem 1rem; border-radius: 999px; border: 1px solid #c7e5d3; background: #fff; color: #33463f; font-weight: 500; font-size: .9rem; cursor: pointer; transition: all .15s; }
 .chip:hover { border-color: #1b7f6a; color: #0a3d33; }
 .chip.is-active { background: #0f5c4d; border-color: #0f5c4d; color: #fff; }
+.chip { gap: .4rem; }
+.chip-n { font-size: .75rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; background: #e2f1e8; color: #0f5c4d; }
+.chip.is-active .chip-n { background: rgba(255,255,255,.2); color: #fff; }
+.filter-label { min-width: 4.5rem; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #61736c; }
 
 .spec { background: #fff; border: 1px solid #e2f1e8; border-radius: .9rem; padding: .7rem .85rem; }
 .spec dt { font-size: .75rem; color: #61736c; }

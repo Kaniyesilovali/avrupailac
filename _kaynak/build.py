@@ -229,6 +229,8 @@ def img_file(p):
 I = {
  "wa": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="{c}"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.9.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.52A11.33 11.33 0 0 0 12.04.65C5.76.65.65 5.76.65 12.04c0 2.01.52 3.97 1.52 5.7L.55 23.65l6.04-1.58a11.37 11.37 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg>',
  "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+ "cat": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M12 5c.67 0 1.35.09 2 .26 1.78-2 5.03-2.84 6.42-2.26 1.4.58-.42 7-.42 7 .57 1.07 1 2.24 1 3.44C21 17.9 16.97 21 12 21s-9-3-9-7.56c0-1.25.5-2.4 1-3.44 0 0-1.89-6.42-.5-7 1.39-.58 4.72.23 6.5 2.23A9.04 9.04 0 0 1 12 5Z"/><path d="M8 14v.5M16 14v.5M11.25 16.25h1.5L12 17l-.75-.75Z"/></svg>',
+ "dog": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M11.25 16.25h1.5L12 17z"/><path d="M16 14v.5M8 14v.5"/><path d="M4.42 11.25A6 6 0 0 0 4 13.5C4 17.64 7.58 21 12 21s8-3.36 8-7.5a6 6 0 0 0-.42-2.25"/><path d="M8.5 7.5c-1.6-.4-3.4-1.4-4.5-3C3 7 2 9 3.5 11.5c.9 1.5 2.6 1.3 3.5.5"/><path d="M15.5 7.5c1.6-.4 3.4-1.4 4.5-3 1 2.5 2 4.5.5 7-.9 1.5-2.6 1.3-3.5.5"/><path d="M8.5 7.5A7 7 0 0 1 12 6.5a7 7 0 0 1 3.5 1"/></svg>',
  "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M20 6 9 17l-5-5"/></svg>',
  "shield": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
  "truck": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
@@ -247,7 +249,7 @@ NAV = [("index.html", "Ana Sayfa"), ("urunler.html", "Ürünler"),
        ("sss.html", "Sıkça Sorulan Sorular"), ("hakkimizda.html", "Hakkımızda"), ("iletisim.html", "İletişim")]
 
 ORG = {
-    "@type": ["Organization", "Store"], "@id": SITE + "/#org", "name": BRAND, "legalName": "Animare Veteriner Kliniği", "url": SITE + "/",
+    "@type": ["Organization", "PetStore"], "@id": SITE + "/#org", "name": BRAND, "legalName": "Animare Veteriner Kliniği", "url": SITE + "/",
     "logo": SITE + "/assets/img/logo.svg", "image": SITE + "/assets/img/og-image.svg",
     "email": EMAIL, "telephone": PHONE,
     "address": {"@type": "PostalAddress", "streetAddress": "ŞHT Hüseyin Amca Cad. Mar 101 Dük: 1", "addressLocality": "Gönyeli", "addressRegion": "Lefkoşa, KKTC", "addressCountry": "CY"},
@@ -514,12 +516,22 @@ def build_home():
          body, [faq_schema(faq_preview)], active="index.html")
 
 
+def species_keys(p):
+    t = p["species"].lower()
+    return [k for k, w in (("kedi", "kedi"), ("kopek", "köpek")) if w in t]
+
+
 def build_products():
     r = ""
     cats = list(dict.fromkeys(p["cat"] for p in PRODUCTS))
-    filters = '<button type="button" class="chip is-active" data-filter="all">Tümü</button>' + "".join(
-        f'<button type="button" class="chip" data-filter="{c}">{c}</button>' for c in cats)
-    cards = "".join(f'<div data-cat="{p["cat"]}" class="flex">{product_card(p, r)}</div>' for p in PRODUCTS)
+    sp = {x["slug"]: species_keys(x) for x in PRODUCTS}
+    n_cat = sum("kedi" in v for v in sp.values()); n_dog = sum("kopek" in v for v in sp.values())
+    tur_filters = (f'<button type="button" class="chip is-active" data-tur="all" aria-pressed="true">Tümü <span class="chip-n">{len(PRODUCTS)}</span></button>'
+                   f'<button type="button" class="chip" data-tur="kedi" aria-pressed="false">{icon("cat", "w-4 h-4")} Kedi <span class="chip-n">{n_cat}</span></button>'
+                   f'<button type="button" class="chip" data-tur="kopek" aria-pressed="false">{icon("dog", "w-4 h-4")} Köpek <span class="chip-n">{n_dog}</span></button>')
+    filters = '<button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Tüm kategoriler</button>' + "".join(
+        f'<button type="button" class="chip" data-filter="{c}" aria-pressed="false">{c}</button>' for c in cats)
+    cards = "".join(f'<div data-cat="{p["cat"]}" data-species="{" ".join(sp[p["slug"]])}" class="flex">{product_card(p, r)}</div>' for p in PRODUCTS)
     item_list = {"@type": "ItemList", "name": "Ürünler", "itemListElement": [
         {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/urun/{p['slug']}.html", "name": p["name"]} for i, p in enumerate(PRODUCTS)]}
     body = f"""
@@ -527,8 +539,13 @@ def build_products():
 <section class="mx-auto max-w-6xl px-4 pt-6">
   <h1 class="font-display text-4xl sm:text-5xl text-forest-900">Ürünler</h1>
   <p class="mt-4 text-lg text-ink-700 max-w-2xl">Köpek ve kediler için veteriner ilaçlarımızı inceleyin. Fiyat ve stok bilgisi için ürün kartındaki <strong>WhatsApp</strong> butonuna tıklamanız yeterli.</p>
-  <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Kategori filtresi">{filters}</div>
-  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-product-grid>{cards}</div>
+  <div class="mt-8 space-y-4">
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Hayvan türü filtresi"><span class="filter-label">Tür</span>{tur_filters}</div>
+    <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Kategori filtresi"><span class="filter-label">Kategori</span>{filters}</div>
+  </div>
+  <p class="mt-6 text-sm text-ink-500" aria-live="polite" data-result-count>{len(PRODUCTS)} ürün gösteriliyor</p>
+  <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-product-grid>{cards}</div>
+  <p class="mt-4 hidden rounded-2xl border border-mint-200 bg-white p-6 text-ink-700" data-empty>Bu tür ve kategori için ürün bulunamadı. Aradığınız ürün için <a href="https://wa.me/{WA}" class="text-forest-700 underline underline-offset-4">WhatsApp'tan bize yazın</a>.</p>
 </section>
 {cta_band(r)}
 """
@@ -836,6 +853,10 @@ body { font-feature-settings: "ss01"; }
 .chip { display: inline-flex; align-items: center; padding: .5rem 1rem; border-radius: 999px; border: 1px solid #c7e5d3; background: #fff; color: #33463f; font-weight: 500; font-size: .9rem; cursor: pointer; transition: all .15s; }
 .chip:hover { border-color: #1b7f6a; color: #0a3d33; }
 .chip.is-active { background: #0f5c4d; border-color: #0f5c4d; color: #fff; }
+.chip { gap: .4rem; }
+.chip-n { font-size: .75rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; background: #e2f1e8; color: #0f5c4d; }
+.chip.is-active .chip-n { background: rgba(255,255,255,.2); color: #fff; }
+.filter-label { min-width: 4.5rem; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #61736c; }
 
 .spec { background: #fff; border: 1px solid #e2f1e8; border-radius: .9rem; padding: .7rem .85rem; }
 .spec dt { font-size: .75rem; color: #61736c; }
@@ -919,18 +940,47 @@ JS = r"""/* Avrupa İlaç – menü, WhatsApp sipariş bağlantıları, filtre *
     update();
   });
 
-  // Ürün kategori filtresi
+  // Ürün filtresi: tür (kedi/köpek) + kategori
   var grid = document.querySelector("[data-product-grid]");
   if (grid) {
-    document.querySelectorAll("[data-filter]").forEach(function (chip) {
+    var state = { tur: "all", cat: "all" };
+    var countEl = document.querySelector("[data-result-count]");
+    var emptyEl = document.querySelector("[data-empty]");
+    function setActive(attr, val) {
+      document.querySelectorAll("[" + attr + "]").forEach(function (c) {
+        var on = c.getAttribute(attr) === val;
+        c.classList.toggle("is-active", on);
+        c.setAttribute("aria-pressed", String(on));
+      });
+    }
+    function apply() {
+      var n = 0;
+      grid.querySelectorAll("[data-cat]").forEach(function (item) {
+        var okTur = state.tur === "all" || (" " + item.getAttribute("data-species") + " ").indexOf(" " + state.tur + " ") > -1;
+        var okCat = state.cat === "all" || item.getAttribute("data-cat") === state.cat;
+        item.hidden = !(okTur && okCat);
+        if (!item.hidden) n++;
+      });
+      if (countEl) countEl.textContent = n + " ürün gösteriliyor";
+      if (emptyEl) emptyEl.classList.toggle("hidden", n > 0);
+    }
+    document.querySelectorAll("[data-tur]").forEach(function (chip) {
       chip.addEventListener("click", function () {
-        var f = chip.getAttribute("data-filter");
-        document.querySelectorAll("[data-filter]").forEach(function (c) { c.classList.toggle("is-active", c === chip); });
-        grid.querySelectorAll("[data-cat]").forEach(function (item) {
-          item.hidden = !(f === "all" || item.getAttribute("data-cat") === f);
-        });
+        state.tur = chip.getAttribute("data-tur");
+        setActive("data-tur", state.tur);
+        history.replaceState(null, "", state.tur === "all" ? location.pathname : "#" + state.tur);
+        apply();
       });
     });
+    document.querySelectorAll("[data-filter]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        state.cat = chip.getAttribute("data-filter");
+        setActive("data-filter", state.cat);
+        apply();
+      });
+    });
+    var h = location.hash.replace("#", "");
+    if (h === "kedi" || h === "kopek") { state.tur = h; setActive("data-tur", h); apply(); }
   }
 
   // Yıl
