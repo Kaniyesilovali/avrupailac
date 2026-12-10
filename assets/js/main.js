@@ -79,7 +79,8 @@
       chip.addEventListener("click", function () {
         state.tur = chip.getAttribute("data-tur");
         setActive("data-tur", state.tur);
-        history.replaceState(null, "", state.tur === "all" ? location.pathname : "#" + state.tur);
+        var url = state.tur === "all" ? location.pathname : "#" + state.tur;
+        if (location.hash.replace("#", "") !== (state.tur === "all" ? "" : state.tur)) history.pushState(null, "", url);
         apply();
       });
     });
@@ -90,8 +91,15 @@
         apply();
       });
     });
-    var h = location.hash.replace("#", "");
-    if (h === "kedi" || h === "kopek") { state.tur = h; setActive("data-tur", h); apply(); }
+    // Adres çubuğundaki #kedi / #kopek ile senkron (açılış, elle değiştirme, geri/ileri)
+    function fromHash() {
+      var h = location.hash.replace("#", "");
+      state.tur = (h === "kedi" || h === "kopek") ? h : "all";
+      setActive("data-tur", state.tur);
+      apply();
+    }
+    window.addEventListener("hashchange", fromHash);
+    if (location.hash) fromHash();
   }
 
   // Yıl
