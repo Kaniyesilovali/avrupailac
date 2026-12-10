@@ -50,10 +50,24 @@
         c.setAttribute("aria-pressed", String(on));
       });
     }
+    function turOk(item) {
+      return state.tur === "all" || (" " + item.getAttribute("data-species") + " ").indexOf(" " + state.tur + " ") > -1;
+    }
+    // Seçili türde ürünü olmayan kategori butonlarını gizle
+    function syncCats() {
+      var has = {};
+      grid.querySelectorAll("[data-cat]").forEach(function (item) { if (turOk(item)) has[item.getAttribute("data-cat")] = true; });
+      document.querySelectorAll("[data-filter]").forEach(function (c) {
+        var f = c.getAttribute("data-filter");
+        c.hidden = f !== "all" && !has[f];
+      });
+      if (state.cat !== "all" && !has[state.cat]) { state.cat = "all"; setActive("data-filter", "all"); }
+    }
     function apply() {
       var n = 0;
+      syncCats();
       grid.querySelectorAll("[data-cat]").forEach(function (item) {
-        var okTur = state.tur === "all" || (" " + item.getAttribute("data-species") + " ").indexOf(" " + state.tur + " ") > -1;
+        var okTur = turOk(item);
         var okCat = state.cat === "all" || item.getAttribute("data-cat") === state.cat;
         item.hidden = !(okTur && okCat);
         if (!item.hidden) n++;
