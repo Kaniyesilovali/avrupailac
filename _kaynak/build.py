@@ -1,0 +1,1048 @@
+# -*- coding: utf-8 -*-
+"""Avrupa İlaç statik site üreticisi. Çıktı: /Users/mac14/avrupailac
+Kullanım: npm run build  (sayfaları üretir + CSS derler)"""
+import json, os, html
+from urllib.parse import quote
+
+OUT = "/Users/mac14/avrupailac"
+SITE = "https://avrupailac.animare.vet"
+BRAND = "Avrupa İlaç"
+WA = "905338449192"          # WhatsApp numarası (ülke kodu ile, + ve boşluk olmadan)
+PHONE = "+90 533 844 91 92"
+EMAIL = "info@animare.vet"
+ADDRESS = "ŞHT Hüseyin Amca Cad. Mar 101 Dük: 1, Gönyeli / Lefkoşa, Kuzey Kıbrıs (KKTC)"
+MAPS = "https://www.google.com/maps/search/?api=1&query=" + quote(ADDRESS)
+TODAY = "2026-12-10"
+
+
+def wa_link(text):
+    return f"https://wa.me/{WA}?text={quote(text)}"
+
+
+def esc(s):
+    return html.escape(s, quote=True)
+
+# --------------------------------------------------------------------------- data
+# Ürünler VETCO listesindeki sırayla. Fiyat bilgisi sitede gösterilmez (WhatsApp'tan sorulur).
+# img: assets/img/urun/ altındaki gerçek ürün görseli; yoksa {slug}.svg otomatik çizilir.
+# img_note: görsel ürünle birebir aynı ambalajı göstermiyorsa ziyaretçiye gösterilen not.
+
+def _p(slug, name, cat, species, form, size, active, maker, short, desc, uses, img=None, img_note=None):
+    return dict(slug=slug, name=name, cat=cat, species=species, form=form, size=size, active=active, maker=maker,
+                short=short, desc=desc, uses=uses, img=img, img_note=img_note)
+
+_PALLADIA_DESC = ["Palladia, etken madde olarak toseranib fosfat içeren oral bir tirozin kinaz inhibitörüdür. Tümör büyümesi ve damarlanmasında rol oynayan reseptörleri (KIT, VEGFR, PDGFR) bloke eder.",
+                  "Köpeklerde rezeke edilemeyen, rekürrent Patnaik derece II veya III kutanöz mast hücreli tümörlerin tedavisinde kullanılır. 10, 15 ve 50 mg tablet seçenekleri vücut ağırlığına göre dozlamayı kolaylaştırır. Antineoplastik bir ilaç olduğundan tabletler bölünmemeli, eldivenle tutulmalıdır."]
+_PALLADIA_USES = ["Rekürrent kutanöz mast hücreli tümörler", "Patnaik derece II ve III tümörler", "Ağızdan verilen film kaplı tablet"]
+_LIBRELA_DESC = ["Librela, köpek tipi bir monoklonal antikor olan bedinvetmab içerir. Ağrı iletiminde önemli rol oynayan sinir büyüme faktörüne (NGF) bağlanarak osteoartrit ağrısını azaltır.",
+                 "Ayda bir kez deri altına uygulanır. Farklı güçleri (5, 10, 15, 20 ve 30 mg) köpeğin vücut ağırlığına göre seçilir. Buzdolabında (2–8 °C) saklanır."]
+_LIBRELA_USES = ["Osteoartrite bağlı ağrının giderilmesi", "Ayda bir deri altı uygulama", "NGF hedefli monoklonal antikor"]
+_VETORYL_DESC = ["Vetoryl, adrenal bezde kortizol üretimini azaltan trilostan içerir.",
+                 "Köpeklerde hipofiz kaynaklı ve adrenal kaynaklı hiperadrenokortisizmin (Cushing sendromu) tedavisinde kullanılır. Tedavi süresince düzenli veteriner hekim kontrolü ve ACTH stimülasyon testleri önerilir."]
+_VETORYL_USES = ["Hipofiz kaynaklı hiperadrenokortisizm", "Adrenal kaynaklı hiperadrenokortisizm", "Yemekle verilen sert kapsül"]
+_SUPRELORIN_DESC = "Suprelorin, bir GnRH agonisti olan deslorelin içeren, deri altına yerleştirilen yavaş salımlı bir implanttır. Testosteron düzeyini düşürerek geri dönüşümlü (kimyasal) kısırlaştırma sağlar."
+_MILTEFORAN_DESC = ["Milteforan, Leishmania parazitlerine karşı etkili olan miltefosin içerir.",
+                    "Köpeklerde leishmaniasisin (kala-azar) tedavisinde kullanılır. Yemekle birlikte ağızdan verilir; ambalajda doz şırıngası bulunur. 60 ml ve 90 ml ambalajlar, vücut ağırlığına göre tedavi süresince yeterli miktarı sağlamak için seçilir."]
+_MILTEFORAN_USES = ["Köpeklerde leishmaniasis tedavisi", "Yemeğe eklenen oral solüsyon", "Ambalajla gelen doz şırıngası"]
+_MEGADERM_USES = ["Deri bariyer fonksiyonuna destek", "Aşırı tüy dökülmesinde destek", "Parlak ve sağlıklı tüy", "Mamaya eklenen pratik tek dozluk poşet"]
+_MEGADERM_ACTIVE = "Omega-6 ve omega-3 yağ asitleri, E vitamini, B grubu vitaminleri, çinko"
+
+PRODUCTS = [
+    _p("isof-lutek-izofluran-250-ml", "Isof Lutek (İzofluran)", "Anestezi", "Köpek, kedi ve diğer hayvan türleri",
+       "İnhalasyon anesteziği (sıvı)", "250 ml", "İzofluran", None,
+       "Genel anestezinin başlatılması ve sürdürülmesi için kullanılan inhalasyon anesteziği.",
+       ["İzofluran, halojenli eter grubundan bir inhalasyon anesteziğidir. Kalibre edilmiş bir vaporizatör aracılığıyla oksijen veya oksijen/azot protoksit karışımıyla verilir.",
+        "Hızlı indüksiyon ve hızlı derlenme özelliği nedeniyle küçük ve büyük hayvan kliniklerinde yaygın olarak kullanılır."],
+       ["Genel anestezinin indüksiyonu", "Genel anestezinin idamesi", "Vaporizatör ile kontrollü uygulama"]),
+    _p("propalin-100-ml", "Propalin Şurup", "Üroloji", "Köpek (dişi)", "Oral şurup", "100 ml",
+       "Fenilpropanolamin (50 mg/ml)", "Vetoquinol",
+       "Dişi köpeklerde üretral sfinkter yetersizliğine bağlı idrar kaçırmanın tedavisinde kullanılan oral şurup.",
+       ["Propalin, etken madde olarak fenilpropanolamin içerir. Fenilpropanolamin, üretral sfinkter tonusunu artırarak idrar tutmaya yardımcı olan sempatomimetik bir ajandır.",
+        "Özellikle kısırlaştırma sonrası dişi köpeklerde görülen idrar kaçırma sorununda kullanılır. Şurup formu, yemeğe eklenerek kolayca verilebilir."],
+       ["Üretral sfinkter yetersizliğine bağlı idrar kaçırma", "Yemekle verilebilen şurup formu", "Şırınga ile kolay dozlama"],
+       img="propalin-100-ml.jpg"),
+    _p("easotic-10-ml", "Easotic Kulak Damlası", "Dermatoloji ve Kulak", "Köpek", "Kulak damlası (süspansiyon)", "10 ml",
+       "Hidrokortizon aseponat, mikonazol nitrat, gentamisin sülfat", "Virbac",
+       "Köpeklerde dış kulak iltihabının (otitis eksterna) tedavisinde kullanılan kombine kulak süspansiyonu.",
+       ["Easotic; bir kortikosteroid (hidrokortizon aseponat), bir antifungal (mikonazol) ve bir antibiyotik (gentamisin) içeren kombine bir kulak preparatıdır.",
+        "Gentamisine duyarlı bakteriler ve Malassezia pachydermatis mayası ile ilişkili akut ve rekürrent dış kulak iltihabında kullanılır. Dozaj pompası sayesinde uygulama pratiktir."],
+       ["Akut otitis eksterna", "Rekürrent otitis eksternanın alevlenmesi", "Kulak kanalına uygulanan dozaj pompası"],
+       img="easotic-10-ml.jpg"),
+    _p("megaderm-28x4-ml", "Megaderm 4 ml", "Dermatoloji ve Kulak", "Kedi ve 10 kg altı köpek",
+       "Oral solüsyon (tek dozluk poşet)", "28 × 4 ml", _MEGADERM_ACTIVE, "Virbac",
+       "Deri bariyerini ve tüy sağlığını destekleyen, omega-3 ve omega-6 içeren tamamlayıcı yem.",
+       ["Megaderm; dermatozlarda ve aşırı tüy dökülmesinde deri fonksiyonlarını desteklemek amacıyla formüle edilmiş tamamlayıcı bir yemdir. Esansiyel yağ asitlerini vitamin ve çinko ile bir arada sunar.",
+        "4 ml'lik tek dozluk poşetler kediler ve 10 kg'a kadar köpekler için uygundur; mamanın üzerine dökülerek verilir."],
+       _MEGADERM_USES, img="megaderm.jpg"),
+    _p("megaderm-28x8-ml", "Megaderm 8 ml", "Dermatoloji ve Kulak", "10 kg üzeri köpek",
+       "Oral solüsyon (tek dozluk poşet)", "28 × 8 ml", _MEGADERM_ACTIVE, "Virbac",
+       "Büyük köpekler için deri bariyerini ve tüy sağlığını destekleyen, omega-3 ve omega-6 içeren tamamlayıcı yem.",
+       ["Megaderm; dermatozlarda ve aşırı tüy dökülmesinde deri fonksiyonlarını desteklemek amacıyla formüle edilmiş tamamlayıcı bir yemdir. Esansiyel yağ asitlerini vitamin ve çinko ile bir arada sunar.",
+        "8 ml'lik tek dozluk poşetler 10 kg üzeri köpekler için uygundur; günlük miktar vücut ağırlığına göre ayarlanır ve mamanın üzerine dökülerek verilir."],
+       _MEGADERM_USES, img="megaderm.jpg", img_note="Görsel 4 ml ambalajı göstermektedir; 8 ml ambalaj aynı seridendir."),
+    _p("virbagen-omega", "Virbagen Omega", "Antiviral ve Bağışıklık", "Köpek, kedi",
+       "Enjeksiyonluk liyofilizat + çözücü", "1 doz", "Rekombinant kedi interferonu omega", "Virbac",
+       "Köpeklerde parvovirüs enfeksiyonunda ve kedilerde FeLV/FIV enfeksiyonlarında kullanılan rekombinant interferon.",
+       ["Virbagen Omega, rekombinant kedi interferonu omega içeren bir immünomodülatördür. Liyofilize toz ve çözücü olarak sunulur, uygulama öncesi sulandırılır.",
+        "Köpeklerde parvovirüs enfeksiyonuna bağlı klinik bulguların ve ölüm oranının azaltılmasında; kedilerde FeLV ve/veya FIV ile enfekte hayvanlarda klinik tablonun iyileştirilmesinde kullanılır. Buzdolabında (2–8 °C) saklanır."],
+       ["Köpeklerde parvovirüs enteriti", "Kedilerde FeLV / FIV enfeksiyonu", "İmmünomodülatör etki"]),
+    _p("cerenia-20-ml", "Cerenia Enjeksiyonluk Çözelti", "Gastroenteroloji ve Karaciğer", "Köpek, kedi",
+       "Enjeksiyonluk çözelti", "20 ml", "Maropitant (10 mg/ml)", "Zoetis",
+       "Köpek ve kedilerde kusmanın önlenmesi ve tedavisinde kullanılan NK1 reseptör antagonisti.",
+       ["Cerenia, etken madde olarak maropitant içerir. Maropitant, kusma refleksinde rol oynayan P maddesinin NK1 reseptörlerine bağlanmasını engelleyerek hem merkezi hem periferik kaynaklı kusmayı önler.",
+        "Gastroenterit gibi durumlarda kusmanın tedavisinde, kemoterapiye bağlı kusmanın ve ameliyat öncesi/sonrası kusmanın önlenmesinde kullanılır."],
+       ["Kusmanın tedavisi ve önlenmesi", "Kemoterapiye bağlı kusma", "Ameliyat öncesi/sonrası bulantı ve kusma", "Deri altı veya damar içi uygulama"],
+       img="cerenia-20-ml.jpg"),
+    _p("solensia-7-mg-ml", "Solensia 7 mg/ml", "Ağrı ve Osteoartrit", "Kedi", "Enjeksiyonluk çözelti", "1 × 1 ml",
+       "Frunevetmab (7 mg/ml)", "Zoetis",
+       "Kedilerde osteoartrite bağlı ağrının giderilmesi için ayda bir uygulanan monoklonal antikor.",
+       ["Solensia, kedi tipi bir monoklonal antikor olan frunevetmab içerir. Ağrı iletiminde önemli rol oynayan sinir büyüme faktörüne (NGF) bağlanarak ağrı sinyallerini azaltır.",
+        "Ayda bir kez deri altına uygulanır ve kedilerde hareketliliğin ve yaşam kalitesinin artmasına katkı sağlar. Buzdolabında (2–8 °C) saklanır."],
+       ["Osteoartrite bağlı ağrı", "Ayda bir deri altı uygulama", "NGF hedefli monoklonal antikor"],
+       img="solensia-7-mg-ml.jpg", img_note="Görseldeki ambalaj adedi farklı olabilir."),
+    _p("cytopoint-40-mg", "Cytopoint 40 mg", "Dermatoloji ve Kulak", "Köpek", "Enjeksiyonluk çözelti", "2 × 1 ml (2 doz)",
+       "Lokivetmab (40 mg/ml)", "Zoetis",
+       "Köpeklerde alerjik ve atopik dermatite bağlı kaşıntıyı kontrol eden monoklonal antikor.",
+       ["Cytopoint, köpek tipi bir monoklonal antikor olan lokivetmab içerir. Kaşıntı sinyalinde anahtar rol oynayan interlökin-31'i (IL-31) nötralize eder.",
+        "Tek bir deri altı enjeksiyonun etkisi genellikle 4–8 hafta sürer. 40 mg'lık flakon, vücut ağırlığına göre belirlenen kilo aralığındaki köpeklerde kullanılır. Buzdolabında (2–8 °C) saklanır."],
+       ["Atopik dermatite bağlı kaşıntı", "Alerjik dermatite bağlı kaşıntı", "Uzun etkili deri altı enjeksiyon"],
+       img="cytopoint-40-mg.jpg"),
+    _p("stelfonta", "Stelfonta 1 mg/ml", "Onkoloji", "Köpek", "Tümör içi enjeksiyonluk çözelti", "1 flakon",
+       "Tigilanol tiglat (1 mg/ml)", "Virbac",
+       "Köpeklerde mast hücreli tümörlerin, tümör içine enjeksiyonla tedavisinde kullanılan ilaç.",
+       ["Stelfonta, tigilanol tiglat içeren ve doğrudan tümörün içine uygulanan bir antineoplastik ilaçtır. Tümör dokusunda lokal yıkıma yol açarak tümörün ortadan kalkmasını ve ardından yaranın iyileşmesini sağlar.",
+        "Metastaz yapmamış, rezeke edilemeyen kutanöz mast hücreli tümörler ile dirsek/diz eklemi ve altındaki deri altı mast hücreli tümörlerin tedavisinde kullanılır. Buzdolabında (2–8 °C) saklanır."],
+       ["Kutanöz mast hücreli tümör", "Ekstremite alt bölgesindeki deri altı mast hücreli tümör", "Cerrahi gerektirmeyen tümör içi uygulama"],
+       img="stelfonta.jpg"),
+    _p("palladia-10-mg", "Palladia 10 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
+       "Toseranib fosfat (10 mg)", "Zoetis",
+       "Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü.",
+       _PALLADIA_DESC, _PALLADIA_USES),
+    _p("palladia-15-mg", "Palladia 15 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
+       "Toseranib fosfat (15 mg)", "Zoetis",
+       "Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü.",
+       _PALLADIA_DESC, _PALLADIA_USES),
+    _p("palladia-50-mg", "Palladia 50 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
+       "Toseranib fosfat (50 mg)", "Zoetis",
+       "Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü.",
+       _PALLADIA_DESC, _PALLADIA_USES),
+    _p("librela-15-mg", "Librela 15 mg/ml", "Ağrı ve Osteoartrit", "Köpek", "Enjeksiyonluk çözelti", "2 × 1 ml (2 doz)",
+       "Bedinvetmab (15 mg/ml)", "Zoetis",
+       "Köpeklerde osteoartrite bağlı ağrının giderilmesi için ayda bir uygulanan monoklonal antikor.",
+       _LIBRELA_DESC, _LIBRELA_USES, img="librela.jpg", img_note="Görselde farklı dozlar bir arada gösterilmektedir."),
+    _p("librela-30-mg", "Librela 30 mg/ml", "Ağrı ve Osteoartrit", "Köpek", "Enjeksiyonluk çözelti", "2 × 1 ml (2 doz)",
+       "Bedinvetmab (30 mg/ml)", "Zoetis",
+       "Büyük köpeklerde osteoartrite bağlı ağrının giderilmesi için ayda bir uygulanan monoklonal antikor.",
+       _LIBRELA_DESC, _LIBRELA_USES, img="librela.jpg", img_note="Görselde farklı dozlar bir arada gösterilmektedir."),
+    _p("vetoryl-10-mg", "Vetoryl 10 mg", "Endokrin ve Üreme", "Köpek", "Sert kapsül", "30 kapsül",
+       "Trilostan (10 mg)", "Dechra",
+       "Köpeklerde Cushing sendromunun (hiperadrenokortisizm) tedavisinde kullanılan trilostan.",
+       _VETORYL_DESC, _VETORYL_USES),
+    _p("vetoryl-30-mg", "Vetoryl 30 mg", "Endokrin ve Üreme", "Köpek", "Sert kapsül", "30 kapsül",
+       "Trilostan (30 mg)", "Dechra",
+       "Köpeklerde Cushing sendromunun (hiperadrenokortisizm) tedavisinde kullanılan trilostan.",
+       _VETORYL_DESC, _VETORYL_USES),
+    _p("suprelorin-4-7-mg", "Suprelorin 4,7 mg", "Endokrin ve Üreme", "Erkek köpek", "Deri altı implant", "2 implant",
+       "Deslorelin (4,7 mg)", "Virbac",
+       "Erkek köpeklerde en az 6 ay süren geçici kısırlık sağlayan deslorelin implantı.",
+       [_SUPRELORIN_DESC, "4,7 mg implant, sağlıklı ve kısırlaştırılmamış erkek köpeklerde en az 6 ay süreyle geçici kısırlık oluşturmak amacıyla kullanılır. Etkinin geri dönüşümlü olması, cerrahi kısırlaştırmaya alternatif sunar."],
+       ["Geri dönüşümlü kimyasal kısırlaştırma", "En az 6 ay etki süresi", "Önceden yüklü implant aplikatörü"],
+       img="suprelorin-4-7-mg.jpg", img_note="Görseldeki ambalaj adedi farklı olabilir."),
+    _p("suprelorin-9-4-mg", "Suprelorin 9,4 mg", "Endokrin ve Üreme", "Erkek köpek, erkek gelincik", "Deri altı implant", "2 implant",
+       "Deslorelin (9,4 mg)", "Virbac",
+       "Erkek köpeklerde en az 12 ay süren geçici kısırlık sağlayan deslorelin implantı.",
+       [_SUPRELORIN_DESC, "9,4 mg implant, sağlıklı ve kısırlaştırılmamış erkek köpeklerde en az 12 ay süreyle geçici kısırlık oluşturmak amacıyla kullanılır; erkek gelinciklerde de kullanım endikasyonu bulunur."],
+       ["Geri dönüşümlü kimyasal kısırlaştırma", "En az 12 ay etki süresi", "Önceden yüklü implant aplikatörü"]),
+    _p("ornipural-100-ml", "Ornipural", "Gastroenteroloji ve Karaciğer", "Köpek, kedi, at, sığır, koyun, keçi, domuz",
+       "Enjeksiyonluk çözelti", "100 ml", "Betain, arjinin, ornitin, sitrülin, sorbitol", "Vetoquinol",
+       "Karaciğer ve sindirim fonksiyonlarını destekleyen hepatoprotektif enjeksiyonluk çözelti.",
+       ["Ornipural; betain, arjinin, ornitin, sitrülin ve sorbitol içeren hepatoprotektif ve lipotropik bir preparattır.",
+        "Karaciğer yetmezliği, sindirim bozuklukları ve iştahsızlık gibi durumlarda karaciğer fonksiyonlarını ve sindirimi desteklemek amacıyla kullanılır."],
+       ["Karaciğer fonksiyonlarına destek", "Sindirim bozukluklarında destek", "Çok türde kullanım"]),
+    _p("atopica-kedi-100-mg-ml-5-ml", "Atopica Kedi Oral Solüsyon", "Dermatoloji ve Kulak", "Kedi", "Oral solüsyon", "5 ml",
+       "Siklosporin (100 mg/ml)", "Elanco",
+       "Kedilerde kronik alerjik dermatitin semptomatik tedavisinde kullanılan siklosporin oral solüsyonu.",
+       ["Atopica, bağışıklık yanıtını düzenleyen bir kalsinörin inhibitörü olan siklosporin içerir.",
+        "Kedilerde kronik alerjik dermatitin semptomatik tedavisinde kullanılır. Solüsyon, ambalajdaki şırınga ile ölçülerek yemeğe karıştırılır ya da doğrudan ağza verilir."],
+       ["Kronik alerjik dermatit", "Kaşıntı ve deri lezyonlarının kontrolü", "Yemeğe karıştırılabilen oral solüsyon"]),
+    _p("milteforan-20-mg-ml-60-ml", "Milteforan 20 mg/ml – 60 ml", "Antiparaziter", "Köpek", "Oral solüsyon", "60 ml",
+       "Miltefosin (20 mg/ml)", "Virbac",
+       "Köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan oral miltefosin solüsyonu.",
+       _MILTEFORAN_DESC, _MILTEFORAN_USES, img="milteforan-20-mg-ml-60-ml.jpg"),
+    _p("milteforan-20-mg-ml-90-ml", "Milteforan 20 mg/ml – 90 ml", "Antiparaziter", "Köpek", "Oral solüsyon", "90 ml",
+       "Miltefosin (20 mg/ml)", "Virbac",
+       "Büyük köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan oral miltefosin solüsyonu.",
+       _MILTEFORAN_DESC, _MILTEFORAN_USES),
+    _p("immiticide-25-mg-ml", "Immiticide 25 mg/ml", "Antiparaziter", "Köpek",
+       "Enjeksiyonluk liyofilizat + çözücü", "5 × 2 ml", "Melarsomin dihidroklorür (25 mg/ml)", "Boehringer Ingelheim",
+       "Köpeklerde erişkin kalp kurdu (Dirofilaria immitis) enfeksiyonunun tedavisinde kullanılan melarsomin.",
+       ["Immiticide, erişkin Dirofilaria immitis (kalp kurdu) parazitlerine etkili, arsenik bazlı bir ilaç olan melarsomin içerir.",
+        "Derin kas içi (lomber bölge) enjeksiyonla uygulanır. Tedavi protokolü hastanın klinik durumuna göre veteriner hekim tarafından planlanır ve tedavi süresince egzersiz kısıtlaması gerektirir."],
+       ["Erişkin kalp kurdu tedavisi", "Derin kas içi enjeksiyon", "5 flakon toz + 5 flakon çözücü"],
+       img="immiticide-25-mg-ml.jpg"),
+]
+
+# Ana sayfada ve alt bilgide öne çıkan, görseli olan ürünler
+FEATURED = ["librela-15-mg", "cytopoint-40-mg", "solensia-7-mg-ml", "cerenia-20-ml", "easotic-10-ml", "megaderm-28x4-ml"]
+
+FAQ = [
+    ("Sipariş", [
+        ("Nasıl sipariş verebilirim?", "Ürün sayfasındaki <strong>“WhatsApp ile Sipariş Ver”</strong> butonuna tıklayın. Ürün adı ve adet bilgisi hazır bir mesajla WhatsApp'ta açılır; mesajı göndermeniz yeterlidir. Ekibimiz siparişinizi onaylar ve hazır olduğunda klinikten ne zaman teslim alabileceğinizi bildirir."),
+        ("Siparişim ne zaman onaylanır?", "Mesai saatleri içinde gelen siparişler genellikle 15 dakika içinde WhatsApp üzerinden onaylanır. Mesai dışındaki siparişler ertesi iş günü ilk saatlerde yanıtlanır."),
+        ("Birden fazla ürünü tek siparişte alabilir miyim?", "Evet. Ürünleri tek bir WhatsApp mesajında yazabilir ya da her ürün için butona tıklayıp aynı sohbete ekleyebilirsiniz."),
+        ("Siparişimi iptal edebilir veya değiştirebilir miyim?", "Teslim almadan önce WhatsApp üzerinden yazarak siparişinizi ücretsiz iptal edebilir veya değiştirebilirsiniz."),
+    ]),
+    ("Teslim Alma", [
+        ("Kargo ile gönderim yapıyor musunuz?", "Hayır, kargo ile gönderim yapmıyoruz. Siparişler WhatsApp üzerinden alınır ve <strong>klinikten teslim edilir</strong>."),
+        ("Siparişimi nereden teslim alırım?", f"Siparişinizi kliniğimizden teslim alabilirsiniz: {ADDRESS}. Yol tarifi için İletişim sayfamızdaki harita bağlantısını kullanabilirsiniz."),
+        ("Siparişim ne zaman hazır olur?", "Stokta bulunan ürünler genellikle aynı gün hazırlanır. Siparişiniz hazır olduğunda WhatsApp üzerinden size haber veririz."),
+        ("Hangi saatlerde teslim alabilirim?", "Siparişinizi çalışma saatlerimizde teslim alabilirsiniz: hafta içi (Pazartesi–Cuma) 09:30–18:30, Cumartesi 10:00–15:00. Pazar günü kliniğimiz kapalıdır."),
+        ("Siparişimi başkası teslim alabilir mi?", "Evet. Teslim alacak kişinin adını WhatsApp'tan önceden bildirmeniz yeterlidir."),
+    ]),
+    ("Ödeme", [
+        ("Hangi ödeme yöntemlerini kabul ediyorsunuz?", "Ödemeyi ürünü teslim alırken klinikte nakit veya kredi kartı ile yapabilirsiniz. Dilerseniz havale/EFT ile önceden de ödeyebilirsiniz."),
+        ("Ödemeyi önceden yapmam gerekiyor mu?", "Hayır. Ödemeyi ürünü klinikten teslim alırken yapabilirsiniz."),
+        ("Fiyatları neden sitede göremiyorum?", "Ürün fiyatları stok ve kur durumuna göre değiştiği için sitede yayınlanmamaktadır. Güncel fiyat için ürün sayfasından WhatsApp'a yazmanız yeterlidir."),
+        ("Fatura alabilir miyim?", "Evet, tüm siparişler için fatura düzenlenir. Kurumsal fatura için vergi bilgilerinizi WhatsApp'ta iletmeniz yeterlidir."),
+    ]),
+    ("Ürünler ve Kullanım", [
+        ("Ürünler orijinal mi?", "Tüm ürünler yetkili distribütörlerden temin edilir, orijinal ambalajında, son kullanma tarihi uygun şekilde gönderilir."),
+        ("Hayvanım için hangi ürünü kullanmalıyım?", "Sitedeki bilgiler genel bilgilendirme amaçlıdır. Ürün seçimi, doz ve tedavi süresi için veteriner hekiminize danışın."),
+        ("Buzdolabında saklanması gereken ürünleri nasıl taşımalıyım?", "Cytopoint, Librela, Solensia, Stelfonta ve Virbagen Omega gibi ürünler 2–8 °C'de saklanır. Teslim aldıktan sonra ürünü kısa sürede buzdolabına koyun; dondurmayın."),
+        ("Ürünü iade edebilir miyim?", "Sağlık ve hijyen nedeniyle ambalajı açılmış ürünler iade alınmaz. Teslim alırken ürünü kontrol edebilirsiniz; hasarlı veya hatalı bir ürün fark ederseniz teslim sonrası 48 saat içinde bize ulaşın, ürün ücretsiz olarak değiştirilir."),
+    ]),
+]
+
+PBY = {p["slug"]: p for p in PRODUCTS}
+
+
+def product_faqs(p):
+    return [(f"{p['name']} fiyatı ne kadar?", "Fiyatlar stok ve kur durumuna göre değiştiği için sitede yayınlanmamaktadır. Güncel fiyat ve stok bilgisi için WhatsApp'tan yazmanız yeterli; mesai saatlerinde ortalama 15 dakikada yanıt veriyoruz."),
+            (f"{p['name']} hangi hayvanlarda kullanılır?", f"Hedef tür: {p['species']}. {p['short']} Doz ve kullanım için veteriner hekiminize danışın."),
+            (f"{p['name']} içinde hangi etken madde var?", f"{p['name']}, etken madde olarak {p['active']} içerir. Ambalaj: {p['size']}, form: {p['form'].lower()}.")]
+
+
+def img_file(p):
+    return p["img"] or f"{p['slug']}.svg"
+
+# --------------------------------------------------------------------------- icons
+I = {
+ "wa": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="{c}"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.9.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.52A11.33 11.33 0 0 0 12.04.65C5.76.65.65 5.76.65 12.04c0 2.01.52 3.97 1.52 5.7L.55 23.65l6.04-1.58a11.37 11.37 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg>',
+ "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+ "check": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M20 6 9 17l-5-5"/></svg>',
+ "shield": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>',
+ "truck": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M1 3h15v13H1z"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>',
+ "chat": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+ "pill": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/></svg>',
+ "arrow": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><path d="M5 12h14M13 5l7 7-7 7"/></svg>',
+ "menu": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" class="{c}"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+ "info": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="{c}"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>',
+}
+
+def icon(name, c="w-5 h-5"):
+    return I[name].replace("{c}", c)
+
+# --------------------------------------------------------------------------- layout
+NAV = [("index.html", "Ana Sayfa"), ("urunler.html", "Ürünler"),
+       ("sss.html", "Sıkça Sorulan Sorular"), ("hakkimizda.html", "Hakkımızda"), ("iletisim.html", "İletişim")]
+
+ORG = {
+    "@type": ["Organization", "Store"], "@id": SITE + "/#org", "name": BRAND, "legalName": "Animare Veteriner Kliniği", "url": SITE + "/",
+    "logo": SITE + "/assets/img/logo.svg", "image": SITE + "/assets/img/og-image.svg",
+    "email": EMAIL, "telephone": PHONE,
+    "address": {"@type": "PostalAddress", "streetAddress": "ŞHT Hüseyin Amca Cad. Mar 101 Dük: 1", "addressLocality": "Gönyeli", "addressRegion": "Lefkoşa, KKTC", "addressCountry": "CY"},
+    "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE,
+                     "availableLanguage": ["tr"], "url": f"https://wa.me/{WA}"},
+    "openingHours": ["Mo-Fr 09:30-18:30", "Sa 10:00-15:00"],
+    "openingHoursSpecification": [
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:30", "closes": "18:30"},
+        {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "15:00"}],
+}
+WEBSITE = {"@type": "WebSite", "@id": SITE + "/#website", "url": SITE + "/", "name": BRAND, "inLanguage": "tr-TR", "publisher": {"@id": SITE + "/#org"}}
+
+
+def breadcrumb(items):
+    return {"@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + "/" + u} for i, (n, u) in enumerate(items)]}
+
+
+def page(path, title, desc, body, schema=None, og_type="website", active=""):
+    depth = path.count("/")
+    r = "../" * depth
+    canonical = SITE + "/" + ("" if path == "index.html" else path)
+    graph = [ORG, WEBSITE] + (schema or [])
+    ld = json.dumps({"@context": "https://schema.org", "@graph": graph}, ensure_ascii=False, indent=1)
+
+    nav_links = "".join(
+        f'<a href="{r}{u}" class="nav-link{" is-active" if u == active else ""}"{" aria-current=page" if u == active else ""}>{n if u != "sss.html" else "SSS"}</a>'
+        for u, n in NAV)
+    mob_links = "".join(f'<a href="{r}{u}" class="block rounded-lg px-3 py-2.5 text-ink-700 hover:bg-mint-50">{n}</a>' for u, n in NAV)
+    foot_links = "".join(f'<li><a href="{r}{u}" class="hover:text-white">{n}</a></li>' for u, n in NAV)
+    foot_prod = "".join(f'<li><a href="{r}urun/{p["slug"]}.html" class="hover:text-white">{p["name"]}</a></li>' for p in (PBY[s] for s in FEATURED[:5]))
+
+    doc = f"""<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(title)}</title>
+<meta name="description" content="{esc(desc)}">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="tr" href="{canonical}">
+<meta property="og:type" content="{og_type}">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:site_name" content="{BRAND}">
+<meta property="og:title" content="{esc(title)}">
+<meta property="og:description" content="{esc(desc)}">
+<meta property="og:url" content="{canonical}">
+<meta property="og:image" content="{SITE}/assets/img/og-image.svg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{esc(title)}">
+<meta name="twitter:description" content="{esc(desc)}">
+<meta name="theme-color" content="#0f5c4d">
+<link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{r}assets/css/site.css">
+<script type="application/ld+json">
+{ld}
+</script>
+</head>
+<body class="bg-cream font-sans text-ink-900 antialiased">
+<a href="#icerik" class="skip-link">İçeriğe geç</a>
+
+<div class="bg-forest-900 text-mint-100 text-xs sm:text-sm">
+  <div class="mx-auto max-w-6xl px-4 py-2 flex items-center justify-center gap-2 text-center">
+    {icon("pin", "w-4 h-4 shrink-0")} <span>WhatsApp'tan sipariş verin · Klinikten teslim alın · Gönyeli / Lefkoşa</span>
+  </div>
+</div>
+
+<header class="sticky top-0 z-40 border-b border-mint-200/70 bg-cream/90 backdrop-blur">
+  <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4">
+    <a href="{r}index.html" class="flex items-center gap-2.5 shrink-0" aria-label="{BRAND} ana sayfa">
+      <img src="{r}assets/img/logo.svg" alt="" width="36" height="36">
+      <span class="font-display text-xl font-semibold text-forest-900">{BRAND}</span>
+    </a>
+    <nav class="hidden lg:flex items-center gap-1 text-[15px]" aria-label="Ana menü">{nav_links}</nav>
+    <div class="flex items-center gap-2">
+      <a href="{wa_link('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener" data-wa data-msg="Merhaba, ürünleriniz hakkında bilgi almak istiyorum." class="hidden sm:inline-flex btn-wa !py-2 !px-4 text-sm">{icon("wa", "w-4 h-4")} WhatsApp</a>
+      <button type="button" class="lg:hidden p-2 rounded-lg text-forest-900 hover:bg-mint-100" data-menu-toggle aria-expanded="false" aria-controls="mobil-menu" aria-label="Menüyü aç">{icon("menu", "w-6 h-6")}</button>
+    </div>
+  </div>
+  <nav id="mobil-menu" class="lg:hidden hidden border-t border-mint-200 bg-cream px-4 py-3" aria-label="Mobil menü">{mob_links}</nav>
+</header>
+
+<main id="icerik">
+{body}
+</main>
+
+<footer class="bg-forest-900 text-mint-100/80 mt-24">
+  <div class="mx-auto max-w-6xl px-4 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <div class="flex items-center gap-2.5 mb-4"><img src="{r}assets/img/logo-light.svg" alt="" width="32" height="32"><span class="font-display text-lg text-white">{BRAND}</span></div>
+      <p class="text-sm leading-relaxed">Köpek ve kediler için veteriner ilaçları ve tamamlayıcı ürünlerin tanıtımı. Fiyat ve sipariş için WhatsApp'tan yazın, klinikten teslim alın.</p>
+    </div>
+    <div><h2 class="text-white font-semibold mb-3">Sayfalar</h2><ul class="space-y-2 text-sm">{foot_links}</ul></div>
+    <div><h2 class="text-white font-semibold mb-3">Ürünler</h2><ul class="space-y-2 text-sm">{foot_prod}</ul></div>
+    <div>
+      <h2 class="text-white font-semibold mb-3">İletişim</h2>
+      <address class="not-italic text-sm space-y-2">
+        <p><a href="https://wa.me/{WA}" class="hover:text-white">WhatsApp: {PHONE}</a></p>
+        <p><a href="mailto:{EMAIL}" class="hover:text-white">{EMAIL}</a></p>
+        <p>{ADDRESS}</p>
+        <p>Pzt–Cum 09:30–18:30<br>Cmt 10:00–15:00 · Pazar kapalı</p>
+      </address>
+    </div>
+  </div>
+  <div class="border-t border-white/10">
+    <div class="mx-auto max-w-6xl px-4 py-6 text-xs leading-relaxed space-y-2">
+      <p><strong class="text-white">Sağlık uyarısı:</strong> Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; veteriner hekim muayenesi, teşhis veya tedavi yerine geçmez. Ürünler yalnızca hayvanlarda kullanım içindir. Doz, uygulama ve tedavi süresi için veteriner hekiminize danışınız.</p>
+      <p>© <span data-year>2026</span> {BRAND}. Tüm hakları saklıdır.</p>
+    </div>
+  </div>
+</footer>
+
+<a href="{wa_link('Merhaba, sipariş vermek istiyorum.')}" data-wa data-msg="Merhaba, sipariş vermek istiyorum." target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp ile yazın">{icon("wa", "w-7 h-7")}<span class="wa-float-label">Sipariş ver</span></a>
+
+<script>window.WA_NUMBER = "{WA}";</script>
+<script src="{r}assets/js/main.js" defer></script>
+</body>
+</html>
+"""
+    full = os.path.join(OUT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(doc)
+
+
+# --------------------------------------------------------------------------- components
+def crumbs(items, r):
+    out = []
+    for i, (n, u) in enumerate(items):
+        if i == len(items) - 1:
+            out.append(f'<li aria-current="page" class="text-ink-900">{n}</li>')
+        else:
+            out.append(f'<li><a href="{r}{u}" class="hover:text-forest-700">{n}</a></li><li aria-hidden="true">/</li>')
+    return f'<nav aria-label="Sayfa yolu" class="mx-auto max-w-6xl px-4 pt-8"><ol class="flex flex-wrap gap-2 text-sm text-ink-500">{"".join(out)}</ol></nav>'
+
+
+def product_card(p, r):
+    msg = f"Merhaba, {p['name']} ({p['size']}) için fiyat ve stok bilgisi almak istiyorum."
+    return f"""<article class="product-card group">
+  <a href="{r}urun/{p['slug']}.html" class="block" aria-label="{p['name']} detayları">
+    <div class="product-visual"><img src="{r}assets/img/urun/{img_file(p)}" alt="{esc(p['name'])} {p['size']} ambalaj görseli" width="400" height="300" loading="lazy" class="w-full h-full object-contain"></div>
+  </a>
+  <div class="p-5 flex flex-col grow">
+    <p class="text-xs font-semibold uppercase tracking-wider text-forest-500">{p['cat']} · {p['form']}</p>
+    <h3 class="mt-1.5 text-lg font-semibold"><a href="{r}urun/{p['slug']}.html" class="hover:text-forest-700">{p['name']}</a></h3>
+    <p class="mt-2 text-sm text-ink-500 leading-relaxed grow">{p['short']}</p>
+    <div class="mt-4 flex items-center justify-between gap-3">
+      <p class="text-sm text-ink-500"><span class="font-semibold text-ink-700">{p['size']}</span><br>{p['species']}</p>
+      <a href="{wa_link(msg)}" data-wa data-msg="{esc(msg)}" target="_blank" rel="noopener" class="btn-wa !py-2 !px-3.5 text-sm shrink-0">{icon("wa", "w-4 h-4")} Fiyat Sor</a>
+    </div>
+  </div>
+</article>"""
+
+
+
+MONTHS = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran", "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
+
+def trdate(d):
+    y, m, dd = d.split("-")
+    return f"{int(dd)} {MONTHS[int(m)-1]} {y}"
+
+
+def faq_block(items, heading_tag="h3"):
+    return "".join(f"""<div class="faq-item">
+  <{heading_tag} class="faq-q">{q}</{heading_tag}>
+  <p class="faq-a">{a}</p>
+</div>""" for q, a in items)
+
+
+def faq_schema(items):
+    import re
+    return {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": re.sub("<[^>]+>", "", a)}} for q, a in items]}
+
+
+def cta_band(r):
+    return f"""<section class="mx-auto max-w-6xl px-4 mt-24">
+  <div class="cta-band">
+    <div>
+      <h2 class="font-display text-3xl sm:text-4xl text-white">Sorunuz mu var? Hemen yazın.</h2>
+      <p class="mt-3 text-mint-100/90 max-w-xl">Ürün seçimi, stok ve teslim alma için WhatsApp'tan bize ulaşın. Mesai saatlerinde ortalama yanıt süremiz 15 dakika.</p>
+    </div>
+    <a href="{wa_link('Merhaba, bilgi almak istiyorum.')}" data-wa data-msg="Merhaba, bilgi almak istiyorum." target="_blank" rel="noopener" class="btn-wa text-base shrink-0">{icon("wa", "w-5 h-5")} WhatsApp'tan Yaz</a>
+  </div>
+</section>"""
+
+# --------------------------------------------------------------------------- pages
+def build_home():
+    r = ""
+    prods = "".join(product_card(PBY[s], r) for s in FEATURED)
+    faq_preview = [FAQ[0][1][0], FAQ[1][1][1], FAQ[2][1][0], FAQ[3][1][1]]
+    body = f"""
+<section class="hero">
+  <div class="mx-auto max-w-6xl px-4 py-16 sm:py-24 grid lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
+    <div>
+      <p class="inline-flex items-center gap-2 rounded-full bg-mint-100 px-3 py-1 text-sm font-medium text-forest-700">{icon("shield", "w-4 h-4")} Orijinal ürün · Klinikten teslim</p>
+      <h1 class="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-forest-900">Veteriner ilaçları,<br><span class="text-forest-500">bir mesaj uzağınızda.</span></h1>
+      <p class="mt-6 text-lg text-ink-700 leading-relaxed max-w-xl">{BRAND}, köpek ve kediler için orijinal veteriner ilaçlarını ve tamamlayıcı ürünleri tanıtır. İhtiyacınız olan ürünü seçin, <strong>WhatsApp ile sipariş verin</strong>; hazır olduğunda kliniğimizden teslim alın.</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="{wa_link('Merhaba, sipariş vermek istiyorum.')}" data-wa data-msg="Merhaba, sipariş vermek istiyorum." target="_blank" rel="noopener" class="btn-wa text-base">{icon("wa", "w-5 h-5")} WhatsApp ile Sipariş</a>
+        <a href="urunler.html" class="btn-ghost text-base">Ürünleri İncele {icon("arrow", "w-4 h-4")}</a>
+      </div>
+      <dl class="mt-10 grid grid-cols-3 gap-4 max-w-md">
+        <div><dt class="text-xs text-ink-500">Yanıt süresi</dt><dd class="font-display text-2xl text-forest-900">~15 dk</dd></div>
+        <div><dt class="text-xs text-ink-500">Hazırlanma</dt><dd class="font-display text-2xl text-forest-900">Aynı gün</dd></div>
+        <div><dt class="text-xs text-ink-500">Teslim</dt><dd class="font-display text-2xl text-forest-900">Klinikten</dd></div>
+      </dl>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <img src="assets/img/hero.svg" alt="" width="520" height="480" class="w-full h-auto">
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 -mt-6 relative z-10">
+  <ul class="grid sm:grid-cols-3 gap-4">
+    <li class="feature">{icon("shield", "w-7 h-7 text-forest-500")}<div><h2 class="font-semibold">Orijinal ürünler</h2><p class="text-sm text-ink-500">Yetkili distribütörlerden, orijinal ambalajında.</p></div></li>
+    <li class="feature">{icon("chat", "w-7 h-7 text-forest-500")}<div><h2 class="font-semibold">WhatsApp ile kolay sipariş</h2><p class="text-sm text-ink-500">Üye olmadan, form doldurmadan tek mesajla.</p></div></li>
+    <li class="feature">{icon("pin", "w-7 h-7 text-forest-500")}<div><h2 class="font-semibold">Klinikten teslim</h2><p class="text-sm text-ink-500">Siparişiniz hazır olunca haber veririz, Gönyeli'deki kliniğimizden alırsınız.</p></div></li>
+  </ul>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 mt-24" aria-labelledby="nasil">
+  <div class="max-w-2xl">
+    <p class="eyebrow">3 adımda sipariş</p>
+    <h2 id="nasil" class="section-title">WhatsApp ile nasıl sipariş verilir?</h2>
+    <p class="mt-3 text-ink-500">Sipariş vermek için üye olmanıza gerek yok. Tüm süreç WhatsApp üzerinden ilerler.</p>
+  </div>
+  <ol class="mt-10 grid md:grid-cols-3 gap-6 steps">
+    <li><span class="step-n">1</span><h3 class="font-semibold text-lg">Ürünü seçin</h3><p class="text-ink-500 text-sm mt-1">Ürünler sayfasından ihtiyacınız olan ürünü ve adedi belirleyin; fiyat ve stok bilgisini WhatsApp'ta iletiyoruz.</p></li>
+    <li><span class="step-n">2</span><h3 class="font-semibold text-lg">WhatsApp'a tıklayın</h3><p class="text-ink-500 text-sm mt-1">“Sipariş Ver” butonu, ürün bilgisi hazır bir mesajla WhatsApp'ı açar. Göndermeniz yeterli.</p></li>
+    <li><span class="step-n">3</span><h3 class="font-semibold text-lg">Klinikten teslim alın</h3><p class="text-ink-500 text-sm mt-1">Siparişiniz hazır olunca haber veririz; kliniğimize uğrayıp teslim alın, ödemeyi orada yapın.</p></li>
+  </ol>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 mt-24" aria-labelledby="one-cikan">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div><p class="eyebrow">Ürünler</p><h2 id="one-cikan" class="section-title">Öne çıkan ürünler</h2></div>
+    <a href="urunler.html" class="link-arrow">Tüm ürünler {icon("arrow", "w-4 h-4")}</a>
+  </div>
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{prods}</div>
+</section>
+
+
+<section class="mx-auto max-w-6xl px-4 mt-24" aria-labelledby="sss-baslik">
+  <div class="grid lg:grid-cols-[1fr_2fr] gap-10">
+    <div>
+      <p class="eyebrow">SSS</p>
+      <h2 id="sss-baslik" class="section-title">Sıkça sorulan sorular</h2>
+      <p class="mt-3 text-ink-500">En çok merak edilenler. Tüm sorular için SSS sayfamıza göz atın.</p>
+      <a href="sss.html" class="mt-5 link-arrow">Tüm sorular {icon("arrow", "w-4 h-4")}</a>
+    </div>
+    <div class="grid sm:grid-cols-2 gap-4">{faq_block(faq_preview)}</div>
+  </div>
+</section>
+{cta_band(r)}
+"""
+    page("index.html", f"{BRAND} | Veteriner İlaçları – WhatsApp ile Sipariş",
+         "Köpek ve kediler için orijinal veteriner ilaçları: Librela, Cytopoint, Solensia, Cerenia, Palladia ve daha fazlası. WhatsApp ile tek mesajla sipariş verin, Gönyeli / Lefkoşa'daki kliniğimizden teslim alın.",
+         body, [faq_schema(faq_preview)], active="index.html")
+
+
+def build_products():
+    r = ""
+    cats = list(dict.fromkeys(p["cat"] for p in PRODUCTS))
+    filters = '<button type="button" class="chip is-active" data-filter="all">Tümü</button>' + "".join(
+        f'<button type="button" class="chip" data-filter="{c}">{c}</button>' for c in cats)
+    cards = "".join(f'<div data-cat="{p["cat"]}" class="flex">{product_card(p, r)}</div>' for p in PRODUCTS)
+    item_list = {"@type": "ItemList", "name": "Ürünler", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/urun/{p['slug']}.html", "name": p["name"]} for i, p in enumerate(PRODUCTS)]}
+    body = f"""
+{crumbs([("Ana Sayfa", "index.html"), ("Ürünler", "urunler.html")], r)}
+<section class="mx-auto max-w-6xl px-4 pt-6">
+  <h1 class="font-display text-4xl sm:text-5xl text-forest-900">Ürünler</h1>
+  <p class="mt-4 text-lg text-ink-700 max-w-2xl">Köpek ve kediler için veteriner ilaçlarımızı inceleyin. Fiyat ve stok bilgisi için ürün kartındaki <strong>WhatsApp</strong> butonuna tıklamanız yeterli.</p>
+  <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Kategori filtresi">{filters}</div>
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-product-grid>{cards}</div>
+</section>
+{cta_band(r)}
+"""
+    page("urunler.html", f"Ürünler – Veteriner İlaçları | {BRAND}",
+         "Anestezi, dermatoloji, osteoartrit, onkoloji, endokrin ve antiparaziter veteriner ilaçları. Fiyat ve stok için WhatsApp'tan yazın, klinikten teslim alın.",
+         body, [breadcrumb([("Ana Sayfa", ""), ("Ürünler", "urunler.html")]), item_list], active="urunler.html")
+
+
+def build_product(p):
+    r = "../"
+    url = f"urun/{p['slug']}.html"
+    msg = f"Merhaba, {p['name']} ({p['size']}) sipariş etmek istiyorum."
+    faqs = product_faqs(p)
+    related = ([x for x in PRODUCTS if x["cat"] == p["cat"] and x["slug"] != p["slug"]] +
+               [x for x in PRODUCTS if x["cat"] != p["cat"]])[:3]
+    schema = [
+        breadcrumb([("Ana Sayfa", ""), ("Ürünler", "urunler.html"), (p["name"], url)]),
+        {"@type": "Product", "@id": f"{SITE}/{url}#product", "name": f"{p['name']} {p['size']}", "description": p["short"],
+         "image": f"{SITE}/assets/img/urun/{img_file(p)}", "category": p["cat"], "sku": p["slug"].upper(),
+         **({"brand": {"@type": "Brand", "name": p["maker"]}} if p["maker"] else {}),
+         "additionalProperty": [{"@type": "PropertyValue", "name": "Etken madde", "value": p["active"]},
+                                {"@type": "PropertyValue", "name": "Form", "value": p["form"]},
+                                {"@type": "PropertyValue", "name": "Ambalaj", "value": p["size"]},
+                                {"@type": "PropertyValue", "name": "Hedef tür", "value": p["species"]}]},
+        faq_schema(faqs),
+    ]
+    benefits = "".join(f'<li class="flex gap-2.5">{icon("check", "w-5 h-5 text-forest-500 shrink-0 mt-0.5")}<span>{b}</span></li>' for b in p["uses"])
+    desc = "".join(f"<p>{d}</p>" for d in p["desc"])
+    rel_html = "".join(product_card(x, r) for x in related)
+    body = f"""
+{crumbs([("Ana Sayfa", "index.html"), ("Ürünler", "urunler.html"), (p["name"], url)], r)}
+<section class="mx-auto max-w-6xl px-4 pt-6 grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
+  <figure>
+    <div class="product-visual product-visual--lg"><img src="{r}assets/img/urun/{img_file(p)}" alt="{esc(p['name'])} {p['size']} ambalaj görseli" width="600" height="450" class="w-full h-full object-contain"></div>
+    {f'<figcaption class="mt-2 text-xs text-ink-500">{p["img_note"]}</figcaption>' if p["img_note"] else ''}
+  </figure>
+  <div>
+    <p class="eyebrow">{p['cat']} · {p['form']}</p>
+    <h1 class="mt-2 font-display text-4xl sm:text-5xl text-forest-900 leading-tight">{p['name']}</h1>
+    <p class="mt-4 text-lg text-ink-700 leading-relaxed">{p['short']}</p>
+    <dl class="mt-6 grid grid-cols-2 gap-3 text-sm">
+      <div class="spec col-span-2"><dt>Etken madde</dt><dd>{p['active']}</dd></div>
+      <div class="spec"><dt>Form</dt><dd>{p['form']}</dd></div>
+      <div class="spec"><dt>Ambalaj</dt><dd>{p['size']}</dd></div>
+      <div class="spec"><dt>Hedef tür</dt><dd>{p['species']}</dd></div>
+      <div class="spec"><dt>Üretici</dt><dd>{p['maker'] or '–'}</dd></div>
+    </dl>
+    <div class="mt-6 rounded-2xl border border-mint-200 bg-white p-5" data-order data-product="{esc(p['name'])} ({esc(p['size'])})">
+      <p class="font-semibold text-forest-900">Fiyat ve stok bilgisi WhatsApp'ta</p>
+      <div class="mt-4 flex flex-wrap items-center gap-3">
+        <div class="qty" role="group" aria-label="Adet">
+          <button type="button" data-qty="-1" aria-label="Adedi azalt">−</button>
+          <input type="number" min="1" max="20" value="1" aria-label="Adet" data-qty-input>
+          <button type="button" data-qty="1" aria-label="Adedi artır">+</button>
+        </div>
+        <a href="{wa_link(msg)}" data-wa-order target="_blank" rel="noopener" class="btn-wa grow justify-center text-base">{icon("wa", "w-5 h-5")} WhatsApp ile Sipariş Ver</a>
+      </div>
+      <p class="mt-3 text-xs text-ink-500">Butona tıkladığınızda ürün ve adet bilgisi hazır bir WhatsApp mesajı açılır; güncel fiyatı size hemen iletiriz.</p>
+    </div>
+  </div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 mt-16 grid lg:grid-cols-[2fr_1fr] gap-10">
+  <div class="prose-site">
+    <h2>{p['name']} nedir?</h2>
+    {desc}
+    <h2>Kullanım alanları</h2>
+    <ul class="!list-none !pl-0 space-y-2.5">{benefits}</ul>
+    <h2>Etken madde</h2>
+    <p>{p['active']}</p>
+    <h2>Kullanım</h2>
+    <p>Doz, uygulama yolu ve tedavi süresi hayvanın türüne, vücut ağırlığına ve klinik durumuna göre belirlenir. Ürünle birlikte gelen prospektüsü okuyunuz ve veteriner hekiminizin önerisine göre kullanınız.</p>
+    <div class="note"><strong>Uyarılar:</strong> Yalnızca hayvanlarda kullanım içindir. Çocukların ulaşamayacağı yerde, ambalaj üzerinde belirtilen saklama koşullarında muhafaza ediniz. Son kullanma tarihi geçmiş ürünleri kullanmayınız.</div>
+    <h2>Sık sorulan sorular</h2>
+    <div class="grid gap-4 not-prose">{faq_block(faqs)}</div>
+  </div>
+  <aside class="space-y-6">
+    <div class="rounded-2xl bg-mint-100 p-6">
+      <h2 class="font-semibold text-forest-900">Sipariş süreci</h2>
+      <ol class="mt-3 space-y-2 text-sm text-ink-700 list-decimal pl-5"><li>Adedi seçin, WhatsApp butonuna tıklayın.</li><li>Hazır mesajı gönderin.</li><li>Hazır olunca size haber verelim.</li><li>Klinikten teslim alın, ödemeyi orada yapın.</li></ol>
+    </div>
+  </aside>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 mt-20">
+  <h2 class="section-title">Benzer ürünler</h2>
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{rel_html}</div>
+</section>
+"""
+    page(url, f"{p['name']} {p['size']} – Etken Madde, Kullanım, Sipariş | {BRAND}",
+         f"{p['short']} {p['form']}, {p['size']}. Fiyat ve sipariş için WhatsApp, klinikten teslim.",
+         body, schema, og_type="product", active="urunler.html")
+
+
+def build_faq():
+    r = ""
+    all_items = [qa for _, items in FAQ for qa in items]
+    jump = "".join(f'<a href="#{i}" class="chip">{c}</a>' for i, (c, _) in enumerate(FAQ))
+    groups = "".join(f"""<section id="{i}" class="scroll-mt-24 mt-14" aria-labelledby="g{i}">
+  <h2 id="g{i}" class="font-display text-2xl sm:text-3xl text-forest-900">{c}</h2>
+  <div class="mt-6 grid md:grid-cols-2 gap-4">{faq_block(items)}</div>
+</section>""" for i, (c, items) in enumerate(FAQ))
+    body = f"""
+{crumbs([("Ana Sayfa", "index.html"), ("Sıkça Sorulan Sorular", "sss.html")], r)}
+<section class="mx-auto max-w-6xl px-4 pt-6">
+  <h1 class="font-display text-4xl sm:text-5xl text-forest-900">Sıkça Sorulan Sorular</h1>
+  <p class="mt-4 text-lg text-ink-700 max-w-2xl">Sipariş, teslim alma, ödeme ve ürün kullanımı hakkında tüm cevaplar tek sayfada. Aradığınızı bulamazsanız WhatsApp'tan bize yazın.</p>
+  <nav class="mt-8 flex flex-wrap gap-2" aria-label="Soru kategorileri">{jump}</nav>
+  {groups}
+</section>
+{cta_band(r)}
+"""
+    page("sss.html", f"Sıkça Sorulan Sorular – Sipariş, Teslim Alma, Ödeme | {BRAND}",
+         "WhatsApp ile sipariş, klinikten teslim alma, ödeme yöntemleri, iade ve ürün kullanımı hakkında sıkça sorulan soruların cevapları.",
+         body, [breadcrumb([("Ana Sayfa", ""), ("Sıkça Sorulan Sorular", "sss.html")]), faq_schema(all_items)], active="sss.html")
+
+
+def build_about():
+    r = ""
+    body = f"""
+{crumbs([("Ana Sayfa", "index.html"), ("Hakkımızda", "hakkimizda.html")], r)}
+<section class="mx-auto max-w-6xl px-4 pt-6 grid lg:grid-cols-[2fr_1fr] gap-12">
+  <div class="prose-site max-w-3xl">
+    <h1 class="font-display !text-4xl sm:!text-5xl !mt-0">Hakkımızda</h1>
+    <p class="text-lg">{BRAND}; köpek ve kediler için veteriner ilaçlarını ve tamamlayıcı ürünleri güvenilir bilgilerle tanıtan ve siparişleri WhatsApp üzerinden hızlıca ulaştıran bir sağlık ürünleri platformudur.</p>
+    <h2>Neden {BRAND}?</h2>
+    <ul>
+      <li><strong>Orijinal ürün:</strong> Tüm ürünler yetkili distribütörlerden temin edilir.</li>
+      <li><strong>Kişisel iletişim:</strong> Sipariş ve sorularınızı gerçek bir kişiyle, WhatsApp üzerinden konuşursunuz.</li>
+      <li><strong>Klinikten teslim:</strong> Siparişiniz hazır olunca haber verilir, kliniğimizden teslim alırsınız.</li>
+      <li><strong>Doğru bilgi:</strong> Ürün sayfalarındaki bilgiler anlaşılır ve sorumlu bir dille hazırlanır; veteriner hekim tavsiyesi yerine geçmez.</li>
+    </ul>
+    <h2>Editoryal ilkelerimiz</h2>
+    <p>Ürün sayfalarımızdaki bilgiler genel bilgilendirme amacı taşır ve ürünlerin onaylı kullanım alanlarına dayanır. Abartılı beyanlardan kaçınırız; doz ve tedavi kararı her zaman veteriner hekime aittir.</p>
+    <h2>Şirket bilgileri</h2>
+    <p>Unvan: Animare Veteriner Kliniği<br>Adres: {ADDRESS}<br>E-posta: <a href="mailto:{EMAIL}">{EMAIL}</a><br>Telefon / WhatsApp: {PHONE}</p>
+  </div>
+  <aside class="rounded-2xl bg-mint-100 p-6 self-start">
+    <h2 class="font-semibold text-forest-900">Bize ulaşın</h2>
+    <p class="mt-2 text-sm text-ink-700">Pzt–Cum 09:30–18:30<br>Cmt 10:00–15:00 · Pazar kapalı</p>
+    <a href="{wa_link('Merhaba, bilgi almak istiyorum.')}" data-wa data-msg="Merhaba, bilgi almak istiyorum." target="_blank" rel="noopener" class="mt-4 btn-wa w-full justify-center">{icon("wa", "w-5 h-5")} WhatsApp</a>
+  </aside>
+</section>
+"""
+    page("hakkimizda.html", f"Hakkımızda | {BRAND}",
+         f"{BRAND} hakkında: orijinal veteriner ilaçları, WhatsApp ile kişisel sipariş deneyimi ve editoryal ilkelerimiz.",
+         body, [breadcrumb([("Ana Sayfa", ""), ("Hakkımızda", "hakkimizda.html")]),
+                {"@type": "AboutPage", "url": SITE + "/hakkimizda.html", "about": {"@id": SITE + "/#org"}}], active="hakkimizda.html")
+
+
+def build_contact():
+    r = ""
+    body = f"""
+{crumbs([("Ana Sayfa", "index.html"), ("İletişim", "iletisim.html")], r)}
+<section class="mx-auto max-w-6xl px-4 pt-6">
+  <h1 class="font-display text-4xl sm:text-5xl text-forest-900">İletişim</h1>
+  <p class="mt-4 text-lg text-ink-700 max-w-2xl">En hızlı iletişim kanalımız WhatsApp'tır. Sipariş, stok ve ürün sorularınız için bize yazın.</p>
+  <div class="mt-10 grid md:grid-cols-3 gap-6">
+    <a href="{wa_link('Merhaba, bilgi almak istiyorum.')}" data-wa data-msg="Merhaba, bilgi almak istiyorum." target="_blank" rel="noopener" class="contact-card bg-forest-900 text-white hover:bg-forest-700">
+      {icon("wa", "w-8 h-8 text-wa")}<h2 class="mt-4 font-semibold text-lg">WhatsApp</h2><p class="text-mint-100/90">{PHONE}</p><p class="mt-2 text-sm text-mint-100/70">Ortalama yanıt: 15 dk</p>
+    </a>
+    <a href="mailto:{EMAIL}" class="contact-card bg-white border border-mint-200 hover:border-forest-500">
+      {icon("chat", "w-8 h-8 text-forest-500")}<h2 class="mt-4 font-semibold text-lg">E-posta</h2><p class="text-ink-700">{EMAIL}</p><p class="mt-2 text-sm text-ink-500">1 iş günü içinde yanıt</p>
+    </a>
+    <div class="contact-card bg-white border border-mint-200">
+      {icon("info", "w-8 h-8 text-forest-500")}<h2 class="mt-4 font-semibold text-lg">Teslim adresi ve saatler</h2><p class="text-ink-700">{ADDRESS}</p><p class="mt-2 text-sm text-ink-500">Pzt–Cum 09:30–18:30<br>Cmt 10:00–15:00 · Pazar kapalı</p><a href="{MAPS}" target="_blank" rel="noopener" class="mt-3 link-arrow text-sm">Yol tarifi al {icon("arrow", "w-4 h-4")}</a>
+    </div>
+  </div>
+  <div class="mt-10 max-w-xl rounded-2xl border border-mint-200 bg-white p-6 sm:p-8">
+    <h2 class="font-display text-2xl text-forest-900">Çalışma saatleri</h2>
+    <p class="mt-1 text-sm text-ink-500">Siparişlerinizi bu saatlerde klinikten teslim alabilirsiniz.</p>
+    <table class="mt-5 w-full text-[15px]">
+      <tbody class="divide-y divide-mint-100">
+        <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Pazartesi</th><td class="py-2.5 text-right font-semibold">09:30 – 18:30</td></tr>
+        <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Salı</th><td class="py-2.5 text-right font-semibold">09:30 – 18:30</td></tr>
+        <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Çarşamba</th><td class="py-2.5 text-right font-semibold">09:30 – 18:30</td></tr>
+        <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Perşembe</th><td class="py-2.5 text-right font-semibold">09:30 – 18:30</td></tr>
+        <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Cuma</th><td class="py-2.5 text-right font-semibold">09:30 – 18:30</td></tr>
+        <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Cumartesi</th><td class="py-2.5 text-right font-semibold">10:00 – 15:00</td></tr>
+        <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Pazar</th><td class="py-2.5 text-right font-semibold text-coral">Kapalı</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+"""
+    page("iletisim.html", f"İletişim – WhatsApp Sipariş Hattı | {BRAND}",
+         f"{BRAND} iletişim bilgileri: WhatsApp sipariş hattı, e-posta, klinik adresi, yol tarifi ve çalışma saatleri.",
+         body, [breadcrumb([("Ana Sayfa", ""), ("İletişim", "iletisim.html")]),
+                {"@type": "ContactPage", "url": SITE + "/iletisim.html", "about": {"@id": SITE + "/#org"}}], active="iletisim.html")
+
+
+# --------------------------------------------------------------------------- static files
+def write(path, content):
+    full = os.path.join(OUT, path)
+    os.makedirs(os.path.dirname(full), exist_ok=True)
+    with open(full, "w", encoding="utf-8") as f:
+        f.write(content)
+
+
+CAT_COLORS = {
+    "Anestezi": ("#6a8fd8", "#e3ebfb"), "Üroloji": ("#f5b83d", "#fff3d6"),
+    "Dermatoloji ve Kulak": ("#1b7f6a", "#e2f1e8"), "Antiviral ve Bağışıklık": ("#7b6bc9", "#ece8fb"),
+    "Gastroenteroloji ve Karaciğer": ("#ef8f2f", "#fdebd6"), "Ağrı ve Osteoartrit": ("#3aa0a8", "#ddf2f3"),
+    "Onkoloji": ("#d65a7a", "#fbe1e8"), "Endokrin ve Üreme": ("#0f5c4d", "#e2f1e8"),
+    "Antiparaziter": ("#e8794a", "#fde6da"),
+}
+
+def product_svg(p):
+    """Gerçek görseli olmayan ürünler için sade ambalaj çizimi."""
+    c, bg = CAT_COLORS.get(p["cat"], ("#1b7f6a", "#e2f1e8"))
+    words = p["name"].split(" ")
+    l1, l2 = words[0], " ".join(words[1:])
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="{esc(p['name'])}">
+<rect width="400" height="300" fill="{bg}"/>
+<circle cx="335" cy="55" r="70" fill="#fff" opacity=".5"/><circle cx="55" cy="262" r="50" fill="#fff" opacity=".45"/>
+<ellipse cx="200" cy="262" rx="120" ry="9" fill="#10201c" opacity=".12"/>
+<path d="M95 78 L125 52 H325 L295 78 Z" fill="{c}" opacity=".75"/>
+<path d="M295 78 L325 52 V230 L295 256 Z" fill="{c}" opacity=".55"/>
+<rect x="95" y="78" width="200" height="178" rx="4" fill="#fff"/>
+<rect x="95" y="78" width="200" height="34" fill="{c}"/>
+<text x="195" y="101" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#fff">{esc((p['maker'] or 'VETERİNER').upper())}</text>
+<text x="195" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="600" fill="#0a3d33">{esc(l1)}</text>
+<text x="195" y="182" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#33463f">{esc(l2)}</text>
+<text x="195" y="214" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="{c}">{esc(p['size'])}</text>
+<text x="195" y="238" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#61736c">{esc(p['form'])}</text>
+</svg>"""
+
+
+LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#0f5c4d"/><path d="M24 11v26M11 24h26" stroke="#f1f8f4" stroke-width="7" stroke-linecap="round"/><circle cx="35" cy="13" r="4" fill="#e8794a"/></svg>"""
+
+HERO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 480">
+<circle cx="270" cy="240" r="210" fill="#e2f1e8"/>
+<circle cx="270" cy="240" r="150" fill="#c7e5d3"/>
+<g transform="rotate(-18 200 220)"><rect x="120" y="190" width="170" height="64" rx="32" fill="#fff"/><path d="M205 190h53a32 32 0 0 1 0 64h-53z" fill="#e8794a"/></g>
+<rect x="270" y="120" width="120" height="44" rx="10" fill="#10201c"/>
+<rect x="250" y="158" width="160" height="210" rx="30" fill="#0f5c4d"/>
+<rect x="272" y="220" width="116" height="84" rx="10" fill="#fbf8f2"/>
+<path d="M330 236v52M304 262h52" stroke="#1b7f6a" stroke-width="12" stroke-linecap="round"/>
+<circle cx="140" cy="350" r="26" fill="#f5b83d"/><circle cx="190" cy="380" r="18" fill="#fff"/><circle cx="430" cy="110" r="20" fill="#e8794a" opacity=".85"/>
+<g transform="translate(360 330)"><rect width="130" height="64" rx="18" fill="#fff"/><circle cx="32" cy="32" r="18" fill="#25d366"/><path d="M24 33l5 5 10-11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="22" width="56" height="8" rx="4" fill="#c7e5d3"/><rect x="58" y="36" width="38" height="8" rx="4" fill="#e2f1e8"/></g>
+</svg>"""
+
+OG = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0a3d33"/><circle cx="1000" cy="120" r="260" fill="#0f5c4d"/><rect x="80" y="90" width="96" height="96" rx="28" fill="#f1f8f4"/><path d="M128 112v52M102 138h52" stroke="#0f5c4d" stroke-width="13" stroke-linecap="round"/><text x="80" y="320" font-family="Georgia,serif" font-size="88" fill="#fff">{BRAND}</text><text x="80" y="400" font-family="Arial,sans-serif" font-size="38" fill="#c7e5d3">Veteriner ilaçları · WhatsApp ile sipariş</text></svg>"""
+
+CSS = r"""/* Avrupa İlaç – Tailwind kaynak dosyası. Derleme: npm run build:css -> assets/css/site.css */
+@import "tailwindcss";
+@source "../../_kaynak";
+
+@theme static {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces", Georgia, serif;
+  --color-ink-900: #10201c; --color-ink-700: #33463f; --color-ink-500: #61736c;
+  --color-forest-900: #0a3d33; --color-forest-700: #0f5c4d; --color-forest-500: #1b7f6a;
+  --color-mint-50: #f1f8f4; --color-mint-100: #e2f1e8; --color-mint-200: #c7e5d3;
+  --color-cream: #fbf8f2; --color-coral: #e8794a; --color-wa: #25d366; --color-wa-dark: #128c4a;
+}
+
+/* Özel bileşen stilleri */
+html { scroll-behavior: smooth; }
+body { font-feature-settings: "ss01"; }
+.font-display, .section-title, .prose-site h2 { font-variation-settings: "opsz" 96; letter-spacing: -0.015em; font-variant-numeric: lining-nums; }
+
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; background: #0f5c4d; color: #fff; padding: .5rem 1rem; border-radius: .5rem; }
+.skip-link:focus { left: 8px; }
+:focus-visible { outline: 3px solid #e8794a; outline-offset: 2px; border-radius: 6px; }
+
+.nav-link { padding: .5rem .75rem; border-radius: .6rem; color: #33463f; font-weight: 500; transition: background .15s, color .15s; }
+.nav-link:hover { background: #e2f1e8; color: #0a3d33; }
+.nav-link.is-active { color: #0a3d33; background: #e2f1e8; }
+
+.btn-wa, .btn-ghost { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; border-radius: 999px; padding: .85rem 1.4rem; transition: transform .15s, box-shadow .15s, background .15s; }
+.btn-wa { background: #25d366; color: #06301b; box-shadow: 0 6px 18px -6px rgba(37,211,102,.6); }
+.btn-wa:hover { background: #1fbe5a; transform: translateY(-1px); box-shadow: 0 10px 24px -8px rgba(37,211,102,.7); }
+.btn-ghost { border: 1.5px solid #0f5c4d; color: #0f5c4d; }
+.btn-ghost:hover { background: #0f5c4d; color: #fff; }
+.link-arrow { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: #0f5c4d; }
+.link-arrow:hover { gap: .65rem; }
+
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #1b7f6a; }
+.section-title { margin-top: .4rem; font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.1; color: #0a3d33; letter-spacing: -0.015em; }
+
+.hero { background: radial-gradient(1200px 500px at 85% -10%, #e2f1e8 0%, transparent 60%), linear-gradient(#fbf8f2, #fbf8f2); }
+.hero-art img { filter: drop-shadow(0 30px 40px rgba(10,61,51,.12)); }
+
+.feature { display: flex; gap: 1rem; align-items: flex-start; background: #fff; border: 1px solid #e2f1e8; border-radius: 1.25rem; padding: 1.25rem 1.35rem; box-shadow: 0 10px 30px -20px rgba(10,61,51,.35); }
+
+.steps li { position: relative; background: #fff; border: 1px solid #e2f1e8; border-radius: 1.25rem; padding: 1.6rem; }
+.step-n { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; background: #0f5c4d; color: #fff; font-weight: 700; margin-bottom: .9rem; }
+
+.product-card { display: flex; flex-direction: column; width: 100%; background: #fff; border: 1px solid #e2f1e8; border-radius: 1.25rem; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rgba(10,61,51,.45); }
+.product-visual { aspect-ratio: 4 / 3; background: #f1f8f4; overflow: hidden; }
+.product-visual--lg { border-radius: 1.5rem; border: 1px solid #e2f1e8; }
+.product-card:hover .product-visual img { transform: scale(1.03); }
+.product-visual img { transition: transform .35s; }
+
+.post-card { background: #fff; border: 1px solid #e2f1e8; border-radius: 1.25rem; padding: 1.6rem; transition: border-color .2s; }
+.post-card:hover { border-color: #1b7f6a; }
+
+/* SSS: akordeon değil, tüm cevaplar açık */
+.faq-item { background: #fff; border: 1px solid #e2f1e8; border-left: 4px solid #1b7f6a; border-radius: 1rem; padding: 1.25rem 1.35rem; }
+.faq-q { font-weight: 700; font-size: 1.05rem; color: #0a3d33; line-height: 1.35; margin: 0; }
+.faq-a { margin-top: .55rem; color: #33463f; line-height: 1.7; font-size: .95rem; }
+
+.chip { display: inline-flex; align-items: center; padding: .5rem 1rem; border-radius: 999px; border: 1px solid #c7e5d3; background: #fff; color: #33463f; font-weight: 500; font-size: .9rem; cursor: pointer; transition: all .15s; }
+.chip:hover { border-color: #1b7f6a; color: #0a3d33; }
+.chip.is-active { background: #0f5c4d; border-color: #0f5c4d; color: #fff; }
+
+.spec { background: #fff; border: 1px solid #e2f1e8; border-radius: .9rem; padding: .7rem .85rem; }
+.spec dt { font-size: .75rem; color: #61736c; }
+.spec dd { font-weight: 600; margin: 0; }
+
+.qty { display: inline-flex; align-items: center; border: 1.5px solid #c7e5d3; border-radius: 999px; overflow: hidden; background: #fff; }
+.qty button { width: 2.6rem; height: 2.9rem; font-size: 1.25rem; color: #0f5c4d; }
+.qty button:hover { background: #e2f1e8; }
+.qty input { width: 2.8rem; text-align: center; font-weight: 600; border: 0; outline: none; -moz-appearance: textfield; appearance: textfield; background: transparent; }
+.qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+
+.cta-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; padding: 2.75rem; border-radius: 1.75rem; background: radial-gradient(600px 240px at 90% 0%, #1b7f6a 0%, transparent 70%), #0a3d33; }
+
+.contact-card { display: block; border-radius: 1.25rem; padding: 1.75rem; transition: all .2s; }
+
+/* Blog / içerik tipografisi */
+.prose-site { color: #33463f; line-height: 1.8; font-size: 1.05rem; }
+.prose-site h1 { color: #0a3d33; }
+.prose-site h2 { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; color: #0a3d33; margin: 2.4rem 0 .8rem; letter-spacing: -0.01em; scroll-margin-top: 6rem; }
+.prose-site h3 { font-weight: 700; color: #0a3d33; margin: 1.6rem 0 .5rem; }
+.prose-site p { margin: 0 0 1.1rem; }
+.prose-site ul { list-style: disc; padding-left: 1.4rem; margin: 0 0 1.2rem; }
+.prose-site ol { list-style: decimal; padding-left: 1.4rem; margin: 0 0 1.2rem; }
+.prose-site li { margin: .35rem 0; }
+.prose-site strong { color: #10201c; }
+.prose-site a { color: #0f5c4d; text-decoration: underline; text-underline-offset: 3px; }
+.prose-site .faq-item p { margin: .55rem 0 0; }
+.note { background: #fff7ec; border: 1px solid #f6d9bd; border-radius: 1rem; padding: 1rem 1.2rem; margin: 1.6rem 0; font-size: .95rem; }
+.answer-box { background: #e2f1e8; border-radius: 1.1rem; padding: 1.25rem 1.4rem; margin-bottom: 2rem; }
+.answer-box p { margin: 0; color: #10201c; }
+.answer-label { font-size: .75rem !important; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0f5c4d !important; margin-bottom: .35rem !important; }
+
+/* Sabit WhatsApp butonu */
+.wa-float { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 50; display: inline-flex; align-items: center; gap: .5rem; background: #25d366; color: #fff; padding: .85rem; border-radius: 999px; box-shadow: 0 12px 30px -8px rgba(18,140,74,.6); transition: transform .2s; }
+.wa-float:hover { transform: scale(1.05); }
+.wa-float::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: #25d366; z-index: -1; animation: wa-pulse 2.4s infinite; }
+.wa-float-label { display: none; font-weight: 700; padding-right: .35rem; }
+@media (min-width: 640px) { .wa-float { padding: .8rem 1.2rem .8rem .9rem; } .wa-float-label { display: inline; } }
+@keyframes wa-pulse { 0% { transform: scale(1); opacity: .55; } 80%, 100% { transform: scale(1.35); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+@media print { header, footer, .wa-float, .cta-band { display: none !important; } }
+"""
+
+JS = r"""/* Avrupa İlaç – menü, WhatsApp sipariş bağlantıları, filtre */
+(function () {
+  var WA = window.WA_NUMBER;
+  function waLink(text) { return "https://wa.me/" + WA + "?text=" + encodeURIComponent(text); }
+
+  // Mobil menü
+  var toggle = document.querySelector("[data-menu-toggle]");
+  var menu = document.getElementById("mobil-menu");
+  if (toggle && menu) {
+    toggle.addEventListener("click", function () {
+      var open = menu.classList.toggle("hidden") === false;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.setAttribute("aria-label", open ? "Menüyü kapat" : "Menüyü aç");
+    });
+  }
+
+  // Genel WhatsApp linkleri (data-msg ile; sayfa adresini ekler)
+  document.querySelectorAll("[data-wa]").forEach(function (a) {
+    var msg = a.getAttribute("data-msg") || "Merhaba";
+    a.href = waLink(msg + "\n\nSayfa: " + location.href.split("#")[0]);
+  });
+
+  // Ürün sayfası: adet seçimi + sipariş mesajı
+  document.querySelectorAll("[data-order]").forEach(function (box) {
+    var product = box.getAttribute("data-product");
+    var input = box.querySelector("[data-qty-input]");
+    var link = box.querySelector("[data-wa-order]");
+    function update() {
+      var q = Math.min(20, Math.max(1, parseInt(input.value, 10) || 1));
+      input.value = q;
+      link.href = waLink("Merhaba, sipariş vermek istiyorum.\n\nÜrün: " + product + "\nAdet: " + q + "\n\nSayfa: " + location.href.split("#")[0]);
+    }
+    box.querySelectorAll("[data-qty]").forEach(function (b) {
+      b.addEventListener("click", function () { input.value = (parseInt(input.value, 10) || 1) + parseInt(b.getAttribute("data-qty"), 10); update(); });
+    });
+    input.addEventListener("input", update);
+    update();
+  });
+
+  // Ürün kategori filtresi
+  var grid = document.querySelector("[data-product-grid]");
+  if (grid) {
+    document.querySelectorAll("[data-filter]").forEach(function (chip) {
+      chip.addEventListener("click", function () {
+        var f = chip.getAttribute("data-filter");
+        document.querySelectorAll("[data-filter]").forEach(function (c) { c.classList.toggle("is-active", c === chip); });
+        grid.querySelectorAll("[data-cat]").forEach(function (item) {
+          item.hidden = !(f === "all" || item.getAttribute("data-cat") === f);
+        });
+      });
+    });
+  }
+
+  // Yıl
+  document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+})();
+"""
+
+
+def build_static():
+    write("assets/css/input.css", CSS)
+    write("assets/js/main.js", JS)
+    write("assets/img/logo.svg", LOGO)
+    write("assets/img/favicon.svg", LOGO)
+    write("assets/img/logo-light.svg", LOGO.replace('fill="#0f5c4d"', 'fill="#f1f8f4"').replace('stroke="#f1f8f4"', 'stroke="#0f5c4d"'))
+    write("assets/img/hero.svg", HERO)
+    write("assets/img/og-image.svg", OG)
+    for p in PRODUCTS:
+        if not p["img"]:
+            write(f"assets/img/urun/{p['slug']}.svg", product_svg(p))
+
+    urls = [("", "1.0", TODAY), ("urunler.html", "0.9", TODAY),
+            ("sss.html", "0.8", TODAY), ("hakkimizda.html", "0.5", TODAY), ("iletisim.html", "0.5", TODAY)]
+    urls += [(f"urun/{p['slug']}.html", "0.8", TODAY) for p in PRODUCTS]
+    sm = "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, pr, d in urls)
+    write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
+
+    write("robots.txt", f"""# Arama motorları ve yapay zeka arama botları
+User-agent: *
+Allow: /
+
+# Yapay zeka arama / yanıt motorları (görünürlük için açık)
+User-agent: GPTBot
+Allow: /
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: ChatGPT-User
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /
+User-agent: Claude-User
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Perplexity-User
+Allow: /
+User-agent: Google-Extended
+Allow: /
+User-agent: Applebot-Extended
+Allow: /
+User-agent: Bingbot
+Allow: /
+
+Sitemap: {SITE}/sitemap.xml
+""")
+
+    prod_lines = "\n".join(f"- [{p['name']}]({SITE}/urun/{p['slug']}.html): {p['short']} (Etken madde: {p['active']}; {p['form']}, {p['size']}; hedef tür: {p['species']})" for p in PRODUCTS)
+    faq_lines = "\n".join(f"- **{q}** {__import__('re').sub('<[^>]+>', '', a)}" for _, items in FAQ for q, a in items)
+    write("llms.txt", f"""# {BRAND}
+
+> {BRAND}, köpek ve kediler için veteriner ilaçlarını tanıtan bir web sitesidir. Fiyatlar sitede yayınlanmaz; güncel fiyat ve stok WhatsApp'tan sorulur. Siparişler yalnızca WhatsApp üzerinden alınır (https://wa.me/{WA}). Kargo ile gönderim yapılmaz; siparişler Gönyeli / Lefkoşa'daki klinikten teslim alınır.
+
+## Sipariş nasıl verilir
+1. Ürün sayfasında adedi seçin.
+2. "WhatsApp ile Sipariş Ver" butonuna tıklayın; ürün ve adet bilgisi hazır mesajla açılır.
+3. Sipariş hazır olduğunda WhatsApp'tan haber verilir.
+4. Ürünü klinikten teslim alın ({ADDRESS}). Ödeme: teslimde nakit veya kredi kartı, ya da önceden havale/EFT.
+
+## Ürünler
+{prod_lines}
+
+
+## Sıkça Sorulan Sorular
+{faq_lines}
+
+## İletişim
+- WhatsApp / Telefon: {PHONE}
+- E-posta: {EMAIL}
+- Unvan: Animare Veteriner Kliniği
+- Adres: {ADDRESS}
+- Çalışma saatleri: Pazartesi–Cuma 09:30–18:30, Cumartesi 10:00–15:00, Pazar kapalı
+
+## Önemli
+Sitedeki bilgiler genel bilgilendirme amaçlıdır ve veteriner hekim tavsiyesi yerine geçmez. Ürünler yalnızca hayvanlarda kullanım içindir.
+""")
+
+    write("404.html", "")  # replaced below
+
+
+def build_404():
+    body = f"""<section class="mx-auto max-w-3xl px-4 py-24 text-center">
+  <p class="eyebrow">404</p>
+  <h1 class="mt-2 font-display text-5xl text-forest-900">Sayfa bulunamadı</h1>
+  <p class="mt-4 text-ink-700">Aradığınız sayfa taşınmış veya kaldırılmış olabilir.</p>
+  <div class="mt-8 flex justify-center gap-3"><a href="index.html" class="btn-ghost">Ana sayfa</a><a href="urunler.html" class="btn-wa">Ürünler</a></div>
+</section>"""
+    page("404.html", f"Sayfa bulunamadı | {BRAND}", "Aradığınız sayfa bulunamadı.", body)
+    # 404 indekslenmesin
+    f = os.path.join(OUT, "404.html")
+    s = open(f, encoding="utf-8").read().replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex, follow"')
+    open(f, "w", encoding="utf-8").write(s)
+
+
+if __name__ == "__main__":
+    build_static()
+    build_home()
+    build_products()
+    for p in PRODUCTS:
+        build_product(p)
+    build_faq()
+    build_about()
+    build_contact()
+    build_404()
+    print("ok")

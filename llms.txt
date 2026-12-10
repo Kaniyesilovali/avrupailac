@@ -1,0 +1,65 @@
+# Avrupa İlaç
+
+> Avrupa İlaç, köpek ve kediler için veteriner ilaçlarını tanıtan bir web sitesidir. Fiyatlar sitede yayınlanmaz; güncel fiyat ve stok WhatsApp'tan sorulur. Siparişler yalnızca WhatsApp üzerinden alınır (https://wa.me/905338449192). Kargo ile gönderim yapılmaz; siparişler Gönyeli / Lefkoşa'daki klinikten teslim alınır.
+
+## Sipariş nasıl verilir
+1. Ürün sayfasında adedi seçin.
+2. "WhatsApp ile Sipariş Ver" butonuna tıklayın; ürün ve adet bilgisi hazır mesajla açılır.
+3. Sipariş hazır olduğunda WhatsApp'tan haber verilir.
+4. Ürünü klinikten teslim alın (ŞHT Hüseyin Amca Cad. Mar 101 Dük: 1, Gönyeli / Lefkoşa, Kuzey Kıbrıs (KKTC)). Ödeme: teslimde nakit veya kredi kartı, ya da önceden havale/EFT.
+
+## Ürünler
+- [Isof Lutek (İzofluran)](https://avrupailac.animare.vet/urun/isof-lutek-izofluran-250-ml.html): Genel anestezinin başlatılması ve sürdürülmesi için kullanılan inhalasyon anesteziği. (Etken madde: İzofluran; İnhalasyon anesteziği (sıvı), 250 ml; hedef tür: Köpek, kedi ve diğer hayvan türleri)
+- [Propalin Şurup](https://avrupailac.animare.vet/urun/propalin-100-ml.html): Dişi köpeklerde üretral sfinkter yetersizliğine bağlı idrar kaçırmanın tedavisinde kullanılan oral şurup. (Etken madde: Fenilpropanolamin (50 mg/ml); Oral şurup, 100 ml; hedef tür: Köpek (dişi))
+- [Easotic Kulak Damlası](https://avrupailac.animare.vet/urun/easotic-10-ml.html): Köpeklerde dış kulak iltihabının (otitis eksterna) tedavisinde kullanılan kombine kulak süspansiyonu. (Etken madde: Hidrokortizon aseponat, mikonazol nitrat, gentamisin sülfat; Kulak damlası (süspansiyon), 10 ml; hedef tür: Köpek)
+- [Megaderm 4 ml](https://avrupailac.animare.vet/urun/megaderm-28x4-ml.html): Deri bariyerini ve tüy sağlığını destekleyen, omega-3 ve omega-6 içeren tamamlayıcı yem. (Etken madde: Omega-6 ve omega-3 yağ asitleri, E vitamini, B grubu vitaminleri, çinko; Oral solüsyon (tek dozluk poşet), 28 × 4 ml; hedef tür: Kedi ve 10 kg altı köpek)
+- [Megaderm 8 ml](https://avrupailac.animare.vet/urun/megaderm-28x8-ml.html): Büyük köpekler için deri bariyerini ve tüy sağlığını destekleyen, omega-3 ve omega-6 içeren tamamlayıcı yem. (Etken madde: Omega-6 ve omega-3 yağ asitleri, E vitamini, B grubu vitaminleri, çinko; Oral solüsyon (tek dozluk poşet), 28 × 8 ml; hedef tür: 10 kg üzeri köpek)
+- [Virbagen Omega](https://avrupailac.animare.vet/urun/virbagen-omega.html): Köpeklerde parvovirüs enfeksiyonunda ve kedilerde FeLV/FIV enfeksiyonlarında kullanılan rekombinant interferon. (Etken madde: Rekombinant kedi interferonu omega; Enjeksiyonluk liyofilizat + çözücü, 1 doz; hedef tür: Köpek, kedi)
+- [Cerenia Enjeksiyonluk Çözelti](https://avrupailac.animare.vet/urun/cerenia-20-ml.html): Köpek ve kedilerde kusmanın önlenmesi ve tedavisinde kullanılan NK1 reseptör antagonisti. (Etken madde: Maropitant (10 mg/ml); Enjeksiyonluk çözelti, 20 ml; hedef tür: Köpek, kedi)
+- [Solensia 7 mg/ml](https://avrupailac.animare.vet/urun/solensia-7-mg-ml.html): Kedilerde osteoartrite bağlı ağrının giderilmesi için ayda bir uygulanan monoklonal antikor. (Etken madde: Frunevetmab (7 mg/ml); Enjeksiyonluk çözelti, 1 × 1 ml; hedef tür: Kedi)
+- [Cytopoint 40 mg](https://avrupailac.animare.vet/urun/cytopoint-40-mg.html): Köpeklerde alerjik ve atopik dermatite bağlı kaşıntıyı kontrol eden monoklonal antikor. (Etken madde: Lokivetmab (40 mg/ml); Enjeksiyonluk çözelti, 2 × 1 ml (2 doz); hedef tür: Köpek)
+- [Stelfonta 1 mg/ml](https://avrupailac.animare.vet/urun/stelfonta.html): Köpeklerde mast hücreli tümörlerin, tümör içine enjeksiyonla tedavisinde kullanılan ilaç. (Etken madde: Tigilanol tiglat (1 mg/ml); Tümör içi enjeksiyonluk çözelti, 1 flakon; hedef tür: Köpek)
+- [Palladia 10 mg](https://avrupailac.animare.vet/urun/palladia-10-mg.html): Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü. (Etken madde: Toseranib fosfat (10 mg); Film kaplı tablet, 20 tablet; hedef tür: Köpek)
+- [Palladia 15 mg](https://avrupailac.animare.vet/urun/palladia-15-mg.html): Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü. (Etken madde: Toseranib fosfat (15 mg); Film kaplı tablet, 20 tablet; hedef tür: Köpek)
+- [Palladia 50 mg](https://avrupailac.animare.vet/urun/palladia-50-mg.html): Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü. (Etken madde: Toseranib fosfat (50 mg); Film kaplı tablet, 20 tablet; hedef tür: Köpek)
+- [Librela 15 mg/ml](https://avrupailac.animare.vet/urun/librela-15-mg.html): Köpeklerde osteoartrite bağlı ağrının giderilmesi için ayda bir uygulanan monoklonal antikor. (Etken madde: Bedinvetmab (15 mg/ml); Enjeksiyonluk çözelti, 2 × 1 ml (2 doz); hedef tür: Köpek)
+- [Librela 30 mg/ml](https://avrupailac.animare.vet/urun/librela-30-mg.html): Büyük köpeklerde osteoartrite bağlı ağrının giderilmesi için ayda bir uygulanan monoklonal antikor. (Etken madde: Bedinvetmab (30 mg/ml); Enjeksiyonluk çözelti, 2 × 1 ml (2 doz); hedef tür: Köpek)
+- [Vetoryl 10 mg](https://avrupailac.animare.vet/urun/vetoryl-10-mg.html): Köpeklerde Cushing sendromunun (hiperadrenokortisizm) tedavisinde kullanılan trilostan. (Etken madde: Trilostan (10 mg); Sert kapsül, 30 kapsül; hedef tür: Köpek)
+- [Vetoryl 30 mg](https://avrupailac.animare.vet/urun/vetoryl-30-mg.html): Köpeklerde Cushing sendromunun (hiperadrenokortisizm) tedavisinde kullanılan trilostan. (Etken madde: Trilostan (30 mg); Sert kapsül, 30 kapsül; hedef tür: Köpek)
+- [Suprelorin 4,7 mg](https://avrupailac.animare.vet/urun/suprelorin-4-7-mg.html): Erkek köpeklerde en az 6 ay süren geçici kısırlık sağlayan deslorelin implantı. (Etken madde: Deslorelin (4,7 mg); Deri altı implant, 2 implant; hedef tür: Erkek köpek)
+- [Suprelorin 9,4 mg](https://avrupailac.animare.vet/urun/suprelorin-9-4-mg.html): Erkek köpeklerde en az 12 ay süren geçici kısırlık sağlayan deslorelin implantı. (Etken madde: Deslorelin (9,4 mg); Deri altı implant, 2 implant; hedef tür: Erkek köpek, erkek gelincik)
+- [Ornipural](https://avrupailac.animare.vet/urun/ornipural-100-ml.html): Karaciğer ve sindirim fonksiyonlarını destekleyen hepatoprotektif enjeksiyonluk çözelti. (Etken madde: Betain, arjinin, ornitin, sitrülin, sorbitol; Enjeksiyonluk çözelti, 100 ml; hedef tür: Köpek, kedi, at, sığır, koyun, keçi, domuz)
+- [Atopica Kedi Oral Solüsyon](https://avrupailac.animare.vet/urun/atopica-kedi-100-mg-ml-5-ml.html): Kedilerde kronik alerjik dermatitin semptomatik tedavisinde kullanılan siklosporin oral solüsyonu. (Etken madde: Siklosporin (100 mg/ml); Oral solüsyon, 5 ml; hedef tür: Kedi)
+- [Milteforan 20 mg/ml – 60 ml](https://avrupailac.animare.vet/urun/milteforan-20-mg-ml-60-ml.html): Köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan oral miltefosin solüsyonu. (Etken madde: Miltefosin (20 mg/ml); Oral solüsyon, 60 ml; hedef tür: Köpek)
+- [Milteforan 20 mg/ml – 90 ml](https://avrupailac.animare.vet/urun/milteforan-20-mg-ml-90-ml.html): Büyük köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan oral miltefosin solüsyonu. (Etken madde: Miltefosin (20 mg/ml); Oral solüsyon, 90 ml; hedef tür: Köpek)
+- [Immiticide 25 mg/ml](https://avrupailac.animare.vet/urun/immiticide-25-mg-ml.html): Köpeklerde erişkin kalp kurdu (Dirofilaria immitis) enfeksiyonunun tedavisinde kullanılan melarsomin. (Etken madde: Melarsomin dihidroklorür (25 mg/ml); Enjeksiyonluk liyofilizat + çözücü, 5 × 2 ml; hedef tür: Köpek)
+
+
+## Sıkça Sorulan Sorular
+- **Nasıl sipariş verebilirim?** Ürün sayfasındaki “WhatsApp ile Sipariş Ver” butonuna tıklayın. Ürün adı ve adet bilgisi hazır bir mesajla WhatsApp'ta açılır; mesajı göndermeniz yeterlidir. Ekibimiz siparişinizi onaylar ve hazır olduğunda klinikten ne zaman teslim alabileceğinizi bildirir.
+- **Siparişim ne zaman onaylanır?** Mesai saatleri içinde gelen siparişler genellikle 15 dakika içinde WhatsApp üzerinden onaylanır. Mesai dışındaki siparişler ertesi iş günü ilk saatlerde yanıtlanır.
+- **Birden fazla ürünü tek siparişte alabilir miyim?** Evet. Ürünleri tek bir WhatsApp mesajında yazabilir ya da her ürün için butona tıklayıp aynı sohbete ekleyebilirsiniz.
+- **Siparişimi iptal edebilir veya değiştirebilir miyim?** Teslim almadan önce WhatsApp üzerinden yazarak siparişinizi ücretsiz iptal edebilir veya değiştirebilirsiniz.
+- **Kargo ile gönderim yapıyor musunuz?** Hayır, kargo ile gönderim yapmıyoruz. Siparişler WhatsApp üzerinden alınır ve klinikten teslim edilir.
+- **Siparişimi nereden teslim alırım?** Siparişinizi kliniğimizden teslim alabilirsiniz: ŞHT Hüseyin Amca Cad. Mar 101 Dük: 1, Gönyeli / Lefkoşa, Kuzey Kıbrıs (KKTC). Yol tarifi için İletişim sayfamızdaki harita bağlantısını kullanabilirsiniz.
+- **Siparişim ne zaman hazır olur?** Stokta bulunan ürünler genellikle aynı gün hazırlanır. Siparişiniz hazır olduğunda WhatsApp üzerinden size haber veririz.
+- **Hangi saatlerde teslim alabilirim?** Siparişinizi çalışma saatlerimizde teslim alabilirsiniz: hafta içi (Pazartesi–Cuma) 09:30–18:30, Cumartesi 10:00–15:00. Pazar günü kliniğimiz kapalıdır.
+- **Siparişimi başkası teslim alabilir mi?** Evet. Teslim alacak kişinin adını WhatsApp'tan önceden bildirmeniz yeterlidir.
+- **Hangi ödeme yöntemlerini kabul ediyorsunuz?** Ödemeyi ürünü teslim alırken klinikte nakit veya kredi kartı ile yapabilirsiniz. Dilerseniz havale/EFT ile önceden de ödeyebilirsiniz.
+- **Ödemeyi önceden yapmam gerekiyor mu?** Hayır. Ödemeyi ürünü klinikten teslim alırken yapabilirsiniz.
+- **Fiyatları neden sitede göremiyorum?** Ürün fiyatları stok ve kur durumuna göre değiştiği için sitede yayınlanmamaktadır. Güncel fiyat için ürün sayfasından WhatsApp'a yazmanız yeterlidir.
+- **Fatura alabilir miyim?** Evet, tüm siparişler için fatura düzenlenir. Kurumsal fatura için vergi bilgilerinizi WhatsApp'ta iletmeniz yeterlidir.
+- **Ürünler orijinal mi?** Tüm ürünler yetkili distribütörlerden temin edilir, orijinal ambalajında, son kullanma tarihi uygun şekilde gönderilir.
+- **Hayvanım için hangi ürünü kullanmalıyım?** Sitedeki bilgiler genel bilgilendirme amaçlıdır. Ürün seçimi, doz ve tedavi süresi için veteriner hekiminize danışın.
+- **Buzdolabında saklanması gereken ürünleri nasıl taşımalıyım?** Cytopoint, Librela, Solensia, Stelfonta ve Virbagen Omega gibi ürünler 2–8 °C'de saklanır. Teslim aldıktan sonra ürünü kısa sürede buzdolabına koyun; dondurmayın.
+- **Ürünü iade edebilir miyim?** Sağlık ve hijyen nedeniyle ambalajı açılmış ürünler iade alınmaz. Teslim alırken ürünü kontrol edebilirsiniz; hasarlı veya hatalı bir ürün fark ederseniz teslim sonrası 48 saat içinde bize ulaşın, ürün ücretsiz olarak değiştirilir.
+
+## İletişim
+- WhatsApp / Telefon: +90 533 844 91 92
+- E-posta: info@animare.vet
+- Unvan: Animare Veteriner Kliniği
+- Adres: ŞHT Hüseyin Amca Cad. Mar 101 Dük: 1, Gönyeli / Lefkoşa, Kuzey Kıbrıs (KKTC)
+- Çalışma saatleri: Pazartesi–Cuma 09:30–18:30, Cumartesi 10:00–15:00, Pazar kapalı
+
+## Önemli
+Sitedeki bilgiler genel bilgilendirme amaçlıdır ve veteriner hekim tavsiyesi yerine geçmez. Ürünler yalnızca hayvanlarda kullanım içindir.
