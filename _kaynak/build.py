@@ -701,7 +701,7 @@ def build_blog_index():
 {cta_band(r)}
 """
     page("blog.html", f"Blog – Köpek ve Kedi Sağlığı Rehberleri | {BRAND}",
-         "Köpek ve kedilerde osteoartrit, kaşıntı ve atopik dermatit, leishmaniasis, kalp kurdu ve veteriner ilaçlarının saklanması üzerine rehber yazılar.",
+         "Köpek ve kedi sağlığı rehberleri ve katalogdaki her veteriner ilacı için ayrıntılı bilgi: ne işe yarar, nasıl etki eder, nelere dikkat edilir.",
          body, [breadcrumb([("Ana Sayfa", ""), ("Blog", "blog.html")]), blog_schema], active="blog.html")
 
 
@@ -734,13 +734,13 @@ def build_post(post):
     <div class="answer-box mt-6"><p class="answer-label">Kısaca</p><p>{post['summary']}</p></div>
     {sections}
     <div class="note"><strong>Önemli:</strong> Bu yazı genel bilgilendirme amaçlıdır ve veteriner hekim muayenesi, teşhis veya tedavi yerine geçmez. İlaç seçimi, doz ve tedavi süresi için veteriner hekiminize danışınız.</div>
-    <h2 id="sik-sorulan-sorular">Sık sorulan sorular</h2>
+    <h2 id="sikca-sorulan-sorular">Sıkça Sorulan Sorular</h2>
     <div class="grid gap-4 not-prose">{faq_block(post["faqs"])}</div>
   </div>
   <aside class="space-y-6 lg:sticky lg:top-24 self-start">
     <nav class="rounded-2xl border border-mint-200 bg-white p-6" aria-label="İçindekiler">
       <h2 class="font-semibold text-forest-900">İçindekiler</h2>
-      <ol class="mt-3 space-y-2 text-sm text-ink-700 list-decimal pl-5">{toc}<li><a href="#sik-sorulan-sorular" class="hover:text-forest-700">Sık sorulan sorular</a></li></ol>
+      <ol class="mt-3 space-y-2 text-sm text-ink-700 list-decimal pl-5">{toc}<li><a href="#sikca-sorulan-sorular" class="hover:text-forest-700">Sıkça Sorulan Sorular</a></li></ol>
     </nav>
     <div class="rounded-2xl bg-mint-100 p-6">
       <h2 class="font-semibold text-forest-900">Sorunuz mu var?</h2>

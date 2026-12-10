@@ -243,3 +243,7 @@ POSTS = [
         products=["cytopoint-40-mg", "librela-15-mg", "solensia-7-mg-ml"],
     ),
 ]
+
+# İlaç rehberleri (her ilaç için bir yazı)
+from blog_ilac_rehberleri import ILAC_POSTS
+POSTS += ILAC_POSTS
