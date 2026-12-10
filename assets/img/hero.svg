@@ -1,11 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 480">
-<circle cx="270" cy="240" r="210" fill="#e2f1e8"/>
-<circle cx="270" cy="240" r="150" fill="#c7e5d3"/>
-<g transform="rotate(-18 200 220)"><rect x="120" y="190" width="170" height="64" rx="32" fill="#fff"/><path d="M205 190h53a32 32 0 0 1 0 64h-53z" fill="#e8794a"/></g>
-<rect x="270" y="120" width="120" height="44" rx="10" fill="#10201c"/>
-<rect x="250" y="158" width="160" height="210" rx="30" fill="#0f5c4d"/>
-<rect x="272" y="220" width="116" height="84" rx="10" fill="#fbf8f2"/>
-<path d="M330 236v52M304 262h52" stroke="#1b7f6a" stroke-width="12" stroke-linecap="round"/>
-<circle cx="140" cy="350" r="26" fill="#f5b83d"/><circle cx="190" cy="380" r="18" fill="#fff"/><circle cx="430" cy="110" r="20" fill="#e8794a" opacity=".85"/>
-<g transform="translate(360 330)"><rect width="130" height="64" rx="18" fill="#fff"/><circle cx="32" cy="32" r="18" fill="#25d366"/><path d="M24 33l5 5 10-11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="22" width="56" height="8" rx="4" fill="#c7e5d3"/><rect x="58" y="36" width="38" height="8" rx="4" fill="#e2f1e8"/></g>
+<circle cx="270" cy="240" r="210" fill="#dfeaff"/>
+<circle cx="270" cy="240" r="150" fill="#c3d9ff"/>
+<g transform="rotate(-18 200 220)"><rect x="120" y="190" width="170" height="64" rx="32" fill="#fff"/><path d="M205 190h53a32 32 0 0 1 0 64h-53z" fill="#f0a500"/></g>
+<rect x="270" y="120" width="120" height="44" rx="10" fill="#1a2332"/>
+<rect x="250" y="158" width="160" height="210" rx="30" fill="#1261d4"/>
+<rect x="272" y="220" width="116" height="84" rx="10" fill="#f8fafc"/>
+<path d="M330 236v52M304 262h52" stroke="#1776ff" stroke-width="12" stroke-linecap="round"/>
+<circle cx="140" cy="350" r="26" fill="#f5b83d"/><circle cx="190" cy="380" r="18" fill="#fff"/><circle cx="430" cy="110" r="20" fill="#f0a500" opacity=".85"/>
+<g transform="translate(360 330)"><rect width="130" height="64" rx="18" fill="#fff"/><circle cx="32" cy="32" r="18" fill="#25d366"/><path d="M24 33l5 5 10-11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="22" width="56" height="8" rx="4" fill="#c3d9ff"/><rect x="58" y="36" width="38" height="8" rx="4" fill="#dfeaff"/></g>
 </svg>

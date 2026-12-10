@@ -302,7 +302,7 @@ def page(path, title, desc, body, schema=None, og_type="website", active=""):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
-<meta name="theme-color" content="#0f5c4d">
+<meta name="theme-color" content="#1261d4">
 <link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -397,7 +397,7 @@ def product_card(p, r):
     <div class="product-visual"><img src="{r}assets/img/urun/{img_file(p)}" alt="{esc(p['name'])} {p['size']} ambalaj görseli" width="400" height="300" loading="lazy" class="w-full h-full object-contain"></div>
   </a>
   <div class="p-5 flex flex-col grow">
-    <p class="text-xs font-semibold uppercase tracking-wider text-forest-500">{p['cat']} · {p['form']}</p>
+    <p class="text-xs font-semibold uppercase tracking-wider text-forest-700">{p['cat']} · {p['form']}</p>
     <h3 class="mt-1.5 text-lg font-semibold"><a href="{r}urun/{p['slug']}.html" class="hover:text-forest-700">{p['name']}</a></h3>
     <p class="mt-2 text-sm text-ink-500 leading-relaxed grow">{p['short']}</p>
     <div class="mt-4 flex items-center justify-between gap-3">
@@ -725,7 +725,7 @@ def build_contact():
         <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Perşembe</th><td class="py-2.5 text-right font-semibold">09:30 – 18:30</td></tr>
         <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Cuma</th><td class="py-2.5 text-right font-semibold">09:30 – 18:30</td></tr>
         <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Cumartesi</th><td class="py-2.5 text-right font-semibold">10:00 – 15:00</td></tr>
-        <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Pazar</th><td class="py-2.5 text-right font-semibold text-coral">Kapalı</td></tr>
+        <tr><th scope="row" class="py-2.5 text-left font-normal text-ink-500">Pazar</th><td class="py-2.5 text-right font-semibold text-[#a36a00]">Kapalı</td></tr>
       </tbody>
     </table>
   </div>
@@ -755,40 +755,40 @@ CAT_COLORS = {
 
 def product_svg(p):
     """Gerçek görseli olmayan ürünler için sade ambalaj çizimi."""
-    c, bg = CAT_COLORS.get(p["cat"], ("#1b7f6a", "#e2f1e8"))
+    c, bg = CAT_COLORS.get(p["cat"], ("#1776ff", "#dfeaff"))
     words = p["name"].split(" ")
     l1, l2 = words[0], " ".join(words[1:])
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="{esc(p['name'])}">
 <rect width="400" height="300" fill="{bg}"/>
 <circle cx="335" cy="55" r="70" fill="#fff" opacity=".5"/><circle cx="55" cy="262" r="50" fill="#fff" opacity=".45"/>
-<ellipse cx="200" cy="262" rx="120" ry="9" fill="#10201c" opacity=".12"/>
+<ellipse cx="200" cy="262" rx="120" ry="9" fill="#1a2332" opacity=".12"/>
 <path d="M95 78 L125 52 H325 L295 78 Z" fill="{c}" opacity=".75"/>
 <path d="M295 78 L325 52 V230 L295 256 Z" fill="{c}" opacity=".55"/>
 <rect x="95" y="78" width="200" height="178" rx="4" fill="#fff"/>
 <rect x="95" y="78" width="200" height="34" fill="{c}"/>
 <text x="195" y="101" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#fff">{esc((p['maker'] or 'VETERİNER').upper())}</text>
-<text x="195" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="600" fill="#0a3d33">{esc(l1)}</text>
-<text x="195" y="182" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#33463f">{esc(l2)}</text>
+<text x="195" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="600" fill="#1a2332">{esc(l1)}</text>
+<text x="195" y="182" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#3f4a5c">{esc(l2)}</text>
 <text x="195" y="214" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="{c}">{esc(p['size'])}</text>
-<text x="195" y="238" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#61736c">{esc(p['form'])}</text>
+<text x="195" y="238" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">{esc(p['form'])}</text>
 </svg>"""
 
 
-LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#0f5c4d"/><path d="M24 11v26M11 24h26" stroke="#f1f8f4" stroke-width="7" stroke-linecap="round"/><circle cx="35" cy="13" r="4" fill="#e8794a"/></svg>"""
+LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#1261d4"/><path d="M24 11v26M11 24h26" stroke="#eff6ff" stroke-width="7" stroke-linecap="round"/><circle cx="35" cy="13" r="4" fill="#f0a500"/></svg>"""
 
 HERO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 480">
-<circle cx="270" cy="240" r="210" fill="#e2f1e8"/>
-<circle cx="270" cy="240" r="150" fill="#c7e5d3"/>
-<g transform="rotate(-18 200 220)"><rect x="120" y="190" width="170" height="64" rx="32" fill="#fff"/><path d="M205 190h53a32 32 0 0 1 0 64h-53z" fill="#e8794a"/></g>
-<rect x="270" y="120" width="120" height="44" rx="10" fill="#10201c"/>
-<rect x="250" y="158" width="160" height="210" rx="30" fill="#0f5c4d"/>
-<rect x="272" y="220" width="116" height="84" rx="10" fill="#fbf8f2"/>
-<path d="M330 236v52M304 262h52" stroke="#1b7f6a" stroke-width="12" stroke-linecap="round"/>
-<circle cx="140" cy="350" r="26" fill="#f5b83d"/><circle cx="190" cy="380" r="18" fill="#fff"/><circle cx="430" cy="110" r="20" fill="#e8794a" opacity=".85"/>
-<g transform="translate(360 330)"><rect width="130" height="64" rx="18" fill="#fff"/><circle cx="32" cy="32" r="18" fill="#25d366"/><path d="M24 33l5 5 10-11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="22" width="56" height="8" rx="4" fill="#c7e5d3"/><rect x="58" y="36" width="38" height="8" rx="4" fill="#e2f1e8"/></g>
+<circle cx="270" cy="240" r="210" fill="#dfeaff"/>
+<circle cx="270" cy="240" r="150" fill="#c3d9ff"/>
+<g transform="rotate(-18 200 220)"><rect x="120" y="190" width="170" height="64" rx="32" fill="#fff"/><path d="M205 190h53a32 32 0 0 1 0 64h-53z" fill="#f0a500"/></g>
+<rect x="270" y="120" width="120" height="44" rx="10" fill="#1a2332"/>
+<rect x="250" y="158" width="160" height="210" rx="30" fill="#1261d4"/>
+<rect x="272" y="220" width="116" height="84" rx="10" fill="#f8fafc"/>
+<path d="M330 236v52M304 262h52" stroke="#1776ff" stroke-width="12" stroke-linecap="round"/>
+<circle cx="140" cy="350" r="26" fill="#f5b83d"/><circle cx="190" cy="380" r="18" fill="#fff"/><circle cx="430" cy="110" r="20" fill="#f0a500" opacity=".85"/>
+<g transform="translate(360 330)"><rect width="130" height="64" rx="18" fill="#fff"/><circle cx="32" cy="32" r="18" fill="#25d366"/><path d="M24 33l5 5 10-11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="22" width="56" height="8" rx="4" fill="#c3d9ff"/><rect x="58" y="36" width="38" height="8" rx="4" fill="#dfeaff"/></g>
 </svg>"""
 
-OG = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#0a3d33"/><circle cx="1000" cy="120" r="260" fill="#0f5c4d"/><rect x="80" y="90" width="96" height="96" rx="28" fill="#f1f8f4"/><path d="M128 112v52M102 138h52" stroke="#0f5c4d" stroke-width="13" stroke-linecap="round"/><text x="80" y="320" font-family="Georgia,serif" font-size="88" fill="#fff">{BRAND}</text><text x="80" y="400" font-family="Arial,sans-serif" font-size="38" fill="#c7e5d3">Veteriner ilaçları · WhatsApp ile sipariş</text></svg>"""
+OG = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#1a2332"/><circle cx="1000" cy="120" r="260" fill="#1261d4"/><rect x="80" y="90" width="96" height="96" rx="28" fill="#eff6ff"/><path d="M128 112v52M102 138h52" stroke="#1261d4" stroke-width="13" stroke-linecap="round"/><text x="80" y="320" font-family="Georgia,serif" font-size="88" fill="#fff">{BRAND}</text><text x="80" y="400" font-family="Arial,sans-serif" font-size="38" fill="#c3d9ff">Veteriner ilaçları · WhatsApp ile sipariş</text></svg>"""
 
 CSS = r"""/* Avrupa İlaç – Tailwind kaynak dosyası. Derleme: npm run build:css -> assets/css/site.css */
 @import "tailwindcss";
@@ -797,10 +797,10 @@ CSS = r"""/* Avrupa İlaç – Tailwind kaynak dosyası. Derleme: npm run build:
 @theme static {
   --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
   --font-display: "Fraunces", Georgia, serif;
-  --color-ink-900: #10201c; --color-ink-700: #33463f; --color-ink-500: #61736c;
-  --color-forest-900: #0a3d33; --color-forest-700: #0f5c4d; --color-forest-500: #1b7f6a;
-  --color-mint-50: #f1f8f4; --color-mint-100: #e2f1e8; --color-mint-200: #c7e5d3;
-  --color-cream: #fbf8f2; --color-coral: #e8794a; --color-wa: #25d366; --color-wa-dark: #128c4a;
+  --color-ink-900: #1a2332; --color-ink-700: #3f4a5c; --color-ink-500: #6b7280;
+  --color-forest-900: #1a2332; --color-forest-700: #1261d4; --color-forest-500: #1776ff;
+  --color-mint-50: #eff6ff; --color-mint-100: #dfeaff; --color-mint-200: #c3d9ff;
+  --color-cream: #f8fafc; --color-coral: #f0a500; --color-wa: #25d366; --color-wa-dark: #128c4a;
 }
 
 /* Özel bileşen stilleri */
@@ -808,86 +808,86 @@ html { scroll-behavior: smooth; }
 body { font-feature-settings: "ss01"; }
 .font-display, .section-title, .prose-site h2 { font-variation-settings: "opsz" 96; letter-spacing: -0.015em; font-variant-numeric: lining-nums; }
 
-.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; background: #0f5c4d; color: #fff; padding: .5rem 1rem; border-radius: .5rem; }
+.skip-link { position: absolute; left: -999px; top: 8px; z-index: 100; background: #1261d4; color: #fff; padding: .5rem 1rem; border-radius: .5rem; }
 .skip-link:focus { left: 8px; }
-:focus-visible { outline: 3px solid #e8794a; outline-offset: 2px; border-radius: 6px; }
+:focus-visible { outline: 3px solid #1776ff; outline-offset: 2px; border-radius: 6px; }
 
-.nav-link { padding: .5rem .75rem; border-radius: .6rem; color: #33463f; font-weight: 500; transition: background .15s, color .15s; }
-.nav-link:hover { background: #e2f1e8; color: #0a3d33; }
-.nav-link.is-active { color: #0a3d33; background: #e2f1e8; }
+.nav-link { padding: .5rem .75rem; border-radius: .6rem; color: #3f4a5c; font-weight: 500; transition: background .15s, color .15s; }
+.nav-link:hover { background: #dfeaff; color: #1a2332; }
+.nav-link.is-active { color: #1a2332; background: #dfeaff; }
 
 .btn-wa, .btn-ghost { display: inline-flex; align-items: center; gap: .5rem; font-weight: 600; border-radius: 999px; padding: .85rem 1.4rem; transition: transform .15s, box-shadow .15s, background .15s; }
 .btn-wa { background: #25d366; color: #06301b; box-shadow: 0 6px 18px -6px rgba(37,211,102,.6); }
 .btn-wa:hover { background: #1fbe5a; transform: translateY(-1px); box-shadow: 0 10px 24px -8px rgba(37,211,102,.7); }
-.btn-ghost { border: 1.5px solid #0f5c4d; color: #0f5c4d; }
-.btn-ghost:hover { background: #0f5c4d; color: #fff; }
-.link-arrow { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: #0f5c4d; }
+.btn-ghost { border: 1.5px solid #1261d4; color: #1261d4; }
+.btn-ghost:hover { background: #1261d4; color: #fff; }
+.link-arrow { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: #1261d4; }
 .link-arrow:hover { gap: .65rem; }
 
-.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #1b7f6a; }
-.section-title { margin-top: .4rem; font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.1; color: #0a3d33; letter-spacing: -0.015em; }
+.eyebrow { font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #1261d4; }
+.section-title { margin-top: .4rem; font-family: var(--font-display); font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.1; color: #1a2332; letter-spacing: -0.015em; }
 
-.hero { background: radial-gradient(1200px 500px at 85% -10%, #e2f1e8 0%, transparent 60%), linear-gradient(#fbf8f2, #fbf8f2); }
-.hero-art img { filter: drop-shadow(0 30px 40px rgba(10,61,51,.12)); }
+.hero { background: radial-gradient(1200px 500px at 85% -10%, #dfeaff 0%, transparent 60%), linear-gradient(#f8fafc, #f8fafc); }
+.hero-art img { filter: drop-shadow(0 30px 40px rgba(26,35,50,.12)); }
 
-.feature { display: flex; gap: 1rem; align-items: flex-start; background: #fff; border: 1px solid #e2f1e8; border-radius: 1.25rem; padding: 1.25rem 1.35rem; box-shadow: 0 10px 30px -20px rgba(10,61,51,.35); }
+.feature { display: flex; gap: 1rem; align-items: flex-start; background: #fff; border: 1px solid #dfeaff; border-radius: 1.25rem; padding: 1.25rem 1.35rem; box-shadow: 0 10px 30px -20px rgba(26,35,50,.35); }
 
-.steps li { position: relative; background: #fff; border: 1px solid #e2f1e8; border-radius: 1.25rem; padding: 1.6rem; }
-.step-n { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; background: #0f5c4d; color: #fff; font-weight: 700; margin-bottom: .9rem; }
+.steps li { position: relative; background: #fff; border: 1px solid #dfeaff; border-radius: 1.25rem; padding: 1.6rem; }
+.step-n { display: inline-grid; place-items: center; width: 2.4rem; height: 2.4rem; border-radius: 999px; background: #1261d4; color: #fff; font-weight: 700; margin-bottom: .9rem; }
 
-.product-card { display: flex; flex-direction: column; width: 100%; background: #fff; border: 1px solid #e2f1e8; border-radius: 1.25rem; overflow: hidden; transition: transform .2s, box-shadow .2s; }
-.product-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rgba(10,61,51,.45); }
-.product-visual { aspect-ratio: 4 / 3; background: #f1f8f4; overflow: hidden; }
-.product-visual--lg { border-radius: 1.5rem; border: 1px solid #e2f1e8; }
+.product-card { display: flex; flex-direction: column; width: 100%; background: #fff; border: 1px solid #dfeaff; border-radius: 1.25rem; overflow: hidden; transition: transform .2s, box-shadow .2s; }
+.product-card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rgba(26,35,50,.45); }
+.product-visual { aspect-ratio: 4 / 3; background: #eff6ff; overflow: hidden; }
+.product-visual--lg { border-radius: 1.5rem; border: 1px solid #dfeaff; }
 .product-card:hover .product-visual img { transform: scale(1.03); }
 .product-visual img { transition: transform .35s; }
 
-.post-card { background: #fff; border: 1px solid #e2f1e8; border-radius: 1.25rem; padding: 1.6rem; transition: border-color .2s; }
-.post-card:hover { border-color: #1b7f6a; }
+.post-card { background: #fff; border: 1px solid #dfeaff; border-radius: 1.25rem; padding: 1.6rem; transition: border-color .2s; }
+.post-card:hover { border-color: #1776ff; }
 
 /* SSS: akordeon değil, tüm cevaplar açık */
-.faq-item { background: #fff; border: 1px solid #e2f1e8; border-left: 4px solid #1b7f6a; border-radius: 1rem; padding: 1.25rem 1.35rem; }
-.faq-q { font-weight: 700; font-size: 1.05rem; color: #0a3d33; line-height: 1.35; margin: 0; }
-.faq-a { margin-top: .55rem; color: #33463f; line-height: 1.7; font-size: .95rem; }
+.faq-item { background: #fff; border: 1px solid #dfeaff; border-left: 4px solid #1776ff; border-radius: 1rem; padding: 1.25rem 1.35rem; }
+.faq-q { font-weight: 700; font-size: 1.05rem; color: #1a2332; line-height: 1.35; margin: 0; }
+.faq-a { margin-top: .55rem; color: #3f4a5c; line-height: 1.7; font-size: .95rem; }
 
-.chip { display: inline-flex; align-items: center; padding: .5rem 1rem; border-radius: 999px; border: 1px solid #c7e5d3; background: #fff; color: #33463f; font-weight: 500; font-size: .9rem; cursor: pointer; transition: all .15s; }
-.chip:hover { border-color: #1b7f6a; color: #0a3d33; }
-.chip.is-active { background: #0f5c4d; border-color: #0f5c4d; color: #fff; }
+.chip { display: inline-flex; align-items: center; padding: .5rem 1rem; border-radius: 999px; border: 1px solid #c3d9ff; background: #fff; color: #3f4a5c; font-weight: 500; font-size: .9rem; cursor: pointer; transition: all .15s; }
+.chip:hover { border-color: #1776ff; color: #1a2332; }
+.chip.is-active { background: #1261d4; border-color: #1261d4; color: #fff; }
 .chip { gap: .4rem; }
-.chip-n { font-size: .75rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; background: #e2f1e8; color: #0f5c4d; }
+.chip-n { font-size: .75rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; background: #dfeaff; color: #1261d4; }
 .chip.is-active .chip-n { background: rgba(255,255,255,.2); color: #fff; }
-.filter-label { min-width: 4.5rem; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #61736c; }
+.filter-label { min-width: 4.5rem; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6b7280; }
 
-.spec { background: #fff; border: 1px solid #e2f1e8; border-radius: .9rem; padding: .7rem .85rem; }
-.spec dt { font-size: .75rem; color: #61736c; }
+.spec { background: #fff; border: 1px solid #dfeaff; border-radius: .9rem; padding: .7rem .85rem; }
+.spec dt { font-size: .75rem; color: #6b7280; }
 .spec dd { font-weight: 600; margin: 0; }
 
-.qty { display: inline-flex; align-items: center; border: 1.5px solid #c7e5d3; border-radius: 999px; overflow: hidden; background: #fff; }
-.qty button { width: 2.6rem; height: 2.9rem; font-size: 1.25rem; color: #0f5c4d; }
-.qty button:hover { background: #e2f1e8; }
+.qty { display: inline-flex; align-items: center; border: 1.5px solid #c3d9ff; border-radius: 999px; overflow: hidden; background: #fff; }
+.qty button { width: 2.6rem; height: 2.9rem; font-size: 1.25rem; color: #1261d4; }
+.qty button:hover { background: #dfeaff; }
 .qty input { width: 2.8rem; text-align: center; font-weight: 600; border: 0; outline: none; -moz-appearance: textfield; appearance: textfield; background: transparent; }
 .qty input::-webkit-outer-spin-button, .qty input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 
-.cta-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; padding: 2.75rem; border-radius: 1.75rem; background: radial-gradient(600px 240px at 90% 0%, #1b7f6a 0%, transparent 70%), #0a3d33; }
+.cta-band { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem; padding: 2.75rem; border-radius: 1.75rem; background: radial-gradient(600px 240px at 90% 0%, #1776ff 0%, transparent 70%), #1a2332; }
 
 .contact-card { display: block; border-radius: 1.25rem; padding: 1.75rem; transition: all .2s; }
 
 /* Blog / içerik tipografisi */
-.prose-site { color: #33463f; line-height: 1.8; font-size: 1.05rem; }
-.prose-site h1 { color: #0a3d33; }
-.prose-site h2 { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; color: #0a3d33; margin: 2.4rem 0 .8rem; letter-spacing: -0.01em; scroll-margin-top: 6rem; }
-.prose-site h3 { font-weight: 700; color: #0a3d33; margin: 1.6rem 0 .5rem; }
+.prose-site { color: #3f4a5c; line-height: 1.8; font-size: 1.05rem; }
+.prose-site h1 { color: #1a2332; }
+.prose-site h2 { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; color: #1a2332; margin: 2.4rem 0 .8rem; letter-spacing: -0.01em; scroll-margin-top: 6rem; }
+.prose-site h3 { font-weight: 700; color: #1a2332; margin: 1.6rem 0 .5rem; }
 .prose-site p { margin: 0 0 1.1rem; }
 .prose-site ul { list-style: disc; padding-left: 1.4rem; margin: 0 0 1.2rem; }
 .prose-site ol { list-style: decimal; padding-left: 1.4rem; margin: 0 0 1.2rem; }
 .prose-site li { margin: .35rem 0; }
-.prose-site strong { color: #10201c; }
-.prose-site a { color: #0f5c4d; text-decoration: underline; text-underline-offset: 3px; }
+.prose-site strong { color: #1a2332; }
+.prose-site a { color: #1261d4; text-decoration: underline; text-underline-offset: 3px; }
 .prose-site .faq-item p { margin: .55rem 0 0; }
-.note { background: #fff7ec; border: 1px solid #f6d9bd; border-radius: 1rem; padding: 1rem 1.2rem; margin: 1.6rem 0; font-size: .95rem; }
-.answer-box { background: #e2f1e8; border-radius: 1.1rem; padding: 1.25rem 1.4rem; margin-bottom: 2rem; }
-.answer-box p { margin: 0; color: #10201c; }
-.answer-label { font-size: .75rem !important; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #0f5c4d !important; margin-bottom: .35rem !important; }
+.note { background: #fff7ed; border: 1px solid #fde3a7; border-radius: 1rem; padding: 1rem 1.2rem; margin: 1.6rem 0; font-size: .95rem; }
+.answer-box { background: #dfeaff; border-radius: 1.1rem; padding: 1.25rem 1.4rem; margin-bottom: 2rem; }
+.answer-box p { margin: 0; color: #1a2332; }
+.answer-label { font-size: .75rem !important; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #1261d4 !important; margin-bottom: .35rem !important; }
 
 /* Sabit WhatsApp butonu */
 .wa-float { position: fixed; right: 1.1rem; bottom: 1.1rem; z-index: 50; display: inline-flex; align-items: center; gap: .5rem; background: #25d366; color: #fff; padding: .85rem; border-radius: 999px; box-shadow: 0 12px 30px -8px rgba(18,140,74,.6); transition: transform .2s; }
@@ -1008,7 +1008,7 @@ def build_static():
     write("assets/js/main.js", JS)
     write("assets/img/logo.svg", LOGO)
     write("assets/img/favicon.svg", LOGO)
-    write("assets/img/logo-light.svg", LOGO.replace('fill="#0f5c4d"', 'fill="#f1f8f4"').replace('stroke="#f1f8f4"', 'stroke="#0f5c4d"'))
+    write("assets/img/logo-light.svg", LOGO.replace('fill="#1261d4"', 'fill="#eff6ff"').replace('stroke="#eff6ff"', 'stroke="#1261d4"'))
     write("assets/img/hero.svg", HERO)
     write("assets/img/og-image.svg", OG)
     for p in PRODUCTS:

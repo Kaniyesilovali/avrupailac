@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" role="img" aria-label="Milteforan 20 mg/ml – 90 ml">
 <rect width="400" height="300" fill="#fde6da"/>
 <circle cx="335" cy="55" r="70" fill="#fff" opacity=".5"/><circle cx="55" cy="262" r="50" fill="#fff" opacity=".45"/>
-<ellipse cx="200" cy="262" rx="120" ry="9" fill="#10201c" opacity=".12"/>
+<ellipse cx="200" cy="262" rx="120" ry="9" fill="#1a2332" opacity=".12"/>
 <path d="M95 78 L125 52 H325 L295 78 Z" fill="#e8794a" opacity=".75"/>
 <path d="M295 78 L325 52 V230 L295 256 Z" fill="#e8794a" opacity=".55"/>
 <rect x="95" y="78" width="200" height="178" rx="4" fill="#fff"/>
 <rect x="95" y="78" width="200" height="34" fill="#e8794a"/>
 <text x="195" y="101" text-anchor="middle" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="1.5" fill="#fff">VIRBAC</text>
-<text x="195" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="600" fill="#0a3d33">Milteforan</text>
-<text x="195" y="182" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#33463f">20 mg/ml – 90 ml</text>
+<text x="195" y="158" text-anchor="middle" font-family="Georgia,serif" font-size="24" font-weight="600" fill="#1a2332">Milteforan</text>
+<text x="195" y="182" text-anchor="middle" font-family="Arial,sans-serif" font-size="13" fill="#3f4a5c">20 mg/ml – 90 ml</text>
 <text x="195" y="214" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" font-weight="700" fill="#e8794a">90 ml</text>
-<text x="195" y="238" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#61736c">Oral solüsyon</text>
+<text x="195" y="238" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" fill="#6b7280">Oral solüsyon</text>
 </svg>
