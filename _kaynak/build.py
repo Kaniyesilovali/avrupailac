@@ -1,8 +1,9 @@
 # -*- coding: utf-8 -*-
 """Avrupa İlaç statik site üreticisi. Çıktı: /Users/mac14/avrupailac
 Kullanım: npm run build  (sayfaları üretir + CSS derler)"""
-import json, os, html
+import json, os, re, html
 from urllib.parse import quote
+from blog_yazilari import POSTS
 
 OUT = "/Users/mac14/avrupailac"
 SITE = "https://avrupailac.animare.vet"
@@ -48,12 +49,12 @@ _MEGADERM_USES = ["Deri bariyer fonksiyonuna destek", "Aşırı tüy dökülmesi
 _MEGADERM_ACTIVE = "Omega-6 ve omega-3 yağ asitleri, E vitamini, B grubu vitaminleri, çinko"
 
 PRODUCTS = [
-    _p("isof-lutek-izofluran-250-ml", "Isof Lutek (İzofluran)", "Anestezi", "Köpek, kedi ve diğer hayvan türleri",
-       "İnhalasyon anesteziği (sıvı)", "250 ml", "İzofluran", None,
+    _p("isoflutek-izofluran-250-ml", "Isoflutek (İzofluran)", "Anestezi", "Köpek, kedi ve diğer hayvan türleri",
+       "İnhalasyon anesteziği (sıvı)", "250 ml", "İzofluran (1000 mg/g)", "Karizoo",
        "Genel anestezinin başlatılması ve sürdürülmesi için kullanılan inhalasyon anesteziği.",
        ["İzofluran, halojenli eter grubundan bir inhalasyon anesteziğidir. Kalibre edilmiş bir vaporizatör aracılığıyla oksijen veya oksijen/azot protoksit karışımıyla verilir.",
         "Hızlı indüksiyon ve hızlı derlenme özelliği nedeniyle küçük ve büyük hayvan kliniklerinde yaygın olarak kullanılır."],
-       ["Genel anestezinin indüksiyonu", "Genel anestezinin idamesi", "Vaporizatör ile kontrollü uygulama"]),
+       ["Genel anestezinin indüksiyonu", "Genel anestezinin idamesi", "Vaporizatör ile kontrollü uygulama"], img="isoflutek-izofluran-250-ml.jpg"),
     _p("propalin-100-ml", "Propalin Şurup", "Üroloji", "Köpek (dişi)", "Oral şurup", "100 ml",
        "Fenilpropanolamin (50 mg/ml)", "Vetoquinol",
        "Dişi köpeklerde üretral sfinkter yetersizliğine bağlı idrar kaçırmanın tedavisinde kullanılan oral şurup.",
@@ -85,7 +86,7 @@ PRODUCTS = [
        "Köpeklerde parvovirüs enfeksiyonunda ve kedilerde FeLV/FIV enfeksiyonlarında kullanılan rekombinant interferon.",
        ["Virbagen Omega, rekombinant kedi interferonu omega içeren bir immünomodülatördür. Liyofilize toz ve çözücü olarak sunulur, uygulama öncesi sulandırılır.",
         "Köpeklerde parvovirüs enfeksiyonuna bağlı klinik bulguların ve ölüm oranının azaltılmasında; kedilerde FeLV ve/veya FIV ile enfekte hayvanlarda klinik tablonun iyileştirilmesinde kullanılır. Buzdolabında (2–8 °C) saklanır."],
-       ["Köpeklerde parvovirüs enteriti", "Kedilerde FeLV / FIV enfeksiyonu", "İmmünomodülatör etki"]),
+       ["Köpeklerde parvovirüs enteriti", "Kedilerde FeLV / FIV enfeksiyonu", "İmmünomodülatör etki"], img="virbagen-omega.jpg", img_note="Görseldeki ambalaj adedi farklı olabilir."),
     _p("cerenia-20-ml", "Cerenia Enjeksiyonluk Çözelti", "Gastroenteroloji ve Karaciğer", "Köpek, kedi",
        "Enjeksiyonluk çözelti", "20 ml", "Maropitant (10 mg/ml)", "Zoetis",
        "Köpek ve kedilerde kusmanın önlenmesi ve tedavisinde kullanılan NK1 reseptör antagonisti.",
@@ -117,15 +118,15 @@ PRODUCTS = [
     _p("palladia-10-mg", "Palladia 10 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
        "Toseranib fosfat (10 mg)", "Zoetis",
        "Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü.",
-       _PALLADIA_DESC, _PALLADIA_USES),
+       _PALLADIA_DESC, _PALLADIA_USES, img="palladia.jpg", img_note="Görselde 15 mg ambalaj (30 tablet) gösterilmektedir."),
     _p("palladia-15-mg", "Palladia 15 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
        "Toseranib fosfat (15 mg)", "Zoetis",
        "Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü.",
-       _PALLADIA_DESC, _PALLADIA_USES),
+       _PALLADIA_DESC, _PALLADIA_USES, img="palladia.jpg", img_note="Görseldeki ambalaj adedi (30 tablet) farklı olabilir."),
     _p("palladia-50-mg", "Palladia 50 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
        "Toseranib fosfat (50 mg)", "Zoetis",
        "Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü.",
-       _PALLADIA_DESC, _PALLADIA_USES),
+       _PALLADIA_DESC, _PALLADIA_USES, img="palladia.jpg", img_note="Görselde 15 mg ambalaj (30 tablet) gösterilmektedir."),
     _p("librela-15-mg", "Librela 15 mg/ml", "Ağrı ve Osteoartrit", "Köpek", "Enjeksiyonluk çözelti", "2 × 1 ml (2 doz)",
        "Bedinvetmab (15 mg/ml)", "Zoetis",
        "Köpeklerde osteoartrite bağlı ağrının giderilmesi için ayda bir uygulanan monoklonal antikor.",
@@ -137,34 +138,33 @@ PRODUCTS = [
     _p("vetoryl-10-mg", "Vetoryl 10 mg", "Endokrin ve Üreme", "Köpek", "Sert kapsül", "30 kapsül",
        "Trilostan (10 mg)", "Dechra",
        "Köpeklerde Cushing sendromunun (hiperadrenokortisizm) tedavisinde kullanılan trilostan.",
-       _VETORYL_DESC, _VETORYL_USES),
+       _VETORYL_DESC, _VETORYL_USES, img="vetoryl.jpg", img_note="Görselde 5 mg ambalaj gösterilmektedir; diğer dozların ambalajı aynı seridendir."),
     _p("vetoryl-30-mg", "Vetoryl 30 mg", "Endokrin ve Üreme", "Köpek", "Sert kapsül", "30 kapsül",
        "Trilostan (30 mg)", "Dechra",
        "Köpeklerde Cushing sendromunun (hiperadrenokortisizm) tedavisinde kullanılan trilostan.",
-       _VETORYL_DESC, _VETORYL_USES),
+       _VETORYL_DESC, _VETORYL_USES, img="vetoryl.jpg", img_note="Görselde 5 mg ambalaj gösterilmektedir; diğer dozların ambalajı aynı seridendir."),
     _p("suprelorin-4-7-mg", "Suprelorin 4,7 mg", "Endokrin ve Üreme", "Erkek köpek", "Deri altı implant", "2 implant",
        "Deslorelin (4,7 mg)", "Virbac",
        "Erkek köpeklerde en az 6 ay süren geçici kısırlık sağlayan deslorelin implantı.",
        [_SUPRELORIN_DESC, "4,7 mg implant, sağlıklı ve kısırlaştırılmamış erkek köpeklerde en az 6 ay süreyle geçici kısırlık oluşturmak amacıyla kullanılır. Etkinin geri dönüşümlü olması, cerrahi kısırlaştırmaya alternatif sunar."],
-       ["Geri dönüşümlü kimyasal kısırlaştırma", "En az 6 ay etki süresi", "Önceden yüklü implant aplikatörü"],
-       img="suprelorin-4-7-mg.jpg", img_note="Görseldeki ambalaj adedi farklı olabilir."),
+       ["Geri dönüşümlü kimyasal kısırlaştırma", "En az 6 ay etki süresi", "Önceden yüklü implant aplikatörü"], img="suprelorin-4-7-mg-2-implant.jpg"),
     _p("suprelorin-9-4-mg", "Suprelorin 9,4 mg", "Endokrin ve Üreme", "Erkek köpek, erkek gelincik", "Deri altı implant", "2 implant",
        "Deslorelin (9,4 mg)", "Virbac",
        "Erkek köpeklerde en az 12 ay süren geçici kısırlık sağlayan deslorelin implantı.",
        [_SUPRELORIN_DESC, "9,4 mg implant, sağlıklı ve kısırlaştırılmamış erkek köpeklerde en az 12 ay süreyle geçici kısırlık oluşturmak amacıyla kullanılır; erkek gelinciklerde de kullanım endikasyonu bulunur."],
-       ["Geri dönüşümlü kimyasal kısırlaştırma", "En az 12 ay etki süresi", "Önceden yüklü implant aplikatörü"]),
+       ["Geri dönüşümlü kimyasal kısırlaştırma", "En az 12 ay etki süresi", "Önceden yüklü implant aplikatörü"], img="suprelorin-4-7-mg-2-implant.jpg", img_note="Görselde 4,7 mg ambalaj gösterilmektedir."),
     _p("ornipural-100-ml", "Ornipural", "Gastroenteroloji ve Karaciğer", "Köpek, kedi, at, sığır, koyun, keçi, domuz",
        "Enjeksiyonluk çözelti", "100 ml", "Betain, arjinin, ornitin, sitrülin, sorbitol", "Vetoquinol",
        "Karaciğer ve sindirim fonksiyonlarını destekleyen hepatoprotektif enjeksiyonluk çözelti.",
        ["Ornipural; betain, arjinin, ornitin, sitrülin ve sorbitol içeren hepatoprotektif ve lipotropik bir preparattır.",
         "Karaciğer yetmezliği, sindirim bozuklukları ve iştahsızlık gibi durumlarda karaciğer fonksiyonlarını ve sindirimi desteklemek amacıyla kullanılır."],
-       ["Karaciğer fonksiyonlarına destek", "Sindirim bozukluklarında destek", "Çok türde kullanım"]),
+       ["Karaciğer fonksiyonlarına destek", "Sindirim bozukluklarında destek", "Çok türde kullanım"], img="ornipural-100-ml.jpg"),
     _p("atopica-kedi-100-mg-ml-5-ml", "Atopica Kedi Oral Solüsyon", "Dermatoloji ve Kulak", "Kedi", "Oral solüsyon", "5 ml",
        "Siklosporin (100 mg/ml)", "Elanco",
        "Kedilerde kronik alerjik dermatitin semptomatik tedavisinde kullanılan siklosporin oral solüsyonu.",
        ["Atopica, bağışıklık yanıtını düzenleyen bir kalsinörin inhibitörü olan siklosporin içerir.",
         "Kedilerde kronik alerjik dermatitin semptomatik tedavisinde kullanılır. Solüsyon, ambalajdaki şırınga ile ölçülerek yemeğe karıştırılır ya da doğrudan ağza verilir."],
-       ["Kronik alerjik dermatit", "Kaşıntı ve deri lezyonlarının kontrolü", "Yemeğe karıştırılabilen oral solüsyon"]),
+       ["Kronik alerjik dermatit", "Kaşıntı ve deri lezyonlarının kontrolü", "Yemeğe karıştırılabilen oral solüsyon"], img="atopica-kedi-100-mg-ml-5-ml.jpg"),
     _p("milteforan-20-mg-ml-60-ml", "Milteforan 20 mg/ml – 60 ml", "Antiparaziter", "Köpek", "Oral solüsyon", "60 ml",
        "Miltefosin (20 mg/ml)", "Virbac",
        "Köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan oral miltefosin solüsyonu.",
@@ -172,7 +172,7 @@ PRODUCTS = [
     _p("milteforan-20-mg-ml-90-ml", "Milteforan 20 mg/ml – 90 ml", "Antiparaziter", "Köpek", "Oral solüsyon", "90 ml",
        "Miltefosin (20 mg/ml)", "Virbac",
        "Büyük köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan oral miltefosin solüsyonu.",
-       _MILTEFORAN_DESC, _MILTEFORAN_USES),
+       _MILTEFORAN_DESC, _MILTEFORAN_USES, img="milteforan-20-mg-ml-90-ml.jpg"),
     _p("immiticide-25-mg-ml", "Immiticide 25 mg/ml", "Antiparaziter", "Köpek",
        "Enjeksiyonluk liyofilizat + çözücü", "5 × 2 ml", "Melarsomin dihidroklorür (25 mg/ml)", "Boehringer Ingelheim",
        "Köpeklerde erişkin kalp kurdu (Dirofilaria immitis) enfeksiyonunun tedavisinde kullanılan melarsomin.",
@@ -245,7 +245,7 @@ def icon(name, c="w-5 h-5"):
     return I[name].replace("{c}", c)
 
 # --------------------------------------------------------------------------- layout
-NAV = [("index.html", "Ana Sayfa"), ("urunler.html", "Ürünler"),
+NAV = [("index.html", "Ana Sayfa"), ("urunler.html", "Ürünler"), ("blog.html", "Blog"),
        ("sss.html", "Sıkça Sorulan Sorular"), ("hakkimizda.html", "Hakkımızda"), ("iletisim.html", "İletişim")]
 
 ORG = {
@@ -416,6 +416,30 @@ def trdate(d):
     return f"{int(dd)} {MONTHS[int(m)-1]} {y}"
 
 
+TR_ASCII = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
+
+def anchor(text):
+    return re.sub(r"[^a-z0-9]+", "-", text.translate(TR_ASCII).lower()).strip("-")
+
+
+def read_minutes(post):
+    words = len(re.sub("<[^>]+>", " ", post["summary"] + " ".join(h + " " + b for h, b in post["sections"])).split())
+    return max(1, round(words / 200))
+
+
+def post_card(post, r):
+    return f"""<article class="post-card flex flex-col">
+  <p class="text-xs font-semibold uppercase tracking-wider text-forest-700">{post['cat']}</p>
+  <h3 class="mt-2 text-lg font-semibold leading-snug"><a href="{r}blog/{post['slug']}.html" class="hover:text-forest-700">{post['title']}</a></h3>
+  <p class="mt-2 text-sm text-ink-500 leading-relaxed grow">{post['desc']}</p>
+  <p class="mt-4 text-xs text-ink-500"><time datetime="{post['date']}">{trdate(post['date'])}</time> · {read_minutes(post)} dk okuma</p>
+</article>"""
+
+
+def posts_for_product(slug):
+    return [x for x in POSTS if slug in x["products"]]
+
+
 def faq_block(items, heading_tag="h3"):
     return "".join(f"""<div class="faq-item">
   <{heading_tag} class="faq-q">{q}</{heading_tag}>
@@ -495,6 +519,14 @@ def build_home():
     <a href="urunler.html" class="link-arrow">Tüm ürünler {icon("arrow", "w-4 h-4")}</a>
   </div>
   <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{prods}</div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 mt-24" aria-labelledby="blogdan">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <div><p class="eyebrow">Blog</p><h2 id="blogdan" class="section-title">Evcil hayvan sağlığı rehberleri</h2></div>
+    <a href="blog.html" class="link-arrow">Tüm yazılar {icon("arrow", "w-4 h-4")}</a>
+  </div>
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{"".join(post_card(x, r) for x in POSTS[:3])}</div>
 </section>
 
 
@@ -627,6 +659,7 @@ def build_product(p):
       <h2 class="font-semibold text-forest-900">Sipariş süreci</h2>
       <ol class="mt-3 space-y-2 text-sm text-ink-700 list-decimal pl-5"><li>Adedi seçin, WhatsApp butonuna tıklayın.</li><li>Hazır mesajı gönderin.</li><li>Hazır olunca size haber verelim.</li><li>Klinikten teslim alın, ödemeyi orada yapın.</li></ol>
     </div>
+    {related_posts_box(p["slug"], r)}
   </aside>
 </section>
 
@@ -638,6 +671,99 @@ def build_product(p):
     page(url, f"{p['name']} {p['size']} – Etken Madde, Kullanım, Sipariş | {BRAND}",
          f"{p['short']} {p['form']}, {p['size']}. Fiyat ve sipariş için WhatsApp, klinikten teslim.",
          body, schema, og_type="product", active="urunler.html")
+
+
+def related_posts_box(slug, r):
+    posts = posts_for_product(slug)
+    if not posts:
+        return ""
+    items = "".join(f'<li><a href="{r}blog/{x["slug"]}.html" class="font-medium text-ink-900 hover:text-forest-700">{x["title"]}</a></li>' for x in posts)
+    return f"""<div class="rounded-2xl border border-mint-200 bg-white p-6">
+      <h2 class="font-semibold text-forest-900">İlgili yazılar</h2>
+      <ul class="mt-3 space-y-3 text-sm leading-snug">{items}</ul>
+    </div>"""
+
+
+def build_blog_index():
+    r = ""
+    cards = "".join(post_card(x, r) for x in POSTS)
+    blog_schema = {"@type": "Blog", "@id": SITE + "/blog.html#blog", "name": f"{BRAND} Blog", "url": SITE + "/blog.html",
+                   "inLanguage": "tr-TR", "publisher": {"@id": SITE + "/#org"},
+                   "blogPost": [{"@type": "BlogPosting", "headline": x["title"], "url": f"{SITE}/blog/{x['slug']}.html", "datePublished": x["date"]} for x in POSTS]}
+    body = f"""
+{crumbs([("Ana Sayfa", "index.html"), ("Blog", "blog.html")], r)}
+<section class="mx-auto max-w-6xl px-4 pt-6">
+  <h1 class="font-display text-4xl sm:text-5xl text-forest-900">Blog</h1>
+  <p class="mt-4 text-lg text-ink-700 max-w-2xl">Köpek ve kedilerde sık görülen sağlık sorunları, belirtiler, tedavi seçenekleri ve ilaçların doğru saklanması üzerine anlaşılır rehberler.</p>
+  <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{cards}</div>
+  <p class="mt-10 text-sm text-ink-500 max-w-3xl">Yazılar genel bilgilendirme amaçlıdır; veteriner hekim muayenesi, teşhis veya tedavi yerine geçmez.</p>
+</section>
+{cta_band(r)}
+"""
+    page("blog.html", f"Blog – Köpek ve Kedi Sağlığı Rehberleri | {BRAND}",
+         "Köpek ve kedilerde osteoartrit, kaşıntı ve atopik dermatit, leishmaniasis, kalp kurdu ve veteriner ilaçlarının saklanması üzerine rehber yazılar.",
+         body, [breadcrumb([("Ana Sayfa", ""), ("Blog", "blog.html")]), blog_schema], active="blog.html")
+
+
+def build_post(post):
+    r = "../"
+    url = f"blog/{post['slug']}.html"
+    toc = "".join(f'<li><a href="#{anchor(h)}" class="hover:text-forest-700">{h}</a></li>' for h, _ in post["sections"])
+    sections = "".join(f'<h2 id="{anchor(h)}">{h}</h2>\n{b}\n' for h, b in post["sections"])
+    prods = [PBY[s] for s in post["products"]]
+    prod_html = "".join(product_card(x, r) for x in prods)
+    others = [x for x in POSTS if x["slug"] != post["slug"]]
+    others = ([x for x in others if x["cat"] == post["cat"]] + [x for x in others if x["cat"] != post["cat"]])[:3]
+    schema = [
+        breadcrumb([("Ana Sayfa", ""), ("Blog", "blog.html"), (post["title"], url)]),
+        {"@type": "BlogPosting", "@id": f"{SITE}/{url}#post", "headline": post["title"], "description": post["desc"],
+         "datePublished": post["date"], "dateModified": post["date"], "inLanguage": "tr-TR",
+         "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
+         "mainEntityOfPage": f"{SITE}/{url}", "image": f"{SITE}/assets/img/og-image.svg",
+         "articleSection": post["cat"], "isPartOf": {"@id": SITE + "/blog.html#blog"},
+         "mentions": [{"@type": "Product", "name": x["name"], "url": f"{SITE}/urun/{x['slug']}.html"} for x in prods]},
+        faq_schema(post["faqs"]),
+    ]
+    body = f"""
+{crumbs([("Ana Sayfa", "index.html"), ("Blog", "blog.html"), (post["title"], url)], r)}
+<article class="mx-auto max-w-6xl px-4 pt-6 grid lg:grid-cols-[2fr_1fr] gap-12">
+  <div class="prose-site max-w-3xl">
+    <p class="eyebrow">{post['cat']}</p>
+    <h1 class="font-display !text-4xl sm:!text-5xl !mt-2 leading-tight">{post['title']}</h1>
+    <p class="!mt-4 text-sm text-ink-500">{BRAND} · <time datetime="{post['date']}">{trdate(post['date'])}</time> · {read_minutes(post)} dk okuma</p>
+    <div class="answer-box mt-6"><p class="answer-label">Kısaca</p><p>{post['summary']}</p></div>
+    {sections}
+    <div class="note"><strong>Önemli:</strong> Bu yazı genel bilgilendirme amaçlıdır ve veteriner hekim muayenesi, teşhis veya tedavi yerine geçmez. İlaç seçimi, doz ve tedavi süresi için veteriner hekiminize danışınız.</div>
+    <h2 id="sik-sorulan-sorular">Sık sorulan sorular</h2>
+    <div class="grid gap-4 not-prose">{faq_block(post["faqs"])}</div>
+  </div>
+  <aside class="space-y-6 lg:sticky lg:top-24 self-start">
+    <nav class="rounded-2xl border border-mint-200 bg-white p-6" aria-label="İçindekiler">
+      <h2 class="font-semibold text-forest-900">İçindekiler</h2>
+      <ol class="mt-3 space-y-2 text-sm text-ink-700 list-decimal pl-5">{toc}<li><a href="#sik-sorulan-sorular" class="hover:text-forest-700">Sık sorulan sorular</a></li></ol>
+    </nav>
+    <div class="rounded-2xl bg-mint-100 p-6">
+      <h2 class="font-semibold text-forest-900">Sorunuz mu var?</h2>
+      <p class="mt-2 text-sm text-ink-700">Ürünler, stok ve teslim alma için WhatsApp'tan yazın.</p>
+      <a href="{wa_link('Merhaba, blog yazınızla ilgili bir sorum var.')}" data-wa data-msg="Merhaba, “{esc(post['title'])}” yazınızla ilgili bir sorum var." target="_blank" rel="noopener" class="mt-4 btn-wa w-full justify-center">{icon("wa", "w-5 h-5")} WhatsApp</a>
+    </div>
+  </aside>
+</article>
+
+<section class="mx-auto max-w-6xl px-4 mt-20">
+  <h2 class="section-title">Yazıda geçen ürünler</h2>
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{prod_html}</div>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 mt-20">
+  <div class="flex flex-wrap items-end justify-between gap-4">
+    <h2 class="section-title">Diğer yazılar</h2>
+    <a href="{r}blog.html" class="link-arrow">Tüm yazılar {icon("arrow", "w-4 h-4")}</a>
+  </div>
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{"".join(post_card(x, r) for x in others)}</div>
+</section>
+"""
+    page(url, f"{post['seo_title']} | {BRAND}", post["desc"], body, schema, og_type="article", active="blog.html")
 
 
 def build_faq():
@@ -1018,6 +1144,7 @@ def build_static():
     urls = [("", "1.0", TODAY), ("urunler.html", "0.9", TODAY),
             ("sss.html", "0.8", TODAY), ("hakkimizda.html", "0.5", TODAY), ("iletisim.html", "0.5", TODAY)]
     urls += [(f"urun/{p['slug']}.html", "0.8", TODAY) for p in PRODUCTS]
+    urls += [("blog.html", "0.7", TODAY)] + [(f"blog/{x['slug']}.html", "0.7", x["date"]) for x in POSTS]
     sm = "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, pr, d in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
 
@@ -1053,6 +1180,7 @@ Sitemap: {SITE}/sitemap.xml
 """)
 
     prod_lines = "\n".join(f"- [{p['name']}]({SITE}/urun/{p['slug']}.html): {p['short']} (Etken madde: {p['active']}; {p['form']}, {p['size']}; hedef tür: {p['species']})" for p in PRODUCTS)
+    blog_lines = "\n".join(f"- [{x['title']}]({SITE}/blog/{x['slug']}.html): {x['summary']}" for x in POSTS)
     faq_lines = "\n".join(f"- **{q}** {__import__('re').sub('<[^>]+>', '', a)}" for _, items in FAQ for q, a in items)
     write("llms.txt", f"""# {BRAND}
 
@@ -1066,6 +1194,9 @@ Sitemap: {SITE}/sitemap.xml
 
 ## Ürünler
 {prod_lines}
+
+## Blog
+{blog_lines}
 
 
 ## Sıkça Sorulan Sorular
@@ -1105,6 +1236,9 @@ if __name__ == "__main__":
     build_products()
     for p in PRODUCTS:
         build_product(p)
+    build_blog_index()
+    for x in POSTS:
+        build_post(x)
     build_faq()
     build_about()
     build_contact()
