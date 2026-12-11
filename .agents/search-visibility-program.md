@@ -1,0 +1,81 @@
+# Arama Görünürlüğü Programı — Avrupa İlaç
+
+**Rota:** greenfield (site henüz yayında değil)
+**Başlangıç:** 2026-12-11
+**Son güncelleme:** 2026-12-11
+**Mevcut faz:** 4 — Sayfa üretimi
+**Öncelik:** dengeli
+
+## Kurulum
+
+| Alan | Değer |
+|---|---|
+| Site | https://avrupailac.animare.vet (yayında değil) |
+| Site tipi | yerel e-ticaret kataloğu (fiyatsız, WhatsApp siparişi, klinikten teslim) |
+| Çok dilli | hayır (tr) |
+| Kapasite | Claude içerik + kod üretir, kullanıcı her fazda onaylar |
+| Yapay zeka bot erişimi | açık: GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended açık; CCBot ayrı satır yok (`*` ile açık). Kontrol: 2026-12-11 |
+
+## Faz Durumu
+
+| # | Faz | Skill(ler) | Durum | Çıktılar |
+|---|---|---|---|---|
+| 0 | Bağlam | product-marketing | ✅ | `.agents/product-marketing.md` (v3) |
+| 1a | Müşteri araştırması | customer-research | ✅ | `.agents/research/voc-arastirma.md` |
+| 1b | Rakip profilleri | competitor-profiling | ✅ | `competitor-profiles/` (5 profil + `_summary.md`; SEO metrikleri ölçülmedi) |
+| 2 | İçerik stratejisi | content-strategy | ✅ | `.agents/content-strategy.md` |
+| 3 | Site mimarisi | site-architecture | ✅ | `.agents/site-architecture.md` (URL haritası onaylandı 2026-12-11) |
+| 4a | Para sayfaları | copywriting | ▶ | Adım 1 (yapı) bitti: 17 ürün sayfası, hub, menü, SSS |
+| 4b | Karşılaştırma sayfaları | competitors | ☐ | |
+| 4c | Ölçekli sayfalar | programmatic-seo | ☐ / n/a | |
+| 4d | Ücretsiz araç | free-tools | ☐ / n/a | |
+| 5a | Teknik denetim | seo-audit | ☐ | |
+| 5b | Yapılandırılmış veri | schema | ☐ | |
+| 6 | AEO + GEO | ai-seo | ☐ | |
+| 7 | Site dışı otorite | directory-submissions, public-relations, community-marketing, social | ☐ | |
+| 8 | Ölçüm | analytics | ☐ | |
+| 9 | Dönüşüm | cro, popups, signup, emails, ab-testing | ☐ | |
+| 10 | Döngüler | marketing-loops | ☐ | |
+
+Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam dışı
+
+## Mevcut Faz
+
+**Faz:** 4 — Sayfa üretimi
+**Çıkış kriteri:** İlk 15–25 sayfa 4a kontrol listesini geçiyor (doğrudan yanıt, 40–60 kelimelik pasaj, sorgu kalıbında H2, tablo/liste, isimli yazar, görünür güncelleme tarihi, kaynaklı istatistik).
+**Engel:** "İsimli yazar" maddesi hekimin içerikleri gerçekten gözden geçirmesine bağlı (`REVIEWED` kümesi build.py'de boş).
+**Yapılan (2026-12-11, commit edilmedi):** 24→17 ürün sayfası + varyant seçici; hub sayfası; menü (Ürünler · Türkiye'den Sipariş · Rehberler · SSS · Hakkımızda · İletişim); ürün ve ilaç rehberlerine "Türkiye'de var mı, nereden bulunur?" bölümü + SSS; SSS'ye "Türkiye'den Gelenler"; yazılarda "Son güncelleme"; leishmania slug'ı değişti. Kırık bağlantı yok.
+**Sonraki adım:** 6 sağlık rehberini genişlet (önce leishmania) + 17 nedir yazısına kaynak/istatistik; sonra 9 yeni yazı (4b karşılaştırmalar dahil); ana sayfa metni.
+
+## Taşınanlar
+
+**Dağıtım hedefleri** (Faz 1a → Faz 7)
+- Petmania leishmania yazısı yorumları (TR) · Kibkom North Cyprus Forum · cyexpats.com · cyprus-faq.com klinik dizini · Yenidüzen / Kıbrıs Postası (PR) · leishmania Facebook grupları (elle bulunacak) · hayvan kurtarma dernekleri · Google İşletme Profili · cyprus-faq.com klinik dizinine Animare eklenmesi (şu an yok). Ayrıntı: `.agents/research/voc-arastirma.md`
+
+**Yapay zeka temel ölçümü için sorgu seti** (Faz 0 → Faz 6)
+1. Palladia var mı 2. Palladia Türkiye'de neden yok 3. Palladia nereden alınır 4. Milteforan nereden alınır 5. Milteforan Türkiye'de var mı 6. Leishmania ilacı nasıl temin edilir 7. Librela Türkiye'de var mı 8. Librela Kıbrıs 9. Librela yan etkileri 10. Cytopoint Türkiye'de ruhsatlı mı 11. Cytopoint KKTC 12. Solensia kedi nereden bulunur 13. Immiticide kalp kurdu ilacı nereden alınır 14. Vetoryl nereden alınır 15. Suprelorin Türkiye 16. Stelfonta nedir 17. Kıbrıs'ta veteriner ilaçları nereden alınır 18. Türkiye'de bulunmayan veteriner ilaçları 19. Köpek leishmania tedavisi Kıbrıs 20. Kedi osteoartrit iğnesi
+
+**Backlink hedef sayfaları** (Faz 4b → Faz 7)
+- (yok) — 4b klasik rakip sayfası yerine ilaç karşılaştırma sayfaları (Librela vs Solensia vb.) olarak önerildi
+
+## GEO Temel Ölçümü (Faz 6 Adım 1)
+
+Henüz ölçülmedi.
+
+## Kararlar
+
+- 2026-12-11 — Greenfield rota — site henüz yayında değil; URL değişikliği hâlâ maliyetsiz.
+- 2026-12-11 — Faz 0 kapandı — hedef kitle iki coğrafyaya genişledi: Türkiye'de yaşayıp Kıbrıs'a gelerek alanlar (gerçek WhatsApp örneği) + KKTC'liler. Sayfalar sadece "KKTC" değil "Türkiye'de bulunamayan" aramalarını da hedefleyecek.
+- 2026-12-11 — Sitede taşıma/gümrük konusunda hiçbir yönlendirme yapılmayacak; yalnızca "klinikten teslim". Satın alma sonrası sorumluluk müşteride (kullanıcı kararı).
+- 2026-12-11 — Faz 2: 4 sütun (ilaca erişim, hastalık rehberleri, ilaç rehberleri, paylaşılabilir). 4b ilaç karşılaştırmalarına dönüştü. Ruhsat iddiası yalnızca doğrulanmış ilaçlarda.
+- 2026-12-11 — Tüm ilaçlar için "Türkiye'de bulmakta zorlanılan" ifadesi kullanılacak; kullanıcı ruhsat listesini gönderince ürün bazında güncellenecek.
+- 2026-12-11 — URL haritası onaylandı: 24→17 ürün sayfası, yeni hub, leishmania slug değişikliği, menü sadeleşmesi.
+- 2026-12-11 — Hekim adı yalnızca gerçekten gözden geçirilen yazılarda "Tıbbi gözden geçirme" olarak gösterilecek (REVIEWED kümesi); yapay zeka ile yazılmış içerik hekim imzasıyla yayınlanmayacak.
+- 2026-12-11 — Analitik, siteyi yayına almadan önce kurulacak — ilk günden veri olsun diye.
+
+## Açık İşler
+
+- [ ] Türkiye'den gelenler için "Kıbrıs'a gelmeden ayırtın / depodan temin" akışı sitede anlatılmalı — Faz 4
+- [ ] Blog yazılarına yazar olarak Dr. Gökay Yeşilovalı (Person şeması + animare.vet profil bağlantısı) ve "Son güncelleme" tarihi — Faz 4/6
+- [ ] animare.vet'teki "binlerce evcil hayvan" ifadesi 2026 kuruluşla çelişiyor — kullanıcı karar verecek
+- [ ] Reçeteli ilaç kısıtının dizin/PR mecralarına etkisi — Faz 7

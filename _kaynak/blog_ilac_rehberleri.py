@@ -19,7 +19,7 @@ ILAC_POSTS = [
         summary="Librela nedir sorusunun kısa cevabı: Köpeklerde osteoartrite (eklem kireçlenmesine) bağlı ağrıyı azaltmak için kullanılan, bedinvetmab içeren bir monoklonal antikor enjeksiyonudur. Ağrı sinyalinde rol oynayan sinir büyüme faktörüne (NGF) bağlanır. Klinikte deri altına uygulanır ve etkisi yaklaşık bir ay sürer. Uygun güç köpeğin kilosuna göre veteriner hekim tarafından seçilir.",
         sections=[
             ("Librela nedir?",
-             "<p><strong>Librela nedir</strong> diye soran köpek sahiplerinin çoğunun aklında aynı soru vardır: “Köpeğim kalkarken zorlanıyor, yürüyüşleri kısaldı; buna ne yapılabilir?” <a href=\"../urun/librela-15-mg.html\">Librela</a>, Zoetis tarafından üretilen ve köpeklerde osteoartrit ağrısını azaltmak için geliştirilmiş bir veteriner ilacıdır. Etken maddesi <strong>bedinvetmab</strong>, köpek tipi bir monoklonal antikordur; yani köpeğin kendi bağışıklık sisteminin ürettiği antikorlara çok benzeyen, laboratuvarda üretilmiş bir proteindir.</p>"
+             "<p><strong>Librela nedir</strong> diye soran köpek sahiplerinin çoğunun aklında aynı soru vardır: “Köpeğim kalkarken zorlanıyor, yürüyüşleri kısaldı; buna ne yapılabilir?” <a href=\"../urun/librela.html\">Librela</a>, Zoetis tarafından üretilen ve köpeklerde osteoartrit ağrısını azaltmak için geliştirilmiş bir veteriner ilacıdır. Etken maddesi <strong>bedinvetmab</strong>, köpek tipi bir monoklonal antikordur; yani köpeğin kendi bağışıklık sisteminin ürettiği antikorlara çok benzeyen, laboratuvarda üretilmiş bir proteindir.</p>"
              "<p>Klasik ağrı kesicilerden farklı olarak ağızdan değil, klinikte deri altına enjeksiyonla verilir ve etkisi yaklaşık bir ay sürer. Bu yüzden her gün ilaç içirmekte zorlanılan köpeklerde pratik bir seçenektir.</p>"),
             ("Librela nasıl etki eder?",
              "<p>Osteoartritli bir eklemde <strong>sinir büyüme faktörü (NGF)</strong> adlı bir protein artar. NGF, ağrı ileten sinirleri hassaslaştırır ve iltihabı besler; sonuçta köpek, normalde rahatsız etmeyecek hareketlerde bile ağrı hisseder.</p>"
@@ -34,7 +34,7 @@ ILAC_POSTS = [
              "<h3>Kimlerde kullanılmaz?</h3>"
              "<p>Ürün bilgisine göre Librela; 12 aylıktan küçük köpeklerde, damızlıkta kullanılacak, gebe veya emziren köpeklerde ve etken maddeye aşırı duyarlılığı olanlarda kullanılmaz. Köpeğinizin başka bir hastalığı ya da kullandığı başka bir ilaç varsa muayenede mutlaka belirtin.</p>"),
             ("Librela 15 mg ile 30 mg arasındaki fark nedir?",
-             "<p>Librela farklı güçlerde üretilir; sitemizde <a href=\"../urun/librela-15-mg.html\">Librela 15 mg/ml</a> ve <a href=\"../urun/librela-30-mg.html\">Librela 30 mg/ml</a> bulunur. Hangi gücün kullanılacağı köpeğin vücut ağırlığına göre belirlenir. Daha büyük güç, daha ağır köpekler içindir. Doğru seçimi tartı sonrasında veteriner hekiminiz yapar; evde tahminle seçim yapılmamalıdır.</p>"),
+             "<p>Librela farklı güçlerde üretilir; sitemizde <a href=\"../urun/librela.html\">Librela 15 mg/ml</a> ve <a href=\"../urun/librela.html\">Librela 30 mg/ml</a> bulunur. Hangi gücün kullanılacağı köpeğin vücut ağırlığına göre belirlenir. Daha büyük güç, daha ağır köpekler içindir. Doğru seçimi tartı sonrasında veteriner hekiminiz yapar; evde tahminle seçim yapılmamalıdır.</p>"),
             ("Tedavi süreci nasıl ilerler?",
              "<h3>Uygulama</h3>"
              "<p>Enjeksiyon klinikte, deri altına yapılır. İşlem birkaç saniye sürer ve çoğu köpek fazla tepki vermez. Sonraki uygulamaların zamanı hekiminizle birlikte planlanır.</p>"
@@ -54,7 +54,7 @@ ILAC_POSTS = [
             ("Librela ile birlikte başka ilaç kullanılabilir mi?", "Bu karar köpeğin genel sağlık durumuna ve kullandığı diğer ilaçlara bağlıdır. Köpeğinizin kullandığı tüm ilaçları ve takviyeleri veteriner hekiminize bildirin."),
             ("Librela kedilerde kullanılır mı?", "Hayır. Librela köpek tipi bir antikordur. Kedilerde osteoartrit ağrısı için kediye özgü bir antikor olan Solensia kullanılır."),
         ],
-        products=["librela-15-mg", "librela-30-mg"],
+        products=["librela", "librela"],
     ),
     # ------------------------------------------------------------------ SOLENSIA
     dict(
@@ -66,7 +66,7 @@ ILAC_POSTS = [
         summary="Solensia nedir: Kedilerde osteoartrite bağlı ağrıyı azaltmak için kullanılan, frunevetmab içeren kedi tipi bir monoklonal antikor enjeksiyonudur. Ağrı sinyallerinde rol oynayan NGF'ye bağlanır, klinikte deri altına uygulanır ve etkisi yaklaşık bir ay sürer. Kediler ağrıyı sakladığı için tedaviye karar vermede sahibin gözlemleri belirleyicidir.",
         sections=[
             ("Solensia nedir?",
-             "<p><strong>Solensia nedir</strong> sorusu, genellikle yaşlanan kedisinin artık eskisi gibi atlamadığını fark eden sahiplerden gelir. <a href=\"../urun/solensia-7-mg-ml.html\">Solensia</a>, kedilerde osteoartrit (eklem kireçlenmesi) ağrısını azaltmak için geliştirilmiş ilk kedi tipi monoklonal antikordur. Etken maddesi <strong>frunevetmab</strong>tır ve Zoetis tarafından üretilir.</p>"
+             "<p><strong>Solensia nedir</strong> sorusu, genellikle yaşlanan kedisinin artık eskisi gibi atlamadığını fark eden sahiplerden gelir. <a href=\"../urun/solensia.html\">Solensia</a>, kedilerde osteoartrit (eklem kireçlenmesi) ağrısını azaltmak için geliştirilmiş ilk kedi tipi monoklonal antikordur. Etken maddesi <strong>frunevetmab</strong>tır ve Zoetis tarafından üretilir.</p>"
              "<p>Kedilere her gün ağızdan ilaç vermek çoğu evde zorlu bir iştir. Solensia klinikte deri altına uygulanır ve etkisi yaklaşık bir ay sürer; bu da tedaviyi hem kedi hem sahibi için kolaylaştırır.</p>"),
             ("Kedilerde osteoartrit neden fark edilmez?",
              "<p>Kediler ağrılarını belli etmez ve köpekler gibi yürüyüşe çıkarılmadıkları için hareket kısıtlılığı gözden kaçar. Osteoartrit kedilerde topallıkla değil, davranış değişiklikleriyle kendini gösterir:</p>"
@@ -100,7 +100,7 @@ ILAC_POSTS = [
             ("Kedime evde Solensia uygulayabilir miyim?", "Solensia klinikte veteriner hekim tarafından uygulanan bir ilaçtır. Kendi kendine enjeksiyon yapan kişilerde aşırı duyarlılık reaksiyonu riski de bulunduğundan uygulama hekime bırakılmalıdır."),
             ("Kedim topallamıyor, yine de Solensia gerekebilir mi?", "Evet olabilir. Kedilerde osteoartrit çoğunlukla topallıkla değil, davranış değişiklikleriyle kendini gösterir. Karar muayene sonrasında verilir."),
         ],
-        products=["solensia-7-mg-ml"],
+        products=["solensia"],
     ),
     # ------------------------------------------------------------------ CYTOPOINT
     dict(
@@ -112,7 +112,7 @@ ILAC_POSTS = [
         summary="Cytopoint nedir: Köpeklerde atopik ve alerjik dermatite bağlı kaşıntıyı kontrol etmek için kullanılan, lokivetmab içeren bir monoklonal antikor enjeksiyonudur. Kaşıntı sinyalini taşıyan IL-31'i nötralize eder. Klinikte deri altına uygulanır, etkisi genellikle 4–8 hafta sürer. Kaşıntıyı keser ama altta yatan nedenin araştırılması yine gerekir.",
         sections=[
             ("Cytopoint nedir?",
-             "<p><strong>Cytopoint nedir</strong> diye araştıran sahiplerin köpeği genellikle geceleri kaşınmaktan uyuyamıyor, patilerini yalıyor ya da yüzünü halıya sürtüyordur. <a href=\"../urun/cytopoint-40-mg.html\">Cytopoint</a>, Zoetis tarafından üretilen ve etken madde olarak <strong>lokivetmab</strong> içeren bir veteriner ilacıdır. Lokivetmab, köpek tipi bir monoklonal antikordur.</p>"
+             "<p><strong>Cytopoint nedir</strong> diye araştıran sahiplerin köpeği genellikle geceleri kaşınmaktan uyuyamıyor, patilerini yalıyor ya da yüzünü halıya sürtüyordur. <a href=\"../urun/cytopoint.html\">Cytopoint</a>, Zoetis tarafından üretilen ve etken madde olarak <strong>lokivetmab</strong> içeren bir veteriner ilacıdır. Lokivetmab, köpek tipi bir monoklonal antikordur.</p>"
              "<p>Cytopoint bir steroid ya da klasik antihistaminik değildir. Kaşıntı hissini doğrudan taşıyan bir sinyal molekülünü hedef alır; bu yüzden çoğu köpekte kaşıntı hızla azalır.</p>"),
             ("Cytopoint nasıl etki eder?",
              "<p>Alerjik bir köpeğin derisinde bağışıklık hücreleri <strong>interlökin-31 (IL-31)</strong> adlı bir madde salgılar. IL-31 deri sinirlerine bağlanır ve beyne “kaşı” sinyali gönderir. Köpek kaşındıkça deri hasar görür, hasarlı deri daha fazla iltihaplanır ve kısır döngü başlar.</p>"
@@ -131,7 +131,7 @@ ILAC_POSTS = [
             ("Kimlerde dikkatli olunmalı?",
              "<p>Cytopoint etken maddeye aşırı duyarlılığı olan köpeklerde kullanılmaz. Ürün bilgisine göre çok düşük kilolu köpeklerde kullanılmaz; damızlık, gebe ve emziren köpeklerde ise kullanım hekimin risk-yarar değerlendirmesine bağlıdır. Nadiren kusma, ishal, halsizlik ve aşırı duyarlılık reaksiyonları bildirilmiştir. Uygulamadan sonra yüzde şişme, kurdeşen veya nefes almada zorluk görürseniz hemen veteriner hekiminize başvurun.</p>"),
             ("Destekleyici bakım",
-             "<p>Alerjik köpeklerde deri bariyeri zayıftır. Omega-3 ve omega-6 yağ asitleri içeren <a href=\"../urun/megaderm-28x8-ml.html\">Megaderm</a> gibi tamamlayıcılar ve hekimin önerdiği şampuanlar deri bariyerini destekler. Tekrarlayan kulak iltihabı da atopik köpeklerde sıktır; bu durumda <a href=\"../urun/easotic-10-ml.html\">Easotic</a> gibi kulak preparatları gündeme gelebilir.</p>"
+             "<p>Alerjik köpeklerde deri bariyeri zayıftır. Omega-3 ve omega-6 yağ asitleri içeren <a href=\"../urun/megaderm.html\">Megaderm</a> gibi tamamlayıcılar ve hekimin önerdiği şampuanlar deri bariyerini destekler. Tekrarlayan kulak iltihabı da atopik köpeklerde sıktır; bu durumda <a href=\"../urun/easotic.html\">Easotic</a> gibi kulak preparatları gündeme gelebilir.</p>"
              "<p>Cytopoint buzdolabında (2–8 °C) saklanır; <a href=\"buzdolabinda-saklanan-veteriner-ilaclari.html\">soğuk zincir rehberimizde</a> evde saklama ipuçlarını bulabilirsiniz.</p>"),
         ],
         faqs=[
@@ -140,7 +140,7 @@ ILAC_POSTS = [
             ("Cytopoint ile başka ilaç kullanılabilir mi?", "Pek çok köpekte antibiyotik, antiparaziter veya kulak ilaçlarıyla birlikte kullanılabilir. Son karar köpeğinizin durumuna göre veteriner hekiminize aittir."),
             ("Cytopoint alerjiyi tamamen geçirir mi?", "Hayır. Atopik dermatit genellikle ömür boyu yönetim gerektirir. Cytopoint kaşıntıyı kontrol eder; tetikleyicilerin azaltılması ve deri bakımı da tedavinin parçasıdır."),
         ],
-        products=["cytopoint-40-mg", "megaderm-28x8-ml", "easotic-10-ml"],
+        products=["cytopoint", "megaderm", "easotic"],
     ),
     # ------------------------------------------------------------------ EASOTIC
     dict(
@@ -152,7 +152,7 @@ ILAC_POSTS = [
         summary="Easotic kulak damlası nedir: Köpeklerde dış kulak iltihabının (otitis eksterna) tedavisinde kullanılan; bir kortikosteroid, bir mantar ilacı ve bir antibiyotiği bir arada içeren kulak süspansiyonudur. Dozaj pompasıyla kulak kanalına uygulanır. Kullanmadan önce veteriner hekimin kulak zarının sağlam olduğunu kontrol etmesi gerekir.",
         sections=[
             ("Easotic kulak damlası nedir?",
-             "<p><strong>Easotic kulak damlası nedir</strong> sorusunu genellikle başını sallayan, kulağını kaşıyan ya da kulağından kötü koku gelen bir köpeğin sahibi sorar. <a href=\"../urun/easotic-10-ml.html\">Easotic</a>, Virbac tarafından üretilen ve köpeklerde dış kulak iltihabının tedavisinde kullanılan kombine bir kulak süspansiyonudur.</p>"
+             "<p><strong>Easotic kulak damlası nedir</strong> sorusunu genellikle başını sallayan, kulağını kaşıyan ya da kulağından kötü koku gelen bir köpeğin sahibi sorar. <a href=\"../urun/easotic.html\">Easotic</a>, Virbac tarafından üretilen ve köpeklerde dış kulak iltihabının tedavisinde kullanılan kombine bir kulak süspansiyonudur.</p>"
              "<p>Üç etken maddeyi bir arada içerir:</p>"
              "<ul><li><strong>Hidrokortizon aseponat:</strong> İltihabı, kızarıklığı ve kaşıntıyı azaltan bir kortikosteroid</li>"
              "<li><strong>Mikonazol nitrat:</strong> Malassezia mayasına etkili bir mantar ilacı</li>"
@@ -189,7 +189,7 @@ ILAC_POSTS = [
             ("Köpeğimin kulak iltihabı neden sürekli tekrarlıyor?", "Tekrarlayan kulak iltihabının arkasında çoğunlukla alerji vardır. Altta yatan neden kontrol altına alınmadan iltihap tekrar tekrar ortaya çıkabilir."),
             ("Easotic'i kaç gün kullanmalıyım?", "Uygulama süresi ve sayısı iltihabın durumuna göre veteriner hekiminiz tarafından belirlenir. Belirtiler azalsa bile kontrol muayenesine gidin."),
         ],
-        products=["easotic-10-ml"],
+        products=["easotic"],
     ),
     # ------------------------------------------------------------------ MEGADERM
     dict(
@@ -202,7 +202,7 @@ ILAC_POSTS = [
         sections=[
             ("Megaderm nedir?",
              "<p><strong>Megaderm nedir</strong> sorusunun cevabı, birçok sahibin sandığı gibi bir ilaç değil, <strong>tamamlayıcı bir yemdir</strong>. Virbac tarafından üretilen Megaderm; dermatozlarda ve aşırı tüy dökülmesinde deri fonksiyonlarını desteklemek için formüle edilmiştir. Esansiyel yağ asitlerini, vitaminleri ve çinkoyu tek dozluk poşetlerde bir arada sunar.</p>"
-             "<p>Sitemizde iki boyutu bulunur: kediler ve 10 kg altı köpekler için <a href=\"../urun/megaderm-28x4-ml.html\">Megaderm 4 ml</a>, 10 kg üzeri köpekler için <a href=\"../urun/megaderm-28x8-ml.html\">Megaderm 8 ml</a>.</p>"),
+             "<p>Sitemizde iki boyutu bulunur: kediler ve 10 kg altı köpekler için <a href=\"../urun/megaderm.html\">Megaderm 4 ml</a>, 10 kg üzeri köpekler için <a href=\"../urun/megaderm.html\">Megaderm 8 ml</a>.</p>"),
             ("İçeriğinde neler var?",
              "<h3>Omega-6 ve omega-3 yağ asitleri</h3>"
              "<p>Omega-6 yağ asitleri (özellikle linoleik asit) deri bariyerinin yapı taşlarındandır. Deri hücreleri arasındaki “harcı” oluşturarak nem kaybını ve alerjenlerin deriye girişini azaltır. Omega-3 yağ asitleri ise iltihabı düzenleyen maddelerin dengesine katkıda bulunur.</p>"
@@ -215,7 +215,7 @@ ILAC_POSTS = [
              "<li><strong>Kuru, kepekli deri</strong></li>"
              "<li><strong>Alerjik deri hastalıklarında destek:</strong> Atopik dermatitli köpek ve kedilerde zayıflamış deri bariyerinin desteklenmesi</li>"
              "<li><strong>Deri hastalıklarından iyileşme döneminde destek</strong></li></ul>"
-             "<p>Atopik dermatitte Megaderm tek başına bir tedavi değildir; kaşıntı kontrolü için kullanılan <a href=\"../urun/cytopoint-40-mg.html\">Cytopoint</a> gibi ilaçların yanında destek olarak düşünülmelidir. Konunun tamamı için <a href=\"kopeklerde-kasinti-ve-atopik-dermatit.html\">Köpeklerde Kaşıntı ve Atopik Dermatit</a> yazımıza bakabilirsiniz.</p>"),
+             "<p>Atopik dermatitte Megaderm tek başına bir tedavi değildir; kaşıntı kontrolü için kullanılan <a href=\"../urun/cytopoint.html\">Cytopoint</a> gibi ilaçların yanında destek olarak düşünülmelidir. Konunun tamamı için <a href=\"kopeklerde-kasinti-ve-atopik-dermatit.html\">Köpeklerde Kaşıntı ve Atopik Dermatit</a> yazımıza bakabilirsiniz.</p>"),
             ("4 ml mi, 8 ml mi?",
              "<p>Poşet boyutu hayvanın türüne ve kilosuna göre seçilir: Kediler ve küçük köpekler için 4 ml, 10 kg üzeri köpekler için 8 ml. Günlük kullanım miktarını ve süresini, hayvanınızın kilosuna ve deri durumuna göre veteriner hekiminizle belirleyin.</p>"),
             ("Nasıl verilir, ne zaman sonuç alınır?",
@@ -227,7 +227,7 @@ ILAC_POSTS = [
              "<li>Bazı hayvanlarda başlangıçta dışkı kıvamında hafif yumuşama görülebilir; devam ederse hekiminize danışın.</li>"
              "<li>Ani ve yoğun tüy dökülmesi, kellik alanları veya yaralar takviye ile geçiştirilmemeli; muayene gerektirir.</li></ul>"),
             ("Tüy dökülmesi ne zaman hastalık işaretidir?",
-             "<p>Mevsimsel dökülme normaldir. Ancak kel bölgeler, kızarıklık, kaşıntı, kabuklanma, kötü koku ya da simetrik tüy kaybı; parazit, mantar, alerji veya hormon hastalıklarının belirtisi olabilir. Örneğin köpeklerde gövdede simetrik tüy kaybı <a href=\"vetoryl-nedir.html\">Cushing sendromunu</a>, göz çevresinde tüy dökülmesi ise <a href=\"kibrista-kopeklerde-leishmaniasis.html\">leishmaniasisi</a> düşündürebilir.</p>"),
+             "<p>Mevsimsel dökülme normaldir. Ancak kel bölgeler, kızarıklık, kaşıntı, kabuklanma, kötü koku ya da simetrik tüy kaybı; parazit, mantar, alerji veya hormon hastalıklarının belirtisi olabilir. Örneğin köpeklerde gövdede simetrik tüy kaybı <a href=\"vetoryl-nedir.html\">Cushing sendromunu</a>, göz çevresinde tüy dökülmesi ise <a href=\"kopeklerde-leishmaniasis.html\">leishmaniasisi</a> düşündürebilir.</p>"),
         ],
         faqs=[
             ("Megaderm ilaç mı?", "Hayır. Megaderm tamamlayıcı bir yemdir. Deri bariyerini ve tüy sağlığını destekler; hastalıkların tedavisi için veteriner hekimin önerdiği ilaçların yerine geçmez."),
@@ -235,7 +235,7 @@ ILAC_POSTS = [
             ("Megaderm'in etkisi ne zaman görülür?", "Deri ve tüy belirli bir döngüyle yenilendiği için etkisi genellikle birkaç haftalık düzenli kullanım sonunda fark edilir."),
             ("Megaderm'i balık yağı yerine kullanabilir miyim?", "Megaderm, yağ asitlerini vitamin ve çinkoyla birlikte sunar. Hangi takviyenin uygun olduğuna hayvanınızın ihtiyacına göre veteriner hekiminizle karar verin; iki takviyeyi birlikte gereksiz yere kullanmayın."),
         ],
-        products=["megaderm-28x4-ml", "megaderm-28x8-ml"],
+        products=["megaderm", "megaderm"],
     ),
     # ------------------------------------------------------------------ ATOPICA
     dict(
@@ -247,7 +247,7 @@ ILAC_POSTS = [
         summary="Atopica kedi nedir: Kedilerde kronik alerjik dermatitin belirtilerini kontrol etmek için kullanılan, siklosporin içeren bir oral solüsyondur. Bağışıklık sisteminin aşırı tepkisini baskılayarak kaşıntı ve deri lezyonlarını azaltır. Yemeğe karıştırılabilir. Etkisi birkaç haftada belirginleşir ve tedavi süresince veteriner hekim takibi gerekir.",
         sections=[
             ("Atopica kedi nedir?",
-             "<p><strong>Atopica kedi nedir</strong> diye soran sahiplerin kedisi çoğunlukla yüzünü ve boynunu kaşıyıp yara ediyor ya da karnını yalayarak tüysüz bırakıyordur. <a href=\"../urun/atopica-kedi-100-mg-ml-5-ml.html\">Atopica Kedi Oral Solüsyon</a>, Elanco tarafından üretilen ve etken madde olarak <strong>siklosporin</strong> içeren bir veteriner ilacıdır.</p>"
+             "<p><strong>Atopica kedi nedir</strong> diye soran sahiplerin kedisi çoğunlukla yüzünü ve boynunu kaşıyıp yara ediyor ya da karnını yalayarak tüysüz bırakıyordur. <a href=\"../urun/atopica-kedi.html\">Atopica Kedi Oral Solüsyon</a>, Elanco tarafından üretilen ve etken madde olarak <strong>siklosporin</strong> içeren bir veteriner ilacıdır.</p>"
              "<p>Kedilerde kronik alerjik dermatitin belirtilerini kontrol etmek için kullanılır. Solüsyon formu, kedilere tablet yutturmanın zorluğunu ortadan kaldırır.</p>"),
             ("Kedilerde kronik alerjik dermatit nasıl görünür?",
              "<p>Kedilerdeki alerjik deri hastalığı köpeklerden farklı görünebilir. Sık görülen tablolar şunlardır:</p>"
@@ -275,7 +275,7 @@ ILAC_POSTS = [
              "<h3>Nasıl verilir?</h3>"
              "<p>Solüsyon, ambalajdaki şırınga ile ölçülerek az miktarda yemeğe karıştırılır ya da doğrudan ağza verilir. Ölçü ve uygulama sıklığı hekiminiz tarafından belirlenir; iyi giden bir tedavide hekim sıklığı zamanla azaltabilir.</p>"),
             ("Köpek ilaçları kedilerde kullanılmamalı",
-             "<p>Köpeklerde kaşıntı için kullanılan <a href=\"cytopoint-nedir.html\">Cytopoint</a> gibi ilaçlar kediler için ruhsatlı değildir. Kediler birçok ilacı farklı işler; evdeki köpek veya insan ilaçlarını kedinize vermeyin. Destek olarak omega yağ asitleri içeren <a href=\"../urun/megaderm-28x4-ml.html\">Megaderm 4 ml</a> hekiminizin önerisiyle kullanılabilir.</p>"),
+             "<p>Köpeklerde kaşıntı için kullanılan <a href=\"cytopoint-nedir.html\">Cytopoint</a> gibi ilaçlar kediler için ruhsatlı değildir. Kediler birçok ilacı farklı işler; evdeki köpek veya insan ilaçlarını kedinize vermeyin. Destek olarak omega yağ asitleri içeren <a href=\"../urun/megaderm.html\">Megaderm 4 ml</a> hekiminizin önerisiyle kullanılabilir.</p>"),
         ],
         faqs=[
             ("Atopica köpeklerde kullanılabilir mi?", "Bu ürün kediler için üretilmiş oral solüsyondur. Köpeklerde kullanılacak ürün ve form veteriner hekim tarafından ayrıca belirlenir."),
@@ -283,7 +283,7 @@ ILAC_POSTS = [
             ("Kedim Atopica kullanırken dışarı çıkabilir mi?", "Toksoplazma riski nedeniyle tedavi süresince avlanması ve çiğ et yemesi önlenmelidir. Dışarı çıkan kediler için hekiminizle birlikte karar verin."),
             ("Atopica'yı yemeğe karıştırabilir miyim?", "Evet, ölçülen miktar az miktarda yemeğe karıştırılabilir ya da doğrudan ağza verilebilir. Yemeğin tamamını yediğinden emin olun."),
         ],
-        products=["atopica-kedi-100-mg-ml-5-ml", "megaderm-28x4-ml"],
+        products=["atopica-kedi", "megaderm"],
     ),
 ]
 
@@ -298,7 +298,7 @@ ILAC_POSTS += [
         summary="Cerenia nedir: Kedi ve köpeklerde kusmanın önlenmesi ve tedavisi için kullanılan, maropitant içeren bir ilaçtır. Kusma merkezinde rol oynayan NK1 reseptörlerini bloke eder. Enjeksiyonluk formu klinikte uygulanır. Kusmayı durdurur ama nedenini ortadan kaldırmaz; bu yüzden kusmanın sebebi mutlaka araştırılmalıdır.",
         sections=[
             ("Cerenia nedir?",
-             "<p><strong>Cerenia nedir</strong> sorusu genellikle kusan bir kedi veya köpekle veteriner kliniğine gelen sahiplerin aklına takılır. <a href=\"../urun/cerenia-20-ml.html\">Cerenia</a>, Zoetis tarafından üretilen ve etken madde olarak <strong>maropitant</strong> içeren bir kusma önleyici (antiemetik) ilaçtır. Sitemizdeki ürün, klinikte uygulanan enjeksiyonluk çözeltidir.</p>"
+             "<p><strong>Cerenia nedir</strong> sorusu genellikle kusan bir kedi veya köpekle veteriner kliniğine gelen sahiplerin aklına takılır. <a href=\"../urun/cerenia.html\">Cerenia</a>, Zoetis tarafından üretilen ve etken madde olarak <strong>maropitant</strong> içeren bir kusma önleyici (antiemetik) ilaçtır. Sitemizdeki ürün, klinikte uygulanan enjeksiyonluk çözeltidir.</p>"
              "<p>Cerenia, veteriner hekimliğinde kusmanın kontrolü için en yaygın kullanılan ilaçlardan biridir; çünkü kusmanın beyinden mi yoksa sindirim sisteminden mi kaynaklandığına bakmaksızın etki eder.</p>"),
             ("Maropitant nasıl etki eder?",
              "<p>Kusma refleksi beyindeki kusma merkezi tarafından yönetilir. Bu merkeze sinyal ileten en önemli maddelerden biri <strong>P maddesidir</strong>. P maddesi, <strong>NK1 reseptörlerine</strong> bağlandığında kusma tetiklenir.</p>"
@@ -332,7 +332,7 @@ ILAC_POSTS += [
             ("Köpeğim kustu, evde Cerenia yapabilir miyim?", "Cerenia enjeksiyon veteriner hekim tarafından uygulanır. Ayrıca kusmanın nedeni (örneğin yabancı cisim) muayene edilmeden kusmayı bastırmak tanıyı geciktirebilir."),
             ("Cerenia ameliyattan önce neden yapılır?", "Anestezi ve bazı ağrı ilaçları bulantı ve kusmaya yol açabilir. Cerenia bu riski azaltarak ameliyat öncesi ve sonrası dönemin daha konforlu geçmesine yardımcı olur."),
         ],
-        products=["cerenia-20-ml"],
+        products=["cerenia"],
     ),
     # ------------------------------------------------------------------ VIRBAGEN OMEGA
     dict(
@@ -378,7 +378,7 @@ ILAC_POSTS += [
             ("Virbagen Omega kedi interferonu ise köpeklerde neden kullanılıyor?", "Kedi interferonu omega, köpeklerde de etkili olduğu gösterilen ve köpeklerde parvovirüs için ruhsatlandırılmış bir üründür."),
             ("Virbagen Omega'yı evde saklayabilir miyim?", "Evet, buzdolabında 2–8 °C'de saklanmalıdır. Sulandırma ve uygulama ise klinikte yapılır."),
         ],
-        products=["virbagen-omega", "cerenia-20-ml"],
+        products=["virbagen-omega", "cerenia"],
     ),
     # ------------------------------------------------------------------ ORNIPURAL
     dict(
@@ -390,7 +390,7 @@ ILAC_POSTS += [
         summary="Ornipural nedir: Betain, arjinin, ornitin, sitrülin ve sorbitol içeren, karaciğer ve sindirim fonksiyonlarını destekleyen bir enjeksiyonluk çözeltidir. Köpek, kedi, at ve çiftlik hayvanlarında kullanılır. Karaciğerin toksik maddeleri işlemesine ve yağ metabolizmasına destek olur. Bir destek ürünüdür; karaciğer sorununun nedeni ayrıca araştırılmalıdır.",
         sections=[
             ("Ornipural nedir?",
-             "<p><strong>Ornipural nedir</strong> sorusunu genellikle iştahsız, halsiz ya da kan testinde karaciğer değerleri yüksek çıkan bir hayvanın sahibi sorar. <a href=\"../urun/ornipural-100-ml.html\">Ornipural</a>, Vetoquinol tarafından üretilen, karaciğer ve sindirim fonksiyonlarını desteklemek için kullanılan <strong>hepatoprotektif ve lipotropik</strong> bir enjeksiyonluk çözeltidir.</p>"
+             "<p><strong>Ornipural nedir</strong> sorusunu genellikle iştahsız, halsiz ya da kan testinde karaciğer değerleri yüksek çıkan bir hayvanın sahibi sorar. <a href=\"../urun/ornipural.html\">Ornipural</a>, Vetoquinol tarafından üretilen, karaciğer ve sindirim fonksiyonlarını desteklemek için kullanılan <strong>hepatoprotektif ve lipotropik</strong> bir enjeksiyonluk çözeltidir.</p>"
              "<p>Köpek ve kedilerin yanı sıra at, sığır, koyun, keçi ve domuzlarda da kullanılabilmesi, onu hem küçük hem büyük hayvan kliniklerinde sık başvurulan bir destek ürünü yapar.</p>"),
             ("İçeriğinde neler var, ne işe yarar?",
              "<h3>Betain</h3>"
@@ -426,7 +426,7 @@ ILAC_POSTS += [
             ("Ornipural'ı evde uygulayabilir miyim?", "Uygulama yolu ve sıklığı veteriner hekim tarafından belirlenir. Damar içi uygulama yavaş yapılması gerektiğinden klinikte uygulanmalıdır."),
             ("Kedim birkaç gündür yemiyor, beklemeli miyim?", "Hayır. Kedilerde birkaç günlük açlık karaciğerde ciddi yağlanmaya yol açabilir. Kediniz iki-üç günden uzun süre yemiyorsa hemen veteriner hekiminize başvurun."),
         ],
-        products=["ornipural-100-ml", "cerenia-20-ml"],
+        products=["ornipural", "cerenia"],
     ),
     # ------------------------------------------------------------------ PROPALIN
     dict(
@@ -438,7 +438,7 @@ ILAC_POSTS += [
         summary="Propalin şurup nedir: Dişi köpeklerde üretral sfinkter yetersizliğine bağlı idrar kaçırmanın tedavisinde kullanılan, fenilpropanolamin içeren oral bir şuruptur. İdrar kanalını kapatan kasın tonusunu artırır. Özellikle kısırlaştırma sonrası uykuda ya da dinlenirken idrar kaçıran köpeklerde kullanılır. Kalp ve tansiyon sorunlarında hekim değerlendirmesi önemlidir.",
         sections=[
             ("Propalin şurup nedir?",
-             "<p><strong>Propalin şurup nedir</strong> diye araştıran sahiplerin çoğu aynı manzarayla karşılaşmıştır: Köpeklerinin kalktığı yatakta ıslak bir leke. <a href=\"../urun/propalin-100-ml.html\">Propalin</a>, Vetoquinol tarafından üretilen ve etken madde olarak <strong>fenilpropanolamin</strong> içeren bir oral şuruptur. Dişi köpeklerde üretral sfinkter yetersizliğine bağlı idrar kaçırmanın tedavisinde kullanılır.</p>"
+             "<p><strong>Propalin şurup nedir</strong> diye araştıran sahiplerin çoğu aynı manzarayla karşılaşmıştır: Köpeklerinin kalktığı yatakta ıslak bir leke. <a href=\"../urun/propalin.html\">Propalin</a>, Vetoquinol tarafından üretilen ve etken madde olarak <strong>fenilpropanolamin</strong> içeren bir oral şuruptur. Dişi köpeklerde üretral sfinkter yetersizliğine bağlı idrar kaçırmanın tedavisinde kullanılır.</p>"
              "<p>Şurup formu, yemeğe eklenerek kolayca verilebilmesi açısından pratiktir; ambalajla gelen ölçü şırıngası doğru miktarı ayarlamayı kolaylaştırır.</p>"),
             ("Üretral sfinkter yetersizliği nedir?",
              "<p>İdrar kesesinin çıkışında, idrarı tutan halka şeklinde bir kas (sfinkter) bulunur. Bu kasın gücü azaldığında köpek idrarını farkında olmadan kaçırır. Buna <strong>üretral sfinkter mekanizması yetersizliği</strong> denir.</p>"
@@ -476,7 +476,7 @@ ILAC_POSTS += [
             ("Köpeğim idrar kaçırıyor, hemen Propalin'e başlayabilir miyim?", "Hayır. Önce idrar yolu enfeksiyonu, taş, diyabet veya Cushing gibi nedenlerin dışlanması gerekir. Tedavi kararı muayene ve testlerden sonra verilir."),
             ("Kısırlaştırma her zaman idrar kaçırmaya yol açar mı?", "Hayır. Kısırlaştırılmış dişi köpeklerin yalnızca bir kısmında görülür; büyük ırklarda ve kilolu köpeklerde risk daha yüksektir."),
         ],
-        products=["propalin-100-ml"],
+        products=["propalin"],
     ),
     # ------------------------------------------------------------------ VETORYL
     dict(
@@ -489,7 +489,7 @@ ILAC_POSTS += [
         sections=[
             ("Vetoryl nedir?",
              "<p><strong>Vetoryl nedir</strong> sorusunu genellikle köpeğine yeni Cushing sendromu tanısı konmuş sahipler sorar. Vetoryl, Dechra tarafından üretilen ve etken madde olarak <strong>trilostan</strong> içeren bir veteriner ilacıdır. Köpeklerde hipofiz kaynaklı ve böbreküstü bezi (adrenal) kaynaklı hiperadrenokortisizmin tedavisinde kullanılır.</p>"
-             "<p>Sitemizde <a href=\"../urun/vetoryl-10-mg.html\">Vetoryl 10 mg</a> ve <a href=\"../urun/vetoryl-30-mg.html\">Vetoryl 30 mg</a> kapsülleri bulunur. Kapsül gücü, köpeğin kilosu ve takip testlerinin sonucuna göre veteriner hekim tarafından seçilir.</p>"),
+             "<p>Sitemizde <a href=\"../urun/vetoryl.html\">Vetoryl 10 mg</a> ve <a href=\"../urun/vetoryl.html\">Vetoryl 30 mg</a> kapsülleri bulunur. Kapsül gücü, köpeğin kilosu ve takip testlerinin sonucuna göre veteriner hekim tarafından seçilir.</p>"),
             ("Cushing sendromu nedir?",
              "<p>Cushing sendromu, böbreküstü bezlerinin <strong>kortizol</strong> hormonunu gereğinden fazla üretmesidir. Köpeklerde en sık nedeni, beyindeki hipofiz bezinde gelişen küçük ve genellikle iyi huylu bir tümördür. Daha az sıklıkla neden, böbreküstü bezinin kendisindeki bir tümördür. Uzun süre yüksek dozda kortizon içeren ilaç kullanımı da benzer bir tablo oluşturabilir.</p>"
              "<h3>Belirtiler</h3>"
@@ -522,7 +522,7 @@ ILAC_POSTS += [
             ("Vetoryl'in etkisi ne zaman görülür?", "Su tüketimi ve iştahtaki düzelme genellikle ilk haftalarda başlar. Tüy ve deri değişikliklerinin düzelmesi ise birkaç ay sürebilir."),
             ("Köpeğim Vetoryl kullanırken halsizleşti, ne yapmalıyım?", "Belirgin halsizlik, kusma, ishal veya iştahsızlık kortizolün fazla düştüğünü gösterebilir. İlacı vermeyi durdurun ve hemen veteriner hekiminize başvurun."),
         ],
-        products=["vetoryl-10-mg", "vetoryl-30-mg"],
+        products=["vetoryl", "vetoryl"],
     ),
     # ------------------------------------------------------------------ ISOFLUTEK
     dict(
@@ -534,7 +534,7 @@ ILAC_POSTS += [
         summary="İzofluran nedir: Kedi, köpek ve diğer hayvanlarda genel anestezinin başlatılması ve sürdürülmesi için kullanılan bir inhalasyon (gaz) anesteziğidir. Isoflutek, izofluran içeren bir üründür. Özel bir vaporizatör ile oksijenle birlikte solutulur; derinliği anlık ayarlanabilir ve hayvan genellikle hızla uyanır. Yalnızca veteriner hekim tarafından klinikte uygulanır.",
         sections=[
             ("İzofluran nedir?",
-             "<p><strong>İzofluran nedir</strong> sorusu, kedisi ya da köpeği ameliyata alınacak sahiplerin en sık sorduğu sorulardan biridir. İzofluran, halojenli eter grubundan bir <strong>inhalasyon anesteziğidir</strong>; yani hayvana iğneyle değil, solunum yoluyla verilir. <a href=\"../urun/isoflutek-izofluran-250-ml.html\">Isoflutek</a>, Karizoo tarafından üretilen ve izofluran içeren bir veteriner anestezi ürünüdür.</p>"
+             "<p><strong>İzofluran nedir</strong> sorusu, kedisi ya da köpeği ameliyata alınacak sahiplerin en sık sorduğu sorulardan biridir. İzofluran, halojenli eter grubundan bir <strong>inhalasyon anesteziğidir</strong>; yani hayvana iğneyle değil, solunum yoluyla verilir. <a href=\"../urun/isoflutek-izofluran.html\">Isoflutek</a>, Karizoo tarafından üretilen ve izofluran içeren bir veteriner anestezi ürünüdür.</p>"
              "<p>Hızlı uyutma ve hızlı uyanma özelliği nedeniyle küçük ve büyük hayvan kliniklerinde en yaygın kullanılan gaz anesteziklerinden biridir. Bu ürün bir veteriner kliniği ürünüdür: Evde kullanılmaz, yalnızca kalibre edilmiş bir vaporizatörle ve hekim gözetiminde uygulanır.</p>"),
             ("Gaz anestezisi nasıl uygulanır?",
              "<p>Sıvı haldeki izofluran, <strong>vaporizatör</strong> adı verilen özel bir cihazda buharlaştırılır ve oksijenle (bazen oksijen ve azot protoksit karışımıyla) belirli bir oranda karıştırılır. Bu karışım hayvana maske veya nefes borusuna yerleştirilen bir tüp (entübasyon) aracılığıyla verilir.</p>"
@@ -574,7 +574,7 @@ ILAC_POSTS += [
             ("Yaşlı köpeğime anestezi verilebilir mi?", "Yaş tek başına bir engel değildir. Anestezi öncesi kan testleri ve muayeneyle risk değerlendirilir, anestezi protokolü hayvana göre planlanır."),
             ("Kedim anesteziden sonra ne zaman toparlanır?", "İzofluranla yapılan anestezilerde uyanma genellikle hızlıdır. Ön ilaçlar ve ağrı kesiciler nedeniyle aynı gün içinde sersemlik görülebilir; ertesi gün belirgin halsizlik devam ediyorsa kliniği arayın."),
         ],
-        products=["isoflutek-izofluran-250-ml"],
+        products=["isoflutek-izofluran"],
     ),
 ]
 
@@ -590,7 +590,7 @@ ILAC_POSTS += [
         sections=[
             ("Palladia nedir?",
              "<p><strong>Palladia nedir</strong> sorusunu genellikle köpeğine mast hücreli tümör tanısı konmuş ve ameliyatın tek başına yeterli olmayacağını öğrenmiş sahipler sorar. Palladia, Zoetis tarafından üretilen ve etken madde olarak <strong>toseranib fosfat</strong> içeren, köpekler için geliştirilmiş ağızdan verilen bir kanser ilacıdır.</p>"
-             "<p>Sitemizde <a href=\"../urun/palladia-10-mg.html\">Palladia 10 mg</a>, <a href=\"../urun/palladia-15-mg.html\">Palladia 15 mg</a> ve <a href=\"../urun/palladia-50-mg.html\">Palladia 50 mg</a> film kaplı tabletleri bulunur. Farklı güçler, köpeğin kilosuna göre doğru miktarın ayarlanabilmesi içindir; seçim veteriner hekim tarafından yapılır.</p>"),
+             "<p>Sitemizde <a href=\"../urun/palladia.html\">Palladia 10 mg</a>, <a href=\"../urun/palladia.html\">Palladia 15 mg</a> ve <a href=\"../urun/palladia.html\">Palladia 50 mg</a> film kaplı tabletleri bulunur. Farklı güçler, köpeğin kilosuna göre doğru miktarın ayarlanabilmesi içindir; seçim veteriner hekim tarafından yapılır.</p>"),
             ("Mast hücreli tümör nedir?",
              "<p>Mast hücreli tümör, köpeklerde en sık görülen deri tümörlerinden biridir. Mast hücreleri normalde alerjik reaksiyonlarda görev alan ve histamin gibi maddeler içeren bağışıklık hücreleridir. Bu hücrelerden gelişen tümörler; küçük, yumuşak bir şişlikten kızarık, kaşıntılı ve boyutu gün içinde değişen bir kitleye kadar çok farklı görünebilir.</p>"
              "<h3>Tanı ve derecelendirme</h3>"
@@ -621,7 +621,7 @@ ILAC_POSTS += [
             ("Palladia kedilerde kullanılır mı?", "Palladia köpekler için ruhsatlıdır. Kedilerde kanser tedavisi veteriner hekim tarafından ayrıca planlanmalıdır."),
             ("Palladia ile Stelfonta arasındaki fark nedir?", "Palladia ağızdan verilen ve tüm vücutta etki eden bir ilaçtır. Stelfonta ise doğrudan tümörün içine enjekte edilen, yerel etkili bir tedavidir. Hangisinin uygun olduğu tümörün tipine, yerine ve yayılımına göre belirlenir."),
         ],
-        products=["palladia-10-mg", "palladia-15-mg", "palladia-50-mg"],
+        products=["palladia", "palladia", "palladia"],
     ),
     # ------------------------------------------------------------------ STELFONTA
     dict(
@@ -668,7 +668,7 @@ ILAC_POSTS += [
             ("Stelfonta uygulamasından sonra yara kapatılmalı mı?", "Hekiminiz özellikle önermedikçe yara bandajla kapatılmaz. Köpeğin yarayı yalaması ise koruyucu yaka ile önlenmelidir."),
             ("Stelfonta kedilerde kullanılır mı?", "Stelfonta köpekler için ruhsatlıdır. Kedilerdeki tümörlerin tedavisi veteriner hekim tarafından ayrıca planlanır."),
         ],
-        products=["stelfonta", "palladia-10-mg"],
+        products=["stelfonta", "palladia"],
     ),
     # ------------------------------------------------------------------ SUPRELORIN
     dict(
@@ -681,7 +681,7 @@ ILAC_POSTS += [
         sections=[
             ("Suprelorin nedir?",
              "<p><strong>Suprelorin nedir</strong> sorusu genellikle köpeğini kısırlaştırmak isteyen ama ameliyat konusunda kararsız olan ya da ilerde damızlık olarak kullanma ihtimalini korumak isteyen sahiplerden gelir. Suprelorin, Virbac tarafından üretilen ve etken madde olarak <strong>deslorelin</strong> içeren bir deri altı implantıdır. Erkek köpeklerde testosteron üretimini baskılayarak geçici kısırlık sağlar. Bu yönteme halk arasında <strong>kimyasal kısırlaştırma</strong> denir.</p>"
-             "<p>Sitemizde iki seçenek bulunur: en az 6 ay etkili <a href=\"../urun/suprelorin-4-7-mg.html\">Suprelorin 4,7 mg</a> ve en az 12 ay etkili <a href=\"../urun/suprelorin-9-4-mg.html\">Suprelorin 9,4 mg</a>.</p>"),
+             "<p>Sitemizde iki seçenek bulunur: en az 6 ay etkili <a href=\"../urun/suprelorin.html\">Suprelorin 4,7 mg</a> ve en az 12 ay etkili <a href=\"../urun/suprelorin.html\">Suprelorin 9,4 mg</a>.</p>"),
             ("Suprelorin nasıl etki eder?",
              "<p>Deslorelin, beyindeki hipofiz bezini uyaran GnRH hormonunun güçlü bir benzeridir (GnRH agonisti). İmplant, deslorelini uzun süre boyunca yavaş ve sürekli salar.</p>"
              "<p>Başlangıçta hipofiz uyarılır ve testosteron kısa bir süre <strong>artabilir</strong>. Sürekli uyarı karşısında hipofiz bir süre sonra yanıt vermeyi bırakır; testosteron ve sperm üretimi düşer. Etki sürdüğü müddetçe köpek kısır kalır. İmplantın etkisi bittiğinde hormon düzeyleri ve üreme yeteneği genellikle geri döner.</p>"),
@@ -708,7 +708,7 @@ ILAC_POSTS += [
             ("Suprelorin dişi köpeklerde kullanılır mı?", "Hayır. Sitemizdeki Suprelorin implantları erkek köpekler (9,4 mg için ayrıca erkek gelincikler) için ruhsatlıdır."),
             ("Suprelorin saldırganlığı geçirir mi?", "Suprelorin kısırlaştırma amacıyla ruhsatlıdır. Saldırganlık gibi davranış sorunlarının birçok nedeni olabilir; değerlendirme için veteriner hekiminize danışın."),
         ],
-        products=["suprelorin-4-7-mg", "suprelorin-9-4-mg"],
+        products=["suprelorin", "suprelorin"],
     ),
     # ------------------------------------------------------------------ MILTEFORAN
     dict(
@@ -721,10 +721,10 @@ ILAC_POSTS += [
         sections=[
             ("Milteforan nedir?",
              "<p><strong>Milteforan nedir</strong> sorusunu genellikle köpeğine leishmaniasis tanısı konmuş sahipler sorar. Milteforan, Virbac tarafından üretilen ve etken madde olarak <strong>miltefosin</strong> içeren bir oral solüsyondur. Köpeklerde leishmaniasisin tedavisinde kullanılır.</p>"
-             "<p>Sitemizde iki ambalaj bulunur: <a href=\"../urun/milteforan-20-mg-ml-60-ml.html\">Milteforan 60 ml</a> ve <a href=\"../urun/milteforan-20-mg-ml-90-ml.html\">Milteforan 90 ml</a>. Ambalaj, köpeğin kilosuna göre tedavi boyunca yeterli miktarı sağlayacak şekilde seçilir.</p>"),
+             "<p>Sitemizde iki ambalaj bulunur: <a href=\"../urun/milteforan.html\">Milteforan 60 ml</a> ve <a href=\"../urun/milteforan.html\">Milteforan 90 ml</a>. Ambalaj, köpeğin kilosuna göre tedavi boyunca yeterli miktarı sağlayacak şekilde seçilir.</p>"),
             ("Leishmaniasis ve Kıbrıs",
              "<p>Leishmaniasis, kum sinekleriyle bulaşan Leishmania parazitinin neden olduğu ciddi bir hastalıktır ve Kıbrıs dahil Akdeniz havzasında yaygındır. Göz çevresinde tüy dökülmesi, kepekli deri, tırnak uzaması, kilo kaybı, lenf düğümü büyümesi ve böbrek sorunları başlıca belirtilerdir.</p>"
-             "<p>Hastalığın bulaşması, belirtileri ve korunma yolları için <a href=\"kibrista-kopeklerde-leishmaniasis.html\">Kıbrıs'ta Köpeklerde Leishmaniasis</a> rehberimizi okumanızı öneririz.</p>"),
+             "<p>Hastalığın bulaşması, belirtileri ve korunma yolları için <a href=\"kopeklerde-leishmaniasis.html\">Kıbrıs'ta Köpeklerde Leishmaniasis</a> rehberimizi okumanızı öneririz.</p>"),
             ("Milteforan nasıl etki eder?",
              "<p>Miltefosin, Leishmania parazitinin hücre zarının yapısını ve parazitin içindeki sinyal yollarını bozarak parazitin ölümüne yol açar. Ayrıca köpeğin bağışıklık yanıtını parazite karşı daha etkili hale getirmeye katkıda bulunduğu düşünülmektedir.</p>"
              "<p>Milteforan böbrekler üzerinden atılmaz; bu nedenle böbrek değerleri sınırda olan bazı köpeklerde hekimlerin tercih ettiği seçeneklerden biridir.</p>"
@@ -752,7 +752,7 @@ ILAC_POSTS += [
             ("60 ml mi 90 ml mi almalıyım?", "Ambalaj, köpeğin kilosuna göre tedavi boyunca gereken miktara göre seçilir. Doğru ambalajı veteriner hekiminiz belirler."),
             ("Leishmaniasisli köpek insanlara bulaştırır mı?", "Hastalık köpekle normal temas yoluyla değil, kum sineği ısırığıyla bulaşır. Köpeğinizi kum sineklerinden korumak hem onun hem çevresinin sağlığı için önemlidir."),
         ],
-        products=["milteforan-20-mg-ml-60-ml", "milteforan-20-mg-ml-90-ml"],
+        products=["milteforan", "milteforan"],
     ),
     # ------------------------------------------------------------------ IMMITICIDE
     dict(
@@ -764,7 +764,7 @@ ILAC_POSTS += [
         summary="Immiticide nedir: Köpeklerde erişkin kalp kurdu (Dirofilaria immitis) enfeksiyonunun tedavisinde kullanılan, melarsomin içeren bir enjeksiyonluk ilaçtır. Bel bölgesindeki kaslara derin enjeksiyonla, klinikte uygulanır. Ölen kurtların akciğer damarlarını tıkama riski nedeniyle tedavi süresince sıkı egzersiz kısıtlaması hayati önem taşır.",
         sections=[
             ("Immiticide nedir?",
-             "<p><strong>Immiticide nedir</strong> sorusunu genellikle köpeğinin kalp kurdu testi pozitif çıkmış sahipler sorar. <a href=\"../urun/immiticide-25-mg-ml.html\">Immiticide</a>, Boehringer Ingelheim tarafından üretilen ve etken madde olarak <strong>melarsomin dihidroklorür</strong> içeren bir veteriner ilacıdır. Köpeklerde kalbin sağ tarafına ve akciğer atardamarlarına yerleşmiş erişkin kalp kurtlarını öldürmek için kullanılır.</p>"
+             "<p><strong>Immiticide nedir</strong> sorusunu genellikle köpeğinin kalp kurdu testi pozitif çıkmış sahipler sorar. <a href=\"../urun/immiticide.html\">Immiticide</a>, Boehringer Ingelheim tarafından üretilen ve etken madde olarak <strong>melarsomin dihidroklorür</strong> içeren bir veteriner ilacıdır. Köpeklerde kalbin sağ tarafına ve akciğer atardamarlarına yerleşmiş erişkin kalp kurtlarını öldürmek için kullanılır.</p>"
              "<p>Melarsomin, arsenik bazlı bir ilaçtır ve erişkin kalp kurtlarına etkili olduğu bilinen ilaçlardandır. Toz ve çözücü olarak sunulur, uygulamadan önce hazırlanır.</p>"),
             ("Kalp kurdu hastalığı kısaca",
              "<p>Kalp kurdu, sivrisineklerle bulaşan ve köpeğin kalbine ve akciğer damarlarına yerleşen bir parazittir. Erişkin kurtlar yıllarca yaşayabilir ve damarlarda kalıcı hasara yol açar. Öksürük, egzersize dayanıksızlık, çabuk yorulma, kilo kaybı ve ileri dönemde karında sıvı birikimi başlıca belirtilerdir.</p>"
@@ -801,7 +801,7 @@ ILAC_POSTS += [
             ("Immiticide kedilerde kullanılır mı?", "Hayır. Melarsomin kediler için uygun değildir. Kedilerde kalp kurdu yönetimi veteriner hekim tarafından farklı şekilde planlanır."),
             ("Tedaviden sonra kalp kurdu tekrar olur mu?", "Koruma uygulanmazsa köpek yeniden enfekte olabilir. Tedaviden sonra yıl boyu düzenli kalp kurdu koruması gerekir."),
         ],
-        products=["immiticide-25-mg-ml"],
+        products=["immiticide"],
     ),
 ]
 

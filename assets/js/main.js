@@ -22,14 +22,16 @@
 
   // Ürün sayfası: adet seçimi + sipariş mesajı
   document.querySelectorAll("[data-order]").forEach(function (box) {
-    var product = box.getAttribute("data-product");
     var input = box.querySelector("[data-qty-input]");
     var link = box.querySelector("[data-wa-order]");
+    var sel = box.querySelector("[data-variant]");
     function update() {
       var q = Math.min(20, Math.max(1, parseInt(input.value, 10) || 1));
       input.value = q;
+      var product = sel ? sel.value : box.getAttribute("data-product");
       link.href = waLink("Merhaba, sipariş vermek istiyorum.\n\nÜrün: " + product + "\nAdet: " + q + "\n\nSayfa: " + location.href.split("#")[0]);
     }
+    if (sel) sel.addEventListener("change", update);
     box.querySelectorAll("[data-qty]").forEach(function (b) {
       b.addEventListener("click", function () { input.value = (parseInt(input.value, 10) || 1) + parseInt(b.getAttribute("data-qty"), 10); update(); });
     });

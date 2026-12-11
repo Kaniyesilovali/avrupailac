@@ -14,7 +14,8 @@ PHONE = "+90 533 844 91 92"
 EMAIL = "info@animare.vet"
 ADDRESS = "ŞHT Hüseyin Amca Cad. Mar 101 Dük: 1, Gönyeli / Lefkoşa, Kuzey Kıbrıs (KKTC)"
 MAPS = "https://www.google.com/maps/search/?api=1&query=" + quote(ADDRESS)
-TODAY = "2026-12-10"
+TODAY = "2026-12-11"
+HUB = "turkiyede-bulunmayan-veteriner-ilaclari.html"  # Sütun 1 merkez sayfası
 
 
 def wa_link(text):
@@ -50,33 +51,33 @@ _MEGADERM_USES = ["Deri bariyer fonksiyonuna destek", "Aşırı tüy dökülmesi
 _MEGADERM_ACTIVE = "Omega-6 ve omega-3 yağ asitleri, E vitamini, B grubu vitaminleri, çinko"
 
 PRODUCTS = [
-    _p("isoflutek-izofluran-250-ml", "Isoflutek (İzofluran)", "Anestezi", "Köpek, kedi ve diğer hayvan türleri",
+    _p("isoflutek-izofluran", "Isoflutek (İzofluran)", "Anestezi", "Köpek, kedi ve diğer hayvan türleri",
        "İnhalasyon anesteziği (sıvı)", "250 ml", "İzofluran (1000 mg/g)", "Karizoo",
        "Genel anestezinin başlatılması ve sürdürülmesi için kullanılan inhalasyon anesteziği.",
        ["İzofluran, halojenli eter grubundan bir inhalasyon anesteziğidir. Kalibre edilmiş bir vaporizatör aracılığıyla oksijen veya oksijen/azot protoksit karışımıyla verilir.",
         "Hızlı indüksiyon ve hızlı derlenme özelliği nedeniyle küçük ve büyük hayvan kliniklerinde yaygın olarak kullanılır."],
        ["Genel anestezinin indüksiyonu", "Genel anestezinin idamesi", "Vaporizatör ile kontrollü uygulama"], img="isoflutek-izofluran-250-ml.jpg"),
-    _p("propalin-100-ml", "Propalin Şurup", "Üroloji", "Köpek (dişi)", "Oral şurup", "100 ml",
+    _p("propalin", "Propalin Şurup", "Üroloji", "Köpek (dişi)", "Oral şurup", "100 ml",
        "Fenilpropanolamin (50 mg/ml)", "Vetoquinol",
        "Dişi köpeklerde üretral sfinkter yetersizliğine bağlı idrar kaçırmanın tedavisinde kullanılan oral şurup.",
        ["Propalin, etken madde olarak fenilpropanolamin içerir. Fenilpropanolamin, üretral sfinkter tonusunu artırarak idrar tutmaya yardımcı olan sempatomimetik bir ajandır.",
         "Özellikle kısırlaştırma sonrası dişi köpeklerde görülen idrar kaçırma sorununda kullanılır. Şurup formu, yemeğe eklenerek kolayca verilebilir."],
        ["Üretral sfinkter yetersizliğine bağlı idrar kaçırma", "Yemekle verilebilen şurup formu", "Şırınga ile kolay dozlama"],
        img="propalin-100-ml.jpg"),
-    _p("easotic-10-ml", "Easotic Kulak Damlası", "Dermatoloji ve Kulak", "Köpek", "Kulak damlası (süspansiyon)", "10 ml",
+    _p("easotic", "Easotic Kulak Damlası", "Dermatoloji ve Kulak", "Köpek", "Kulak damlası (süspansiyon)", "10 ml",
        "Hidrokortizon aseponat, mikonazol nitrat, gentamisin sülfat", "Virbac",
        "Köpeklerde dış kulak iltihabının (otitis eksterna) tedavisinde kullanılan kombine kulak süspansiyonu.",
        ["Easotic; bir kortikosteroid (hidrokortizon aseponat), bir antifungal (mikonazol) ve bir antibiyotik (gentamisin) içeren kombine bir kulak preparatıdır.",
         "Gentamisine duyarlı bakteriler ve Malassezia pachydermatis mayası ile ilişkili akut ve rekürrent dış kulak iltihabında kullanılır. Dozaj pompası sayesinde uygulama pratiktir."],
        ["Akut otitis eksterna", "Rekürrent otitis eksternanın alevlenmesi", "Kulak kanalına uygulanan dozaj pompası"],
        img="easotic-10-ml.jpg"),
-    _p("megaderm-28x4-ml", "Megaderm 4 ml", "Dermatoloji ve Kulak", "Kedi ve 10 kg altı köpek",
+    _p("megaderm", "Megaderm 4 ml", "Dermatoloji ve Kulak", "Kedi ve 10 kg altı köpek",
        "Oral solüsyon (tek dozluk poşet)", "28 × 4 ml", _MEGADERM_ACTIVE, "Virbac",
        "Deri bariyerini ve tüy sağlığını destekleyen, omega-3 ve omega-6 içeren tamamlayıcı yem.",
        ["Megaderm; dermatozlarda ve aşırı tüy dökülmesinde deri fonksiyonlarını desteklemek amacıyla formüle edilmiş tamamlayıcı bir yemdir. Esansiyel yağ asitlerini vitamin ve çinko ile bir arada sunar.",
         "4 ml'lik tek dozluk poşetler kediler ve 10 kg'a kadar köpekler için uygundur; mamanın üzerine dökülerek verilir."],
        _MEGADERM_USES, img="megaderm.jpg"),
-    _p("megaderm-28x8-ml", "Megaderm 8 ml", "Dermatoloji ve Kulak", "10 kg üzeri köpek",
+    _p("megaderm", "Megaderm 8 ml", "Dermatoloji ve Kulak", "10 kg üzeri köpek",
        "Oral solüsyon (tek dozluk poşet)", "28 × 8 ml", _MEGADERM_ACTIVE, "Virbac",
        "Büyük köpekler için deri bariyerini ve tüy sağlığını destekleyen, omega-3 ve omega-6 içeren tamamlayıcı yem.",
        ["Megaderm; dermatozlarda ve aşırı tüy dökülmesinde deri fonksiyonlarını desteklemek amacıyla formüle edilmiş tamamlayıcı bir yemdir. Esansiyel yağ asitlerini vitamin ve çinko ile bir arada sunar.",
@@ -88,21 +89,21 @@ PRODUCTS = [
        ["Virbagen Omega, rekombinant kedi interferonu omega içeren bir immünomodülatördür. Liyofilize toz ve çözücü olarak sunulur, uygulama öncesi sulandırılır.",
         "Köpeklerde parvovirüs enfeksiyonuna bağlı klinik bulguların ve ölüm oranının azaltılmasında; kedilerde FeLV ve/veya FIV ile enfekte hayvanlarda klinik tablonun iyileştirilmesinde kullanılır. Buzdolabında (2–8 °C) saklanır."],
        ["Köpeklerde parvovirüs enteriti", "Kedilerde FeLV / FIV enfeksiyonu", "İmmünomodülatör etki"], img="virbagen-omega.jpg", img_note="Görseldeki ambalaj adedi farklı olabilir."),
-    _p("cerenia-20-ml", "Cerenia Enjeksiyonluk Çözelti", "Gastroenteroloji ve Karaciğer", "Köpek, kedi",
+    _p("cerenia", "Cerenia Enjeksiyonluk Çözelti", "Gastroenteroloji ve Karaciğer", "Köpek, kedi",
        "Enjeksiyonluk çözelti", "20 ml", "Maropitant (10 mg/ml)", "Zoetis",
        "Köpek ve kedilerde kusmanın önlenmesi ve tedavisinde kullanılan NK1 reseptör antagonisti.",
        ["Cerenia, etken madde olarak maropitant içerir. Maropitant, kusma refleksinde rol oynayan P maddesinin NK1 reseptörlerine bağlanmasını engelleyerek hem merkezi hem periferik kaynaklı kusmayı önler.",
         "Gastroenterit gibi durumlarda kusmanın tedavisinde, kemoterapiye bağlı kusmanın ve ameliyat öncesi/sonrası kusmanın önlenmesinde kullanılır."],
        ["Kusmanın tedavisi ve önlenmesi", "Kemoterapiye bağlı kusma", "Ameliyat öncesi/sonrası bulantı ve kusma", "Deri altı veya damar içi uygulama"],
        img="cerenia-20-ml.jpg"),
-    _p("solensia-7-mg-ml", "Solensia 7 mg/ml", "Ağrı ve Osteoartrit", "Kedi", "Enjeksiyonluk çözelti", "1 × 1 ml",
+    _p("solensia", "Solensia 7 mg/ml", "Ağrı ve Osteoartrit", "Kedi", "Enjeksiyonluk çözelti", "1 × 1 ml",
        "Frunevetmab (7 mg/ml)", "Zoetis",
        "Kedilerde osteoartrite bağlı ağrının giderilmesi için ayda bir uygulanan monoklonal antikor.",
        ["Solensia, kedi tipi bir monoklonal antikor olan frunevetmab içerir. Ağrı iletiminde önemli rol oynayan sinir büyüme faktörüne (NGF) bağlanarak ağrı sinyallerini azaltır.",
         "Ayda bir kez deri altına uygulanır ve kedilerde hareketliliğin ve yaşam kalitesinin artmasına katkı sağlar. Buzdolabında (2–8 °C) saklanır."],
        ["Osteoartrite bağlı ağrı", "Ayda bir deri altı uygulama", "NGF hedefli monoklonal antikor"],
        img="solensia-7-mg-ml.jpg", img_note="Görseldeki ambalaj adedi farklı olabilir."),
-    _p("cytopoint-40-mg", "Cytopoint 40 mg", "Dermatoloji ve Kulak", "Köpek", "Enjeksiyonluk çözelti", "2 × 1 ml (2 doz)",
+    _p("cytopoint", "Cytopoint 40 mg", "Dermatoloji ve Kulak", "Köpek", "Enjeksiyonluk çözelti", "2 × 1 ml (2 doz)",
        "Lokivetmab (40 mg/ml)", "Zoetis",
        "Köpeklerde alerjik ve atopik dermatite bağlı kaşıntıyı kontrol eden monoklonal antikor.",
        ["Cytopoint, köpek tipi bir monoklonal antikor olan lokivetmab içerir. Kaşıntı sinyalinde anahtar rol oynayan interlökin-31'i (IL-31) nötralize eder.",
@@ -116,65 +117,65 @@ PRODUCTS = [
         "Metastaz yapmamış, rezeke edilemeyen kutanöz mast hücreli tümörler ile dirsek/diz eklemi ve altındaki deri altı mast hücreli tümörlerin tedavisinde kullanılır. Buzdolabında (2–8 °C) saklanır."],
        ["Kutanöz mast hücreli tümör", "Ekstremite alt bölgesindeki deri altı mast hücreli tümör", "Cerrahi gerektirmeyen tümör içi uygulama"],
        img="stelfonta.jpg"),
-    _p("palladia-10-mg", "Palladia 10 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
+    _p("palladia", "Palladia 10 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
        "Toseranib fosfat (10 mg)", "Zoetis",
        "Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü.",
        _PALLADIA_DESC, _PALLADIA_USES, img="palladia.jpg", img_note="Görselde 15 mg ambalaj (30 tablet) gösterilmektedir."),
-    _p("palladia-15-mg", "Palladia 15 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
+    _p("palladia", "Palladia 15 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
        "Toseranib fosfat (15 mg)", "Zoetis",
        "Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü.",
        _PALLADIA_DESC, _PALLADIA_USES, img="palladia.jpg", img_note="Görseldeki ambalaj adedi (30 tablet) farklı olabilir."),
-    _p("palladia-50-mg", "Palladia 50 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
+    _p("palladia", "Palladia 50 mg", "Onkoloji", "Köpek", "Film kaplı tablet", "20 tablet",
        "Toseranib fosfat (50 mg)", "Zoetis",
        "Köpeklerde rekürrent mast hücreli tümörlerin tedavisinde kullanılan tirozin kinaz inhibitörü.",
        _PALLADIA_DESC, _PALLADIA_USES, img="palladia.jpg", img_note="Görselde 15 mg ambalaj (30 tablet) gösterilmektedir."),
-    _p("librela-15-mg", "Librela 15 mg/ml", "Ağrı ve Osteoartrit", "Köpek", "Enjeksiyonluk çözelti", "2 × 1 ml (2 doz)",
+    _p("librela", "Librela 15 mg/ml", "Ağrı ve Osteoartrit", "Köpek", "Enjeksiyonluk çözelti", "2 × 1 ml (2 doz)",
        "Bedinvetmab (15 mg/ml)", "Zoetis",
        "Köpeklerde osteoartrite bağlı ağrının giderilmesi için ayda bir uygulanan monoklonal antikor.",
        _LIBRELA_DESC, _LIBRELA_USES, img="librela.jpg", img_note="Görselde farklı dozlar bir arada gösterilmektedir."),
-    _p("librela-30-mg", "Librela 30 mg/ml", "Ağrı ve Osteoartrit", "Köpek", "Enjeksiyonluk çözelti", "2 × 1 ml (2 doz)",
+    _p("librela", "Librela 30 mg/ml", "Ağrı ve Osteoartrit", "Köpek", "Enjeksiyonluk çözelti", "2 × 1 ml (2 doz)",
        "Bedinvetmab (30 mg/ml)", "Zoetis",
        "Büyük köpeklerde osteoartrite bağlı ağrının giderilmesi için ayda bir uygulanan monoklonal antikor.",
        _LIBRELA_DESC, _LIBRELA_USES, img="librela.jpg", img_note="Görselde farklı dozlar bir arada gösterilmektedir."),
-    _p("vetoryl-10-mg", "Vetoryl 10 mg", "Endokrin ve Üreme", "Köpek", "Sert kapsül", "30 kapsül",
+    _p("vetoryl", "Vetoryl 10 mg", "Endokrin ve Üreme", "Köpek", "Sert kapsül", "30 kapsül",
        "Trilostan (10 mg)", "Dechra",
        "Köpeklerde Cushing sendromunun (hiperadrenokortisizm) tedavisinde kullanılan trilostan.",
        _VETORYL_DESC, _VETORYL_USES, img="vetoryl.jpg", img_note="Görselde 5 mg ambalaj gösterilmektedir; diğer dozların ambalajı aynı seridendir."),
-    _p("vetoryl-30-mg", "Vetoryl 30 mg", "Endokrin ve Üreme", "Köpek", "Sert kapsül", "30 kapsül",
+    _p("vetoryl", "Vetoryl 30 mg", "Endokrin ve Üreme", "Köpek", "Sert kapsül", "30 kapsül",
        "Trilostan (30 mg)", "Dechra",
        "Köpeklerde Cushing sendromunun (hiperadrenokortisizm) tedavisinde kullanılan trilostan.",
        _VETORYL_DESC, _VETORYL_USES, img="vetoryl.jpg", img_note="Görselde 5 mg ambalaj gösterilmektedir; diğer dozların ambalajı aynı seridendir."),
-    _p("suprelorin-4-7-mg", "Suprelorin 4,7 mg", "Endokrin ve Üreme", "Erkek köpek", "Deri altı implant", "2 implant",
+    _p("suprelorin", "Suprelorin 4,7 mg", "Endokrin ve Üreme", "Erkek köpek", "Deri altı implant", "2 implant",
        "Deslorelin (4,7 mg)", "Virbac",
        "Erkek köpeklerde en az 6 ay süren geçici kısırlık sağlayan deslorelin implantı.",
        [_SUPRELORIN_DESC, "4,7 mg implant, sağlıklı ve kısırlaştırılmamış erkek köpeklerde en az 6 ay süreyle geçici kısırlık oluşturmak amacıyla kullanılır. Etkinin geri dönüşümlü olması, cerrahi kısırlaştırmaya alternatif sunar."],
        ["Geri dönüşümlü kimyasal kısırlaştırma", "En az 6 ay etki süresi", "Önceden yüklü implant aplikatörü"], img="suprelorin-4-7-mg-2-implant.jpg"),
-    _p("suprelorin-9-4-mg", "Suprelorin 9,4 mg", "Endokrin ve Üreme", "Erkek köpek, erkek gelincik", "Deri altı implant", "2 implant",
+    _p("suprelorin", "Suprelorin 9,4 mg", "Endokrin ve Üreme", "Erkek köpek, erkek gelincik", "Deri altı implant", "2 implant",
        "Deslorelin (9,4 mg)", "Virbac",
        "Erkek köpeklerde en az 12 ay süren geçici kısırlık sağlayan deslorelin implantı.",
        [_SUPRELORIN_DESC, "9,4 mg implant, sağlıklı ve kısırlaştırılmamış erkek köpeklerde en az 12 ay süreyle geçici kısırlık oluşturmak amacıyla kullanılır; erkek gelinciklerde de kullanım endikasyonu bulunur."],
        ["Geri dönüşümlü kimyasal kısırlaştırma", "En az 12 ay etki süresi", "Önceden yüklü implant aplikatörü"], img="suprelorin-4-7-mg-2-implant.jpg", img_note="Görselde 4,7 mg ambalaj gösterilmektedir."),
-    _p("ornipural-100-ml", "Ornipural", "Gastroenteroloji ve Karaciğer", "Köpek, kedi, at, sığır, koyun, keçi, domuz",
+    _p("ornipural", "Ornipural", "Gastroenteroloji ve Karaciğer", "Köpek, kedi, at, sığır, koyun, keçi, domuz",
        "Enjeksiyonluk çözelti", "100 ml", "Betain, arjinin, ornitin, sitrülin, sorbitol", "Vetoquinol",
        "Karaciğer ve sindirim fonksiyonlarını destekleyen hepatoprotektif enjeksiyonluk çözelti.",
        ["Ornipural; betain, arjinin, ornitin, sitrülin ve sorbitol içeren hepatoprotektif ve lipotropik bir preparattır.",
         "Karaciğer yetmezliği, sindirim bozuklukları ve iştahsızlık gibi durumlarda karaciğer fonksiyonlarını ve sindirimi desteklemek amacıyla kullanılır."],
        ["Karaciğer fonksiyonlarına destek", "Sindirim bozukluklarında destek", "Çok türde kullanım"], img="ornipural-100-ml.jpg"),
-    _p("atopica-kedi-100-mg-ml-5-ml", "Atopica Kedi Oral Solüsyon", "Dermatoloji ve Kulak", "Kedi", "Oral solüsyon", "5 ml",
+    _p("atopica-kedi", "Atopica Kedi Oral Solüsyon", "Dermatoloji ve Kulak", "Kedi", "Oral solüsyon", "5 ml",
        "Siklosporin (100 mg/ml)", "Elanco",
        "Kedilerde kronik alerjik dermatitin semptomatik tedavisinde kullanılan siklosporin oral solüsyonu.",
        ["Atopica, bağışıklık yanıtını düzenleyen bir kalsinörin inhibitörü olan siklosporin içerir.",
         "Kedilerde kronik alerjik dermatitin semptomatik tedavisinde kullanılır. Solüsyon, ambalajdaki şırınga ile ölçülerek yemeğe karıştırılır ya da doğrudan ağza verilir."],
        ["Kronik alerjik dermatit", "Kaşıntı ve deri lezyonlarının kontrolü", "Yemeğe karıştırılabilen oral solüsyon"], img="atopica-kedi-100-mg-ml-5-ml.jpg"),
-    _p("milteforan-20-mg-ml-60-ml", "Milteforan 20 mg/ml – 60 ml", "Antiparaziter", "Köpek", "Oral solüsyon", "60 ml",
+    _p("milteforan", "Milteforan 20 mg/ml – 60 ml", "Antiparaziter", "Köpek", "Oral solüsyon", "60 ml",
        "Miltefosin (20 mg/ml)", "Virbac",
        "Köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan oral miltefosin solüsyonu.",
        _MILTEFORAN_DESC, _MILTEFORAN_USES, img="milteforan-20-mg-ml-60-ml.jpg"),
-    _p("milteforan-20-mg-ml-90-ml", "Milteforan 20 mg/ml – 90 ml", "Antiparaziter", "Köpek", "Oral solüsyon", "90 ml",
+    _p("milteforan", "Milteforan 20 mg/ml – 90 ml", "Antiparaziter", "Köpek", "Oral solüsyon", "90 ml",
        "Miltefosin (20 mg/ml)", "Virbac",
        "Büyük köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan oral miltefosin solüsyonu.",
        _MILTEFORAN_DESC, _MILTEFORAN_USES, img="milteforan-20-mg-ml-90-ml.jpg"),
-    _p("immiticide-25-mg-ml", "Immiticide 25 mg/ml", "Antiparaziter", "Köpek",
+    _p("immiticide", "Immiticide 25 mg/ml", "Antiparaziter", "Köpek",
        "Enjeksiyonluk liyofilizat + çözücü", "5 × 2 ml", "Melarsomin dihidroklorür (25 mg/ml)", "Boehringer Ingelheim",
        "Köpeklerde erişkin kalp kurdu (Dirofilaria immitis) enfeksiyonunun tedavisinde kullanılan melarsomin.",
        ["Immiticide, erişkin Dirofilaria immitis (kalp kurdu) parazitlerine etkili, arsenik bazlı bir ilaç olan melarsomin içerir.",
@@ -183,8 +184,59 @@ PRODUCTS = [
        img="immiticide-25-mg-ml.jpg"),
 ]
 
+# --- Varyantları birleştir: aynı slug'a sahip kayıtlar tek ürün sayfasında varyant olur (site mimarisi K1).
+# Her varyant, sipariş kutusundaki seçicide görünür; sayfa düzeyindeki alanlar GROUP ile verilir.
+GROUP = {
+    "palladia": dict(name="Palladia", active="Toseranib fosfat (10, 15 veya 50 mg)", size="10 / 15 / 50 mg · 20 tablet",
+                     img_note="Görselde 15 mg ambalaj (30 tablet) gösterilmektedir."),
+    "librela": dict(name="Librela", active="Bedinvetmab (15 veya 30 mg/ml)", size="15 / 30 mg/ml · 2 × 1 ml",
+                    img_note="Görselde farklı dozlar bir arada gösterilmektedir."),
+    "vetoryl": dict(name="Vetoryl", active="Trilostan (10 veya 30 mg)", size="10 / 30 mg · 30 kapsül"),
+    "suprelorin": dict(name="Suprelorin", active="Deslorelin (4,7 veya 9,4 mg)", size="4,7 / 9,4 mg · 2 implant",
+                       species="Erkek köpek (9,4 mg: erkek gelincik de)",
+                       short="Erkek köpeklerde 6 ay (4,7 mg) veya 12 ay (9,4 mg) süren geri dönüşümlü kısırlık sağlayan deslorelin implantı.",
+                       desc=[_SUPRELORIN_DESC,
+                             "4,7 mg implant en az 6 ay, 9,4 mg implant en az 12 ay süreyle geçici kısırlık oluşturmak amacıyla, sağlıklı ve kısırlaştırılmamış erkek köpeklerde kullanılır. 9,4 mg implantın erkek gelinciklerde de kullanım endikasyonu bulunur. Etkinin geri dönüşümlü olması, cerrahi kısırlaştırmaya alternatif sunar."],
+                       uses=["Geri dönüşümlü kimyasal kısırlaştırma", "6 ay (4,7 mg) veya 12 ay (9,4 mg) etki süresi", "Önceden yüklü implant aplikatörü"],
+                       img_note="Görselde 4,7 mg ambalaj gösterilmektedir."),
+    "milteforan": dict(name="Milteforan 20 mg/ml", size="60 ml / 90 ml"),
+    "megaderm": dict(name="Megaderm", species="Kedi ve köpek", size="28 × 4 ml / 28 × 8 ml",
+                     desc=["Megaderm; dermatozlarda ve aşırı tüy dökülmesinde deri fonksiyonlarını desteklemek amacıyla formüle edilmiş tamamlayıcı bir yemdir. Esansiyel yağ asitlerini vitamin ve çinko ile bir arada sunar.",
+                           "4 ml'lik tek dozluk poşetler kediler ve 10 kg'a kadar köpekler, 8 ml'lik poşetler 10 kg üzeri köpekler için uygundur; mamanın üzerine dökülerek verilir."],
+                     img_note=None),
+}
+
+
+def _variant_label(v, vs):
+    """Varyantı diğerlerinden ayıran kısa etiket (ör. "15 mg/ml · 2 × 1 ml (2 doz)")."""
+    paren = lambda s: (re.search(r"\(([^)]*)\)", s) or [None, ""])[1]
+    parts = []
+    if len({paren(x["active"]) for x in vs}) > 1:
+        parts.append(paren(v["active"]))
+    if len({x["size"] for x in vs}) > 1 or not parts:
+        parts.append(v["size"])
+    label = " · ".join(parts)
+    if len({x["species"] for x in vs}) > 1:
+        label += f" ({v['species']})"
+    return label
+
+
+def _merge(products):
+    out, seen = [], {}
+    for p in products:
+        seen.setdefault(p["slug"], []).append(p)
+    for slug, vs in seen.items():
+        m = dict(vs[0])
+        m.update(GROUP.get(slug, {}))
+        m["variants"] = [dict(label=_variant_label(v, vs), order=f"{m['name']} – {_variant_label(v, vs)}") for v in vs] if len(vs) > 1 else []
+        out.append(m)
+    return out
+
+
+PRODUCTS = _merge(PRODUCTS)
+
 # Ana sayfada ve alt bilgide öne çıkan, görseli olan ürünler
-FEATURED = ["librela-15-mg", "cytopoint-40-mg", "solensia-7-mg-ml", "cerenia-20-ml", "easotic-10-ml", "megaderm-28x4-ml"]
+FEATURED = ["librela", "cytopoint", "solensia", "cerenia", "easotic", "megaderm"]
 
 FAQ = [
     ("Sipariş", [
@@ -199,6 +251,12 @@ FAQ = [
         ("Siparişim ne zaman hazır olur?", "Stokta bulunan ürünler genellikle aynı gün hazırlanır. Siparişiniz hazır olduğunda WhatsApp üzerinden size haber veririz."),
         ("Hangi saatlerde teslim alabilirim?", "Siparişinizi çalışma saatlerimizde teslim alabilirsiniz: hafta içi (Pazartesi–Cuma) 09:30–18:30, Cumartesi 10:00–15:00. Pazar günü kliniğimiz kapalıdır."),
         ("Siparişimi başkası teslim alabilir mi?", "Evet. Teslim alacak kişinin adını WhatsApp'tan önceden bildirmeniz yeterlidir."),
+    ]),
+    ("Türkiye'den Gelenler", [
+        ("Türkiye'de bulamadığım ilacı sizden alabilir miyim?", f"Katalogdaki ilaçlar için WhatsApp'tan stok ve fiyat sorabilirsiniz. Ürün Gönyeli / Lefkoşa'daki kliniğimizden teslim edilir; kargo ile gönderim yapılmaz. Türkiye'de bulmakta zorlanılan ilaçların listesi için <a href=\"{HUB}\">bu sayfaya</a> bakabilirsiniz."),
+        ("Kıbrıs'a gelmeden önce ilacı ayırtabilir miyim?", "Evet. Geliş tarihinizi, ürünü ve kutu sayısını WhatsApp'tan yazın. Ürün stoktaysa sizin için ayırırız; stokta değilse temin süresini bildiririz. Ödemeyi teslim alırken yapabilirsiniz."),
+        ("Tedavi için birden fazla kutu alabilir miyim?", "Evet. Tedavi boyunca gereken kutu sayısını önceden yazarsanız hepsini tek seferde hazırlarız. Kaç kutu gerektiğine veteriner hekiminiz karar verir."),
+        ("Türkiye'ye kargo gönderiyor musunuz?", "Hayır. Siparişler yalnızca klinikten teslim edilir. Ürünü sizin adınıza bir yakınınız da teslim alabilir; adını önceden WhatsApp'tan bildirmeniz yeterlidir."),
     ]),
     ("Ödeme", [
         ("Hangi ödeme yöntemlerini kabul ediyorsunuz?", "Ödemeyi ürünü teslim alırken klinikte nakit veya kredi kartı ile yapabilirsiniz. Dilerseniz havale/EFT ile önceden de ödeyebilirsiniz."),
@@ -217,8 +275,17 @@ FAQ = [
 PBY = {p["slug"]: p for p in PRODUCTS}
 
 
+def availability_answer(p):
+    """40–60 kelimelik doğrudan yanıt (AEO). Ruhsat iddiası yapılmaz (kullanıcı kararı, 2026-12-11)."""
+    return (f"{p['name']}, Türkiye'de bulmakta zorlanılan veteriner ilaçlarından biridir. Avrupa İlaç'ta {p['name']} için güncel stok ve fiyatı "
+            f"WhatsApp'tan sorabilir, Kıbrıs'a gelmeden önce ayırtabilir ve Gönyeli / Lefkoşa'daki Animare Veteriner Kliniği'nden teslim alabilirsiniz. "
+            f"Kargo ile gönderim yapılmaz.")
+
+
 def product_faqs(p):
-    return [(f"{p['name']} fiyatı ne kadar?", "Fiyatlar stok ve kur durumuna göre değiştiği için sitede yayınlanmamaktadır. Güncel fiyat ve stok bilgisi için WhatsApp'tan yazmanız yeterli; mesai saatlerinde ortalama 15 dakikada yanıt veriyoruz."),
+    return [(f"{p['name']} Türkiye'de var mı, nereden bulunur?", availability_answer(p)),
+            ("Kıbrıs'a gelmeden önce ayırtabilir miyim?", f"Evet. Geliş tarihinizi ve ihtiyacınız olan kutu sayısını WhatsApp'tan yazın; {p['name']} stoktaysa sizin için ayırırız, stokta değilse temin süresini bildiririz. Ürünü klinikte teslim alıp ödemeyi orada yapabilirsiniz."),
+            (f"{p['name']} fiyatı ne kadar?", "Fiyatlar stok ve kur durumuna göre değiştiği için sitede yayınlanmamaktadır. Güncel fiyat ve stok bilgisi için WhatsApp'tan yazmanız yeterli; mesai saatlerinde ortalama 15 dakikada yanıt veriyoruz."),
             (f"{p['name']} hangi hayvanlarda kullanılır?", f"Hedef tür: {p['species']}. {p['short']} Doz ve kullanım için veteriner hekiminize danışın."),
             (f"{p['name']} içinde hangi etken madde var?", f"{p['name']}, etken madde olarak {p['active']} içerir. Ambalaj: {p['size']}, form: {p['form'].lower()}.")]
 
@@ -234,7 +301,10 @@ def img_url(p):
 
 def product_label(p):
     """Ürün adı + ambalaj; ad ambalaj bilgisini zaten içeriyorsa tekrarlamaz
-    (ör. "Milteforan 20 mg/ml – 60 ml" + "60 ml" -> "Milteforan 20 mg/ml 60 ml")."""
+    (ör. "Milteforan 20 mg/ml – 60 ml" + "60 ml" -> "Milteforan 20 mg/ml 60 ml").
+    Varyantlı ürünlerde yalnızca ad kullanılır (varyantlar sayfa içinde seçilir)."""
+    if p.get("variants"):
+        return p["name"]
     words = p["name"].split()
     for k in range(len(words) - 1, 1, -1):
         tail = " ".join(words[-k:])
@@ -270,8 +340,14 @@ def icon(name, c="w-5 h-5"):
     return I[name].replace("{c}", c)
 
 # --------------------------------------------------------------------------- layout
-NAV = [("index.html", "Ana Sayfa"), ("urunler.html", "Ürünler"), ("blog.html", "Blog"),
+NAV = [("urunler.html", "Ürünler"), (HUB, "Türkiye'den Sipariş"), ("blog.html", "Rehberler"),
        ("sss.html", "Sıkça Sorulan Sorular"), ("hakkimizda.html", "Hakkımızda"), ("iletisim.html", "İletişim")]
+
+# Tıbbi gözden geçirme: bir yazı yalnızca hekim gerçekten okuyup onayladıktan sonra buraya eklenir.
+# Eklenen yazılarda "Tıbbi gözden geçirme: Dr. Gökay Yeşilovalı" satırı görünür.
+REVIEWER = dict(name="Dr. Gökay Yeşilovalı", title="Veteriner Hekim, küçük hayvan cerrahisi",
+                url="https://animare.vet/tr/hakkimizda/")
+REVIEWED = set()
 
 ORG = {
     "@type": ["Organization", "PetStore"], "@id": SITE + "/#org", "name": BRAND, "legalName": "Animare Veteriner Kliniği", "url": SITE + "/",
@@ -636,10 +712,100 @@ def build_products():
          body, [breadcrumb([("Ana Sayfa", ""), ("Ürünler", "urunler.html")]), item_list], active="urunler.html")
 
 
+def build_hub():
+    """Sütun 1 merkez sayfası: Türkiye'de bulmakta zorlanılan ilaçlar, Kıbrıs'tan temin.
+    Ruhsat iddiası yok; taşıma/gümrük yönlendirmesi yok (kullanıcı kararları, 2026-12-11)."""
+    r = ""
+    cats = list(dict.fromkeys(p["cat"] for p in PRODUCTS))
+    rows = "".join(
+        f'<tr><td><a href="urun/{p["slug"]}.html" class="font-semibold text-forest-700 hover:underline">{p["name"]}</a></td>'
+        f'<td>{p["short"]}</td><td>{p["species"]}</td></tr>'
+        for c in cats for p in PRODUCTS if p["cat"] == c)
+    faqs = [
+        ("Türkiye'de bulamadığım veteriner ilacını nereden bulabilirim?",
+         "Librela, Palladia, Milteforan ve Cytopoint gibi Türkiye'de bulmakta zorlanılan ilaçlar için Avrupa İlaç'a WhatsApp'tan yazabilirsiniz. Stok ve fiyatı bildiririz; ürünü Kıbrıs'a gelmeden ayırtıp Gönyeli / Lefkoşa'daki Animare Veteriner Kliniği'nden teslim alırsınız."),
+        ("Kıbrıs'a gelmeden önce ilacı ayırtabilir miyim?",
+         "Evet. Geliş tarihinizi, ürünü ve kutu sayısını WhatsApp'tan yazmanız yeterli. Ürün stoktaysa sizin için ayırırız; stokta değilse temin süresini bildiririz. Ödemeyi teslim alırken yapabilirsiniz."),
+        ("Türkiye'ye kargo gönderiyor musunuz?",
+         "Hayır. Siparişler yalnızca Gönyeli / Lefkoşa'daki klinikten teslim edilir. Ürünü sizin adınıza bir yakınınız da teslim alabilir; adını önceden WhatsApp'tan bildirmeniz yeterlidir."),
+        ("Bu ilaçları reçetesiz kullanabilir miyim?",
+         "Sitedeki bilgiler genel bilgilendirme amaçlıdır. İlaç seçimi, doz ve tedavi süresine hayvanınızı muayene eden veteriner hekim karar verir. Tedaviye başlamadan önce mutlaka hekiminize danışın."),
+        ("Fiyatlar neden sitede yazmıyor?",
+         "Fiyatlar stok ve kur durumuna göre değiştiği için sitede yayınlanmıyor. Güncel fiyatı WhatsApp'tan sorduğunuzda mesai saatlerinde ortalama 15 dakikada yanıt veriyoruz."),
+    ]
+    item_list = {"@type": "ItemList", "name": "Türkiye'de bulmakta zorlanılan veteriner ilaçları", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/urun/{p['slug']}.html", "name": p["name"]} for i, p in enumerate(PRODUCTS)]}
+    summary = ("Librela, Palladia, Milteforan, Cytopoint ve Solensia gibi Türkiye'de bulmakta zorlanılan veteriner ilaçlarını "
+               "Kıbrıs'tan temin edebilirsiniz. Avrupa İlaç'a WhatsApp'tan yazın, stok ve fiyatı öğrenin, ilacı Kıbrıs'a gelmeden ayırtın "
+               "ve Gönyeli / Lefkoşa'daki Animare Veteriner Kliniği'nden teslim alın. Kargo ile gönderim yapılmaz.")
+    body = f"""
+{crumbs([("Ana Sayfa", "index.html"), ("Türkiye'de Bulunmayan Veteriner İlaçları", HUB)], r)}
+<section class="mx-auto max-w-6xl px-4 pt-6 grid lg:grid-cols-[2fr_1fr] gap-12">
+  <div class="prose-site max-w-3xl">
+    <p class="eyebrow">Türkiye'den gelenler için</p>
+    <h1 class="font-display !text-4xl sm:!text-5xl !mt-2 leading-tight">Türkiye'de Bulunmayan Veteriner İlaçları: Kıbrıs'tan Nasıl Temin Edilir?</h1>
+    <p class="!mt-4 text-sm text-ink-500">{BRAND} · Son güncelleme: <time datetime="{TODAY}">{trdate(TODAY)}</time></p>
+    <div class="answer-box mt-6"><p class="answer-label">Kısaca</p><p>{summary}</p></div>
+
+    <h2 id="neden">Bu ilaçlar neden Türkiye'de zor bulunuyor?</h2>
+    <p>Köpek ve kediler için geliştirilen yeni nesil ilaçların bir kısmı, örneğin osteoartrit ağrısında kullanılan monoklonal antikorlar ya da bazı onkoloji ilaçları, Türkiye'de eczane ve kliniklerde düzenli olarak bulunmuyor. Hayvan sahipleri çoğu zaman veteriner hekimin önerdiği ilacı aramak için günler harcıyor.</p>
+    <p>Avrupa İlaç, Gönyeli / Lefkoşa'daki Animare Veteriner Kliniği'nin ilaç kataloğudur. Aşağıdaki ilaçları orijinal ambalajında, yetkili distribütörlerden temin ediyor ve klinikte teslim ediyoruz.</p>
+
+    <h2 id="nasil">Kıbrıs'tan ilaç nasıl temin edilir?</h2>
+    <ol>
+      <li><strong>Veteriner hekiminizin önerdiği ilacı ve dozu öğrenin.</strong> Hangi ilacın, hangi güçte ve kaç kutu gerektiğine hekiminiz karar verir.</li>
+      <li><strong>WhatsApp'tan yazın.</strong> İlacın adını, dozunu, kutu sayısını ve Kıbrıs'a geliş tarihinizi iletin. Mesai saatlerinde ortalama 15 dakikada yanıt veriyoruz.</li>
+      <li><strong>Stok ve fiyatı öğrenin.</strong> Ürün stoktaysa sizin için ayırırız; stokta değilse temin süresini bildiririz.</li>
+      <li><strong>Klinikten teslim alın.</strong> Ürünü Gönyeli / Lefkoşa'daki kliniğimizden teslim alır, ödemeyi orada nakit veya kartla yaparsınız. Dilerseniz bir yakınınız sizin adınıza teslim alabilir.</li>
+    </ol>
+    <p>Buzdolabında saklanması gereken ürünler (Librela, Solensia, Cytopoint, Stelfonta, Virbagen Omega) teslim anına kadar 2–8 °C'de tutulur. Ayrıntılar için <a href="blog/buzdolabinda-saklanan-veteriner-ilaclari.html">buzdolabında saklanan veteriner ilaçları</a> rehberimize bakabilirsiniz.</p>
+
+    <h2 id="liste">Hangi ilaçlar bulunuyor?</h2>
+    <p>Katalogdaki {len(PRODUCTS)} ilaç, kullanım alanı ve hedef türüyle birlikte aşağıda. Her ilacın sayfasında doz seçenekleri ve sipariş butonu bulunur.</p>
+    <div class="not-prose overflow-x-auto rounded-2xl border border-mint-200 bg-white">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-mint-100 text-forest-900"><tr><th class="p-3">İlaç</th><th class="p-3">Ne için kullanılır</th><th class="p-3">Hedef tür</th></tr></thead>
+        <tbody class="[&_td]:p-3 [&_td]:align-top [&_tr]:border-t [&_tr]:border-mint-200">{rows}</tbody>
+      </table>
+    </div>
+
+    <h2 id="kargo">Kargo ile gönderim yapıyor musunuz?</h2>
+    <p>Hayır. Siparişler yalnızca klinikten teslim edilir. Bu sayede soğuk zincir gerektiren ürünler teslim anına kadar uygun koşullarda saklanır ve ürünü teslim alırken ambalajını kontrol edebilirsiniz.</p>
+
+    <h2 id="hekim">Tedavi kararı kime ait?</h2>
+    <p>Bu sayfadaki bilgiler genel bilgilendirme amaçlıdır. İlacın hayvanınıza uygun olup olmadığına, dozuna ve tedavi süresine hayvanınızı muayene eden veteriner hekim karar verir. Sitede doz bilgisi yayınlamıyoruz.</p>
+
+    <h2 id="sikca-sorulan-sorular">Sıkça Sorulan Sorular</h2>
+    <div class="grid gap-4 not-prose">{faq_block(faqs)}</div>
+  </div>
+  <aside class="space-y-6 lg:sticky lg:top-24 self-start">
+    <div class="rounded-2xl bg-mint-100 p-6">
+      <h2 class="font-semibold text-forest-900">Kıbrıs'a gelmeden ayırtın</h2>
+      <p class="mt-2 text-sm text-ink-700">İlacın adını, kutu sayısını ve geliş tarihinizi yazın; stok ve fiyatı hemen bildirelim.</p>
+      <a href="{wa_link("Merhaba, Türkiye'den geleceğim. İlaç ayırtmak istiyorum.")}" data-wa data-msg="Merhaba, Türkiye'den geleceğim. İlaç ayırtmak istiyorum.&#10;&#10;İlaç:&#10;Kutu sayısı:&#10;Geliş tarihi:" target="_blank" rel="noopener" class="mt-4 btn-wa w-full justify-center">{icon("wa", "w-5 h-5")} WhatsApp ile Ayırt</a>
+    </div>
+    <div class="rounded-2xl border border-mint-200 bg-white p-6 text-sm text-ink-700">
+      <h2 class="font-semibold text-forest-900">Teslim adresi</h2>
+      <p class="mt-2">{ADDRESS}</p>
+      <p class="mt-2">Pzt–Cum 09:30–18:30 · Cmt 10:00–15:00 · Pazar kapalı</p>
+      <a href="{MAPS}" target="_blank" rel="noopener" class="mt-3 inline-block link-arrow">Yol tarifi al {icon("arrow", "w-4 h-4")}</a>
+    </div>
+  </aside>
+</section>
+{cta_band(r)}
+"""
+    page(HUB, fit(TITLE_MAX, "Türkiye'de Bulunmayan Veteriner İlaçları – Kıbrıs'tan Temin", "Türkiye'de Bulunmayan Veteriner İlaçları"),
+         "Librela, Palladia, Milteforan, Cytopoint gibi Türkiye'de bulmakta zorlanılan veteriner ilaçlarını Kıbrıs'a gelmeden ayırtın, Lefkoşa'da klinikten teslim alın.",
+         body, [breadcrumb([("Ana Sayfa", ""), ("Türkiye'de Bulunmayan Veteriner İlaçları", HUB)]), item_list, faq_schema(faqs)], active=HUB)
+
+
 def build_product(p):
     r = "../"
     url = f"urun/{p['slug']}.html"
     msg = f"Merhaba, {p['name']} ({p['size']}) sipariş etmek istiyorum."
+    variant_select = ("" if not p.get("variants") else
+        '<label class="block text-sm font-medium text-ink-700">Seçenek<select data-variant class="mt-1.5 block w-full rounded-xl border border-mint-200 bg-white px-3 py-2.5 text-ink-900">'
+        + "".join(f'<option value="{esc(v["order"])}">{esc(v["label"])}</option>' for v in p["variants"]) + "</select></label>")
     faqs = product_faqs(p)
     related = ([x for x in PRODUCTS if x["cat"] == p["cat"] and x["slug"] != p["slug"]] +
                [x for x in PRODUCTS if x["cat"] != p["cat"]])[:3]
@@ -677,6 +843,7 @@ def build_product(p):
     </dl>
     <div class="mt-6 rounded-2xl border border-mint-200 bg-white p-5" data-order data-product="{esc(p['name'])} ({esc(p['size'])})">
       <p class="font-semibold text-forest-900">Fiyat ve stok bilgisi WhatsApp'ta</p>
+      {f'<div class="mt-4">{variant_select}</div>' if variant_select else ''}
       <div class="mt-4 flex flex-wrap items-center gap-3">
         <div class="qty" role="group" aria-label="Adet">
           <button type="button" data-qty="-1" aria-label="Adedi azalt">−</button>
@@ -685,7 +852,7 @@ def build_product(p):
         </div>
         <a href="{wa_link(msg)}" data-wa-order target="_blank" rel="noopener" class="btn-wa grow justify-center text-base">{icon("wa", "w-5 h-5")} WhatsApp ile Sipariş Ver</a>
       </div>
-      <p class="mt-3 text-xs text-ink-500">Butona tıkladığınızda ürün ve adet bilgisi hazır bir WhatsApp mesajı açılır; güncel fiyatı size hemen iletiriz.</p>
+      <p class="mt-3 text-xs text-ink-500">Butona tıkladığınızda ürün ve adet bilgisi hazır bir WhatsApp mesajı açılır; güncel fiyatı size hemen iletiriz. Kıbrıs'a gelmeden ayırtmak için geliş tarihinizi de yazın.</p>
     </div>
   </div>
 </section>
@@ -694,6 +861,9 @@ def build_product(p):
   <div class="prose-site">
     <h2>{p['name']} nedir?</h2>
     {desc}
+    <h2>{p['name']} Türkiye'de var mı, nereden bulunur?</h2>
+    <p>{availability_answer(p)}</p>
+    <p>Türkiye'den gelecekseniz geliş tarihinizi ve ihtiyacınız olan kutu sayısını önceden yazmanız yeterli. Tedavi boyunca birden fazla kutu gerekiyorsa tek seferde ayırabiliriz. Türkiye'de bulmakta zorlanılan diğer ilaçlar için <a href="{r}turkiyede-bulunmayan-veteriner-ilaclari.html">Türkiye'de bulunmayan veteriner ilaçları</a> sayfamıza bakabilirsiniz.</p>
     <h2>Kullanım alanları</h2>
     <ul class="!list-none !pl-0 space-y-2.5">{benefits}</ul>
     <h2>Etken madde</h2>
@@ -721,12 +891,13 @@ def build_product(p):
     label = product_label(p)
     active_name = p["active"].split("(")[0].strip()
     # Etken madde başlığa yalnızca tek bileşenliyse ve ürün adında zaten geçmiyorsa eklenir.
-    with_active = ([f"{label} – {active_name} | {BRAND}"]
+    with_active = ([f"{label} ({active_name}) – Kıbrıs'tan Temin | {BRAND}", f"{label} ({active_name}) – Kıbrıs'tan Temin"]
                    if "," not in active_name and active_name.lower() not in label.lower() else [])
     page(url,
-         fit(TITLE_MAX, *with_active, f"{label} | {BRAND}", label),
-         fit(DESC_MAX, f"{label}. {p['short']} WhatsApp'tan sipariş, Lefkoşa'da klinikten teslim.",
-             f"{label}. {p['short']} WhatsApp'tan sipariş.", f"{label}. {p['short']}", p["short"]),
+         fit(TITLE_MAX, *with_active, f"{label} – Kıbrıs'tan Temin | {BRAND}", f"{label} – Kıbrıs'tan Temin", f"{label} | {BRAND}", label),
+         fit(DESC_MAX, f"{label} Türkiye'de bulunamıyor mu? {p['short']} WhatsApp'tan ayırtın, Lefkoşa'da klinikten teslim alın.",
+             f"{label} Türkiye'de bulunamıyor mu? WhatsApp'tan ayırtın, Kıbrıs'ta klinikten teslim alın. {p['short']}",
+             f"{label}. {p['short']} WhatsApp'tan sipariş, Lefkoşa'da klinikten teslim.", f"{label}. {p['short']}", p["short"]),
          body, schema, og_type="product", active="urunler.html", image=img_url(p))
 
 
@@ -765,9 +936,19 @@ def build_blog_index():
 def build_post(post):
     r = "../"
     url = f"blog/{post['slug']}.html"
+    updated = post.get("updated", post["date"])
+    reviewed_line = (f'<p class="!mt-1 text-sm text-ink-500">Tıbbi gözden geçirme: <a href="{REVIEWER["url"]}" rel="noopener">{REVIEWER["name"]}</a>, {REVIEWER["title"]}</p>'
+                     if post["slug"] in REVIEWED else "")
+    post = dict(post, sections=list(post["sections"]))
+    ilac_slugs = {x["slug"] for x in ILAC_POSTS}
+    if post["slug"] in ilac_slugs and post["products"]:
+        main = PBY[post["products"][0]]
+        post["sections"].append((f"{main['name']} Türkiye'de var mı, nereden bulunur?",
+            f'<p>{availability_answer(main)}</p><p>Ürün bilgileri ve sipariş için <a href="{r}urun/{main["slug"]}.html">{main["name"]} ürün sayfasına</a>, '
+            f'Türkiye\'de bulmakta zorlanılan diğer ilaçlar için <a href="{r}{HUB}">Türkiye\'de bulunmayan veteriner ilaçları</a> sayfasına bakabilirsiniz.</p>'))
     toc = "".join(f'<li><a href="#{anchor(h)}" class="hover:text-forest-700">{h}</a></li>' for h, _ in post["sections"])
     sections = "".join(f'<h2 id="{anchor(h)}">{h}</h2>\n{b}\n' for h, b in post["sections"])
-    prods = [PBY[s] for s in post["products"]]
+    prods = [PBY[s] for s in dict.fromkeys(post["products"])]
     prod_html = "".join(product_card(x, r) for x in prods)
     post_img = next((img_url(x) for x in prods if img_url(x)), None)
     others = [x for x in POSTS if x["slug"] != post["slug"]]
@@ -775,7 +956,7 @@ def build_post(post):
     schema = [
         breadcrumb([("Ana Sayfa", ""), ("Blog", "blog.html"), (post["title"], url)]),
         {"@type": "BlogPosting", "@id": f"{SITE}/{url}#post", "headline": post["title"], "description": post["desc"],
-         "datePublished": post["date"], "dateModified": post["date"], "inLanguage": "tr-TR",
+         "datePublished": post["date"], "dateModified": updated, "inLanguage": "tr-TR",
          "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
          "mainEntityOfPage": f"{SITE}/{url}", "image": post_img or f"{SITE}/assets/img/og-image.jpg",
          "articleSection": post["cat"], "isPartOf": {"@id": SITE + "/blog.html#blog"},
@@ -788,7 +969,8 @@ def build_post(post):
   <div class="prose-site max-w-3xl">
     <p class="eyebrow">{post['cat']}</p>
     <h1 class="font-display !text-4xl sm:!text-5xl !mt-2 leading-tight">{post['title']}</h1>
-    <p class="!mt-4 text-sm text-ink-500">{BRAND} · <time datetime="{post['date']}">{trdate(post['date'])}</time> · {read_minutes(post)} dk okuma</p>
+    <p class="!mt-4 text-sm text-ink-500">{BRAND} · Son güncelleme: <time datetime="{updated}">{trdate(updated)}</time> · {read_minutes(post)} dk okuma</p>
+    {reviewed_line}
     <div class="answer-box mt-6"><p class="answer-label">Kısaca</p><p>{post['summary']}</p></div>
     {sections}
     <div class="note"><strong>Önemli:</strong> Bu yazı genel bilgilendirme amaçlıdır ve veteriner hekim muayenesi, teşhis veya tedavi yerine geçmez. İlaç seçimi, doz ve tedavi süresi için veteriner hekiminize danışınız.</div>
@@ -1110,14 +1292,16 @@ JS = r"""/* Avrupa İlaç – menü, WhatsApp sipariş bağlantıları, filtre *
 
   // Ürün sayfası: adet seçimi + sipariş mesajı
   document.querySelectorAll("[data-order]").forEach(function (box) {
-    var product = box.getAttribute("data-product");
     var input = box.querySelector("[data-qty-input]");
     var link = box.querySelector("[data-wa-order]");
+    var sel = box.querySelector("[data-variant]");
     function update() {
       var q = Math.min(20, Math.max(1, parseInt(input.value, 10) || 1));
       input.value = q;
+      var product = sel ? sel.value : box.getAttribute("data-product");
       link.href = waLink("Merhaba, sipariş vermek istiyorum.\n\nÜrün: " + product + "\nAdet: " + q + "\n\nSayfa: " + location.href.split("#")[0]);
     }
+    if (sel) sel.addEventListener("change", update);
     box.querySelectorAll("[data-qty]").forEach(function (b) {
       b.addEventListener("click", function () { input.value = (parseInt(input.value, 10) || 1) + parseInt(b.getAttribute("data-qty"), 10); update(); });
     });
@@ -1210,10 +1394,10 @@ def build_static():
         if not p["img"]:
             write(f"assets/img/urun/{p['slug']}.svg", product_svg(p))
 
-    urls = [("", "1.0", TODAY), ("urunler.html", "0.9", TODAY),
+    urls = [("", "1.0", TODAY), ("urunler.html", "0.9", TODAY), (HUB, "0.9", TODAY),
             ("sss.html", "0.8", TODAY), ("hakkimizda.html", "0.5", TODAY), ("iletisim.html", "0.5", TODAY)]
     urls += [(f"urun/{p['slug']}.html", "0.8", TODAY) for p in PRODUCTS]
-    urls += [("blog.html", "0.7", TODAY)] + [(f"blog/{x['slug']}.html", "0.7", x["date"]) for x in POSTS]
+    urls += [("blog.html", "0.7", TODAY)] + [(f"blog/{x['slug']}.html", "0.7", x.get("updated", x["date"])) for x in POSTS]
     sm = "".join(f"  <url><loc>{SITE}/{u}</loc><lastmod>{d}</lastmod><priority>{pr}</priority></url>\n" for u, pr, d in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{sm}</urlset>\n')
 
@@ -1261,6 +1445,9 @@ Sitemap: {SITE}/sitemap.xml
 3. Sipariş hazır olduğunda WhatsApp'tan haber verilir.
 4. Ürünü klinikten teslim alın ({ADDRESS}). Ödeme: teslimde nakit veya kredi kartı, ya da önceden havale/EFT.
 
+## Türkiye'de bulunmayan veteriner ilaçları
+Türkiye'de bulmakta zorlanılan ilaçlar Kıbrıs'a gelmeden WhatsApp'tan ayırtılabilir ve Gönyeli / Lefkoşa'daki klinikten teslim alınır: {SITE}/{HUB}
+
 ## Ürünler
 {prod_lines}
 
@@ -1303,6 +1490,7 @@ if __name__ == "__main__":
     build_static()
     build_home()
     build_products()
+    build_hub()
     for p in PRODUCTS:
         build_product(p)
     build_blog_index()

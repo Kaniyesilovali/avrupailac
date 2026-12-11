@@ -40,7 +40,7 @@ POSTS = [
              "<ul><li><strong>Kilo kontrolü:</strong> Fazla kilolu köpeklerde birkaç kilonun bile verilmesi eklem yükünü ve ağrıyı belirgin şekilde azaltır.</li>"
              "<li><strong>Kontrollü egzersiz:</strong> Uzun ve yorucu tek bir yürüyüş yerine günde birkaç kısa yürüyüş; uygunsa yüzme.</li>"
              "<li><strong>Ağrı yönetimi:</strong> Veteriner hekim; non-steroid antiinflamatuvar ilaçlar (NSAİİ) veya sinir büyüme faktörünü (NGF) hedefleyen monoklonal antikorlar gibi seçenekleri köpeğin yaşına, böbrek-karaciğer durumuna ve diğer ilaçlarına göre değerlendirir.</li></ul>"
-             "<p>NGF hedefli tedavilere örnek olarak <a href=\"../urun/librela-15-mg.html\">Librela (bedinvetmab)</a> verilebilir. Ayda bir kez deri altına uygulanır; uygun güç köpeğin vücut ağırlığına göre veteriner hekim tarafından seçilir.</p>"),
+             "<p>NGF hedefli tedavilere örnek olarak <a href=\"../urun/librela.html\">Librela (bedinvetmab)</a> verilebilir. Ayda bir kez deri altına uygulanır; uygun güç köpeğin vücut ağırlığına göre veteriner hekim tarafından seçilir.</p>"),
             ("Evde nasıl destek olabilirsiniz?",
              "<ul><li>Kaygan zeminlere halı veya kaymaz paspas serin.</li>"
              "<li>Koltuk ve araba için rampa kullanın, merdivenleri sınırlayın.</li>"
@@ -53,7 +53,7 @@ POSTS = [
             ("Osteoartrit sadece yaşlı köpeklerde mi görülür?", "En sık yaşlı köpeklerde görülür; fakat displazisi olan, fazla kilolu veya eklem yaralanması geçirmiş genç köpeklerde de gelişebilir."),
             ("Köpeğime evdeki ağrı kesicilerden verebilir miyim?", "Hayır. İnsanlar için kullanılan bazı ağrı kesiciler köpeklerde ciddi zehirlenmelere yol açabilir. Ağrı tedavisi mutlaka veteriner hekim tarafından planlanmalıdır."),
         ],
-        products=["librela-15-mg", "librela-30-mg"],
+        products=["librela", "librela"],
     ),
     dict(
         slug="kedilerde-osteoartrit-sessiz-agri",
@@ -75,7 +75,7 @@ POSTS = [
             ("Tanı nasıl konur?",
              "<p>Kedilerde muayene sırasında topallık nadiren görülür. Bu yüzden sizin evde gözlemledikleriniz tanının en önemli parçasıdır. Veteriner hekim eklemleri muayene eder, gerekirse röntgen çeker. Evde kedinizin atlarken, merdivenden inerken ya da yürürken çekilmiş kısa videoları muayeneye götürmeniz faydalı olur.</p>"),
             ("Tedavi ve yönetim",
-             "<p>Kediler birçok ilaca köpeklerden farklı tepki verir; bu nedenle ağrı tedavisi kediye özel olarak planlanmalıdır. Seçeneklerden biri, sinir büyüme faktörünü (NGF) hedefleyen kedi tipi monoklonal antikor <a href=\"../urun/solensia-7-mg-ml.html\">Solensia (frunevetmab)</a>dır. Ayda bir kez deri altına uygulanır ve klinikte yapılan enjeksiyonla verilir.</p>"
+             "<p>Kediler birçok ilaca köpeklerden farklı tepki verir; bu nedenle ağrı tedavisi kediye özel olarak planlanmalıdır. Seçeneklerden biri, sinir büyüme faktörünü (NGF) hedefleyen kedi tipi monoklonal antikor <a href=\"../urun/solensia.html\">Solensia (frunevetmab)</a>dır. Ayda bir kez deri altına uygulanır ve klinikte yapılan enjeksiyonla verilir.</p>"
              "<p>Kilo fazlası olan kedilerde kontrollü kilo kaybı da ağrıyı azaltmada önemli rol oynar.</p>"),
             ("Evde yapabileceğiniz düzenlemeler",
              "<ul><li>Alçak kenarlı, girişi kolay bir kum kabı kullanın; birden fazla katlı evde her katta bir kum kabı bulundurun.</li>"
@@ -89,7 +89,7 @@ POSTS = [
             ("Kedime köpek için verilen ağrı kesiciyi verebilir miyim?", "Hayır. Kediler birçok ilacı köpeklerden farklı metabolize eder; köpek veya insan ilaçları kedilerde ciddi zehirlenmelere yol açabilir. Tedaviyi veteriner hekiminiz belirlemelidir."),
             ("Solensia ne sıklıkla uygulanır?", "Solensia ayda bir kez deri altına uygulanır. Tedaviye devam kararı ve uygulama planı veteriner hekim tarafından verilir."),
         ],
-        products=["solensia-7-mg-ml"],
+        products=["solensia"],
     ),
     dict(
         slug="kopeklerde-kasinti-ve-atopik-dermatit",
@@ -115,22 +115,22 @@ POSTS = [
              "<p>Atopik dermatit için tek bir kesin test yoktur. Veteriner hekim önce pire ve diğer parazitleri, deri ve kulak enfeksiyonlarını araştırır; gerekirse birkaç hafta süren eliminasyon diyetiyle besin alerjisini dışlar. Geriye kalan durumda atopik dermatit tanısı konur.</p>"),
             ("Tedavi seçenekleri",
              "<p>Atopik dermatit genellikle ömür boyu yönetim gerektirir. Tedavi köpeğe göre şekillenir:</p>"
-             "<ul><li><strong>Kaşıntının kontrolü:</strong> Kaşıntı sinyalinde rol oynayan interlökin-31'i (IL-31) hedefleyen <a href=\"../urun/cytopoint-40-mg.html\">Cytopoint (lokivetmab)</a>, deri altına tek enjeksiyonla uygulanır ve etkisi genellikle 4–8 hafta sürer.</li>"
-             "<li><strong>Kulak iltihabı:</strong> Dış kulak iltihabında hekimin önerisiyle <a href=\"../urun/easotic-10-ml.html\">Easotic</a> gibi kombine kulak preparatları kullanılabilir.</li>"
-             "<li><strong>Deri bariyerinin desteklenmesi:</strong> Omega-3 ve omega-6 yağ asitleri içeren <a href=\"../urun/megaderm-28x8-ml.html\">Megaderm</a> gibi tamamlayıcılar ve uygun şampuanlar deri bariyerini destekler.</li>"
+             "<ul><li><strong>Kaşıntının kontrolü:</strong> Kaşıntı sinyalinde rol oynayan interlökin-31'i (IL-31) hedefleyen <a href=\"../urun/cytopoint.html\">Cytopoint (lokivetmab)</a>, deri altına tek enjeksiyonla uygulanır ve etkisi genellikle 4–8 hafta sürer.</li>"
+             "<li><strong>Kulak iltihabı:</strong> Dış kulak iltihabında hekimin önerisiyle <a href=\"../urun/easotic.html\">Easotic</a> gibi kombine kulak preparatları kullanılabilir.</li>"
+             "<li><strong>Deri bariyerinin desteklenmesi:</strong> Omega-3 ve omega-6 yağ asitleri içeren <a href=\"../urun/megaderm.html\">Megaderm</a> gibi tamamlayıcılar ve uygun şampuanlar deri bariyerini destekler.</li>"
              "<li><strong>Düzenli pire koruması:</strong> Alerjik köpeklerde pire koruması yıl boyu aksatılmamalıdır.</li></ul>"),
             ("Kediler için kısa not",
-             "<p>Kedilerde de kronik alerjik dermatit görülür; yüz ve boyunda kaşıntı, kabuklanma ve aşırı yalamaya bağlı tüy kaybı tipik bulgulardır. Kedilerde kullanılan seçeneklerden biri siklosporin içeren <a href=\"../urun/atopica-kedi-100-mg-ml-5-ml.html\">Atopica oral solüsyondur</a>. Kedilere köpek ürünleri kullanılmamalıdır.</p>"),
+             "<p>Kedilerde de kronik alerjik dermatit görülür; yüz ve boyunda kaşıntı, kabuklanma ve aşırı yalamaya bağlı tüy kaybı tipik bulgulardır. Kedilerde kullanılan seçeneklerden biri siklosporin içeren <a href=\"../urun/atopica-kedi.html\">Atopica oral solüsyondur</a>. Kedilere köpek ürünleri kullanılmamalıdır.</p>"),
         ],
         faqs=[
             ("Köpeğimin kaşıntısı mevsimsel, bu atopik dermatit mi?", "Mevsimsel kaşıntı polen gibi çevresel alerjenlere bağlı atopik dermatiti düşündürür; ancak pire ve enfeksiyonlar da mevsimsel artabilir. Kesin değerlendirme için veteriner hekim muayenesi gerekir."),
             ("Cytopoint'in etkisi ne kadar sürer?", "Tek bir deri altı enjeksiyonun etkisi genellikle 4–8 hafta sürer. Tekrar uygulama zamanını veteriner hekiminiz köpeğinizin yanıtına göre belirler."),
             ("Mama değiştirmek kaşıntıyı geçirir mi?", "Yalnızca besin alerjisi olan köpeklerde. Bunu anlamak için veteriner hekim gözetiminde, birkaç hafta boyunca başka hiçbir yiyecek verilmeden uygulanan bir eliminasyon diyeti gerekir."),
         ],
-        products=["cytopoint-40-mg", "megaderm-28x8-ml", "easotic-10-ml"],
+        products=["cytopoint", "megaderm", "easotic"],
     ),
     dict(
-        slug="kibrista-kopeklerde-leishmaniasis",
+        slug="kopeklerde-leishmaniasis",
         title="Kıbrıs'ta Köpeklerde Leishmaniasis (Kala-azar): Belirtiler, Tedavi ve Korunma",
         seo_title="Kıbrıs'ta Köpeklerde Leishmaniasis (Kala-azar)",
         desc="Leishmaniasis Kıbrıs dahil Akdeniz bölgesinde köpekler için ciddi bir hastalıktır. Kum sineğiyle bulaşma, belirtiler, tanı, tedavi ve korunma yolları.",
@@ -152,7 +152,7 @@ POSTS = [
             ("Tanı",
              "<p>Veteriner hekim, kan testleriyle (serolojik testler) Leishmania antikorlarını ve gerekirse PCR ile parazitin kendisini araştırır. Hastalığın evresini belirlemek ve tedaviyi planlamak için kan sayımı, biyokimya ve idrar testleri (özellikle böbrek değerleri ve idrarda protein) yapılır.</p>"),
             ("Tedavi",
-             "<p>Tedavi, hastalığın evresine göre veteriner hekim tarafından planlanır. Kullanılan ilaçlardan biri, ağızdan yemekle birlikte verilen miltefosin içeren <a href=\"../urun/milteforan-20-mg-ml-60-ml.html\">Milteforan</a>dır. Genellikle uzun süreli kullanılan ve parazitin çoğalmasını baskılayan başka bir ilaçla birlikte uygulanır.</p>"
+             "<p>Tedavi, hastalığın evresine göre veteriner hekim tarafından planlanır. Kullanılan ilaçlardan biri, ağızdan yemekle birlikte verilen miltefosin içeren <a href=\"../urun/milteforan.html\">Milteforan</a>dır. Genellikle uzun süreli kullanılan ve parazitin çoğalmasını baskılayan başka bir ilaçla birlikte uygulanır.</p>"
              "<p>Tedavi köpeklerin çoğunda belirtileri belirgin şekilde düzeltir; ancak parazit vücuttan her zaman tamamen temizlenmez ve hastalık tekrarlayabilir. Bu yüzden tedavi sonrası düzenli kontroller ömür boyu sürdürülmelidir.</p>"),
             ("Korunma",
              "<ul><li><strong>Kum sineği kovucular:</strong> Veteriner hekiminizin önereceği kovucu tasma veya damla (spot-on) ürünleri, özellikle kum sineği sezonunda aksatmadan kullanın.</li>"
@@ -166,7 +166,7 @@ POSTS = [
             ("Leishmaniasis tamamen iyileşir mi?", "Tedaviyle köpeklerin çoğunda belirtiler düzelir ve iyi bir yaşam kalitesi sağlanır; ancak parazit her zaman tamamen yok edilemez. Bu nedenle ömür boyu düzenli kontrol gerekir."),
             ("Kıbrıs'ta köpeğimi ne zaman test ettirmeliyim?", "Risk bölgesinde yaşayan köpeklerde yılda bir kez, tercihen kum sineği sezonu bittikten sonra tarama testi önerilir. Test planını veteriner hekiminizle belirleyin."),
         ],
-        products=["milteforan-20-mg-ml-60-ml", "milteforan-20-mg-ml-90-ml"],
+        products=["milteforan", "milteforan"],
     ),
     dict(
         slug="kopeklerde-kalp-kurdu",
@@ -189,7 +189,7 @@ POSTS = [
             ("Tanı",
              "<p>Kalp kurdu, basit bir kan testiyle (antijen testi) saptanır; kanda mikrofilarya da araştırılır. Hastalığın şiddetini değerlendirmek için göğüs röntgeni ve gerekirse ekokardiyografi yapılır. Koruyucu ilaca başlamadan önce de test yapılması önerilir.</p>"),
             ("Tedavi",
-             "<p>Erişkin kalp kurtlarının tedavisi, birkaç ay süren ve veteriner hekim tarafından planlanan aşamalı bir protokoldür. Bu protokolde erişkin kurtlara etkili tek ilaç grubu olan melarsomin, örneğin <a href=\"../urun/immiticide-25-mg-ml.html\">Immiticide</a>, belirli aralıklarla derin kas içi enjeksiyon şeklinde klinikte uygulanır. Protokol genellikle ön hazırlık amacıyla verilen başka ilaçlarla birlikte yürütülür.</p>"
+             "<p>Erişkin kalp kurtlarının tedavisi, birkaç ay süren ve veteriner hekim tarafından planlanan aşamalı bir protokoldür. Bu protokolde erişkin kurtlara etkili tek ilaç grubu olan melarsomin, örneğin <a href=\"../urun/immiticide.html\">Immiticide</a>, belirli aralıklarla derin kas içi enjeksiyon şeklinde klinikte uygulanır. Protokol genellikle ön hazırlık amacıyla verilen başka ilaçlarla birlikte yürütülür.</p>"
              "<p><strong>Egzersiz kısıtlaması tedavinin en kritik parçasıdır.</strong> Ölen kurtlar parçalanarak akciğer damarlarına taşınır; bu dönemde koşmak, oynamak ve heyecan, ciddi komplikasyon riskini artırır. Köpek tedavi süresince ve sonrasında hekimin belirttiği süre boyunca sakin tutulmalıdır.</p>"),
             ("Korunma",
              "<ul><li>Veteriner hekiminizin önereceği koruyucu ilaçları (ağızdan, damla veya enjeksiyon) düzenli ve aksatmadan kullanın.</li>"
@@ -202,7 +202,7 @@ POSTS = [
             ("Tedavi sırasında köpeğim neden hareket etmemeli?", "Tedaviyle ölen kurtlar akciğer damarlarına taşınır. Hareket ve heyecan bu süreçte damar tıkanması gibi ciddi komplikasyon riskini artırır. Egzersiz kısıtlaması tedavinin başarısı için şarttır."),
             ("Koruyucu ilaç zaten enfekte köpeğe verilebilir mi?", "Koruyucuya başlamadan önce test yapılması önerilir. Enfekte bir köpekte tedavi planını veteriner hekim belirler."),
         ],
-        products=["immiticide-25-mg-ml"],
+        products=["immiticide"],
     ),
     dict(
         slug="buzdolabinda-saklanan-veteriner-ilaclari",
@@ -214,9 +214,9 @@ POSTS = [
         sections=[
             ("Hangi ürünler buzdolabında saklanır?",
              "<p>Kataloğumuzdaki şu ürünler 2–8 °C'de saklanır:</p>"
-             "<ul><li><a href=\"../urun/cytopoint-40-mg.html\">Cytopoint</a> (lokivetmab)</li>"
-             "<li><a href=\"../urun/librela-15-mg.html\">Librela</a> (bedinvetmab)</li>"
-             "<li><a href=\"../urun/solensia-7-mg-ml.html\">Solensia</a> (frunevetmab)</li>"
+             "<ul><li><a href=\"../urun/cytopoint.html\">Cytopoint</a> (lokivetmab)</li>"
+             "<li><a href=\"../urun/librela.html\">Librela</a> (bedinvetmab)</li>"
+             "<li><a href=\"../urun/solensia.html\">Solensia</a> (frunevetmab)</li>"
              "<li><a href=\"../urun/stelfonta.html\">Stelfonta</a> (tigilanol tiglat)</li>"
              "<li><a href=\"../urun/virbagen-omega.html\">Virbagen Omega</a> (interferon omega)</li></ul>"
              "<p>Saklama koşulu her zaman ürünün kutusunda ve prospektüsünde yazar; emin olmadığınızda bize sorabilirsiniz.</p>"),
@@ -233,14 +233,14 @@ POSTS = [
             ("Bir sorun olursa",
              "<p>Ürün donmuşsa, uzun süre sıcakta kaldıysa, içeriği bulanıklaştıysa ya da içinde partikül görüyorsanız ürünü kullanmayın ve veteriner hekiminize danışın. Elektrik kesintisinde buzdolabının kapısını açmamak, içerideki ısının birkaç saat korunmasına yardımcı olur.</p>"),
             ("Oda sıcaklığında saklanan ama dikkat isteyen ürünler",
-             "<p>Bazı ürünler buzdolabı gerektirmez ama özel dikkat ister. Örneğin <a href=\"../urun/palladia-10-mg.html\">Palladia</a> gibi antikanser tabletler bölünmemeli, ezilmemeli ve eldivenle tutulmalıdır; gebe veya emziren kişilerin bu ilaçlara dokunmaması önerilir. Tüm ilaçları ambalajında yazan saklama koşullarına uygun ve çocukların ulaşamayacağı yerde tutun.</p>"),
+             "<p>Bazı ürünler buzdolabı gerektirmez ama özel dikkat ister. Örneğin <a href=\"../urun/palladia.html\">Palladia</a> gibi antikanser tabletler bölünmemeli, ezilmemeli ve eldivenle tutulmalıdır; gebe veya emziren kişilerin bu ilaçlara dokunmaması önerilir. Tüm ilaçları ambalajında yazan saklama koşullarına uygun ve çocukların ulaşamayacağı yerde tutun.</p>"),
         ],
         faqs=[
             ("Buzdolabındaki veteriner ilacını yanlışlıkla dondurdum, kullanabilir miyim?", "Monoklonal antikorlar ve aşı benzeri biyolojik ürünlerde donma etkinliği bozabilir. Ürünü kullanmadan önce veteriner hekiminize danışın."),
             ("Ürünü klinikten eve götürmek için ne kadar süre buzdolabı dışında kalabilir?", "Kısa taşıma süreleri için soğutucu çanta yeterlidir. Ürüne özgü izin verilen süreler prospektüste yazar; uzun bir yolculuk planlıyorsanız teslim almadan önce bize danışın."),
             ("Hangi ürünlerin buzdolabında saklanması gerektiğini nasıl anlarım?", "Ürün kutusunda ve prospektüste “2–8 °C'de saklayınız” ibaresi yer alır. Sitedeki ürün sayfalarında da saklama bilgisi belirtilmiştir; emin olmadığınızda WhatsApp'tan sorabilirsiniz."),
         ],
-        products=["cytopoint-40-mg", "librela-15-mg", "solensia-7-mg-ml"],
+        products=["cytopoint", "librela", "solensia"],
     ),
 ]
 
