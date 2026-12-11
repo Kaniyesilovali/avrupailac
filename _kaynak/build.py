@@ -432,7 +432,7 @@ def page(path, title, desc, body, schema=None, og_type="website", active="", ima
     foot_links = "".join(f'<li><a href="{r}{u}" class="hover:text-white">{n}</a></li>' for u, n in NAV)
     foot_prod = "".join(f'<li><a href="{r}urun/{p["slug"]}.html" class="hover:text-white">{p["name"]}</a></li>' for p in (PBY[s] for s in FEATURED[:5]))
     ilac_slugs = {x["slug"] for x in ILAC_POSTS}
-    foot_post = lambda x: f'<li class="break-inside-avoid pb-2"><a href="{r}blog/{x["slug"]}.html" class="hover:text-white">{esc(short_title(x["title"]))}</a></li>'
+    foot_post = lambda x: f'<li class="break-inside-avoid pb-2.5 leading-snug"><a href="{r}blog/{x["slug"]}.html" class="hover:text-white">{esc(short_title(x["title"]))}</a></li>'
     foot_konu = "".join(foot_post(x) for x in POSTS if x["slug"] not in ilac_slugs)
     foot_ilac = "".join(foot_post(x) for x in POSTS if x["slug"] in ilac_slugs)
 
@@ -528,9 +528,9 @@ gtag("consent", "default", {{ad_storage: "denied", ad_user_data: "denied", ad_pe
         <h2 id="foot-bilgi" class="text-white font-semibold">Bilgi Merkezi</h2>
         <a href="{r}blog.html" class="text-sm hover:text-white">Tüm yazılar →</a>
       </div>
-      <div class="grid gap-8 lg:grid-cols-4 text-sm">
-        <div><h3 class="text-xs font-semibold uppercase tracking-wider text-mint-100/60 mb-3">Sağlık rehberleri</h3><ul>{foot_konu}</ul></div>
-        <div class="lg:col-span-3"><h3 class="text-xs font-semibold uppercase tracking-wider text-mint-100/60 mb-3">İlaç rehberleri</h3><ul class="sm:columns-2 lg:columns-3 gap-8">{foot_ilac}</ul></div>
+      <div class="grid gap-y-8 gap-x-10 lg:grid-cols-2 text-sm">
+        <div><h3 class="text-xs font-semibold uppercase tracking-wider text-mint-100/60 pb-2 mb-4 border-b border-white/10">Sağlık rehberleri</h3><ul class="sm:columns-2 gap-10">{foot_konu}</ul></div>
+        <div><h3 class="text-xs font-semibold uppercase tracking-wider text-mint-100/60 pb-2 mb-4 border-b border-white/10">İlaç rehberleri</h3><ul class="sm:columns-2 gap-10">{foot_ilac}</ul></div>
       </div>
     </nav>
   </div>
