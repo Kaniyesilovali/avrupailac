@@ -2,7 +2,7 @@
 
 **Rota:** greenfield (site henüz yayında değil)
 **Başlangıç:** 2026-12-11
-**Son güncelleme:** 2026-12-11
+**Son güncelleme:** 2026-12-11 (9 yazı + ana sayfa)
 **Mevcut faz:** 4 — Sayfa üretimi
 **Öncelik:** dengeli
 
@@ -25,8 +25,8 @@
 | 1b | Rakip profilleri | competitor-profiling | ✅ | `competitor-profiles/` (5 profil + `_summary.md`; SEO metrikleri ölçülmedi) |
 | 2 | İçerik stratejisi | content-strategy | ✅ | `.agents/content-strategy.md` |
 | 3 | Site mimarisi | site-architecture | ✅ | `.agents/site-architecture.md` (URL haritası onaylandı 2026-12-11) |
-| 4a | Para sayfaları | copywriting | ▶ | Adım 1 (yapı) bitti: 17 ürün sayfası, hub, menü, SSS |
-| 4b | Karşılaştırma sayfaları | competitors | ☐ | |
+| 4a | Para sayfaları | copywriting | ▶ | 17 ürün, hub, menü, SSS, ana sayfa metni (2026-12-11); 32 yazı. Kalan engel: hekim onayı |
+| 4b | Karşılaştırma sayfaları | competitors | ▶ | 4 ilaç karşılaştırması yazıldı (hekim onayı bekliyor) |
 | 4c | Ölçekli sayfalar | programmatic-seo | ☐ / n/a | |
 | 4d | Ücretsiz araç | free-tools | ☐ / n/a | |
 | 5a | Teknik denetim | seo-audit | ☐ | |
@@ -44,12 +44,16 @@ Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam d
 **Faz:** 4 — Sayfa üretimi
 **Çıkış kriteri:** İlk 15–25 sayfa 4a kontrol listesini geçiyor (doğrudan yanıt, 40–60 kelimelik pasaj, sorgu kalıbında H2, tablo/liste, isimli yazar, görünür güncelleme tarihi, kaynaklı istatistik).
 **Engel:** "İsimli yazar" maddesi hekimin içerikleri gerçekten gözden geçirmesine bağlı (`REVIEWED` kümesi build.py'de boş).
-**Yapılan (2026-12-11, commit edilmedi):** 24→17 ürün sayfası + varyant seçici; hub sayfası; menü (Ürünler · Türkiye'den Sipariş · Rehberler · SSS · Hakkımızda · İletişim); ürün ve ilaç rehberlerine "Türkiye'de var mı, nereden bulunur?" bölümü + SSS; SSS'ye "Türkiye'den Gelenler"; yazılarda "Son güncelleme"; leishmania slug'ı değişti. Kırık bağlantı yok.
+**Yapılan (2026-12-11, commit 54df0a1):** 24→17 ürün sayfası + varyant seçici; hub sayfası; menü (Ürünler · Türkiye'den Sipariş · Rehberler · SSS · Hakkımızda · İletişim); ürün ve ilaç rehberlerine "Türkiye'de var mı, nereden bulunur?" bölümü + SSS; SSS'ye "Türkiye'den Gelenler"; yazılarda "Son güncelleme"; leishmania slug'ı değişti. Kırık bağlantı yok.
 **Tamamlanan yazılar (hepsi hekim onayı bekliyor):** leishmania (1.200 kelime, 8 kaynak); köpek osteoartrit, kedi osteoartrit, kaşıntı/atopik dermatit, kalp kurdu, buzdolabı (her birinde kaynaklı tablo, sorgu kalıbında H2'ler, "nereden bulunur" bölümü, kaynak listesi).
 **Doğrulanamadığı için yazılmayan:** Kuzey Kıbrıs kalp kurdu verisi, köpeklerde atopik dermatit yaygınlık oranı.
 - ✅ 17 "nedir" yazısına resmi kaynak eklendi (EMA EPAR, AB Veteriner İlaç Veri Tabanı, FDA/CFR, UK VMD, üretici); güncelleme tarihi 2026-12-11.
 
-**Sonraki adım:** 9 yeni yazı (4b karşılaştırmalar dahil); ana sayfa metni.
+- ✅ 9 yeni yazı (2026-12-11, `_kaynak/blog_yeni_yazilar.py`): mast hücreli tümör, Cushing, parvo (hastalık rehberleri); leishmania ilaçları, Palladia mı Stelfonta mı, Suprelorin mi cerrahi mi, Cytopoint mi Apoquel mi (4b); Librela yan etkileri, Kıbrıs'ta leishmaniasis yaygınlığı (paylaşılabilir). Her birinde 45–60 kelimelik "Kısaca" yanıtı, sorgu kalıbında H2'ler, kaynaklı tablo ve 3–6 kaynak var. Sayılar NCBI/EMA/FDA/VMD kaynaklarından doğrulandı.
+- ✅ Ana sayfa metni yeniden yazıldı: iki kitleye hitap eden H1, 46 kelimelik doğrudan yanıt kutusu, "Türkiye'den geliyorum / Kıbrıs'ta yaşıyorum" yolları, hastalık → ilaç → rehber tablosu, ayırtma odaklı SSS önizlemesi.
+- Doğrulanamadığı için yazılmayan: Mazeris çalışmasının örneklem büyüklüğü ve yılları; parvo yazısında genel hayatta kalma oranları (yalnızca Venn 2017 kullanıldı).
+
+**Sonraki adım:** Hekim gözden geçirmesi → `REVIEWED` kümesine ekleme (Faz 4'ü kapatır). Ardından Faz 5 (teknik denetim + şema).
 
 ## Taşınanlar
 
@@ -76,6 +80,8 @@ Henüz ölçülmedi.
 - 2026-12-11 — URL haritası onaylandı: 24→17 ürün sayfası, yeni hub, leishmania slug değişikliği, menü sadeleşmesi.
 - 2026-12-11 — Hekim adı yalnızca gerçekten gözden geçirilen yazılarda "Tıbbi gözden geçirme" olarak gösterilecek (REVIEWED kümesi); yapay zeka ile yazılmış içerik hekim imzasıyla yayınlanmayacak.
 - 2026-12-11 — Analitik, siteyi yayına almadan önce kurulacak — ilk günden veri olsun diye.
+- 2026-12-11 — Ana sayfa başlığı "Kıbrıs'ta Veteriner İlaçları" olarak kaldı; "Türkiye'de bulunmayan veteriner ilaçları" sorgusu hub sayfasında. İki sayfa aynı sorguda yarışmasın diye.
+- 2026-12-11 — Apoquel ve Glucantime katalogda yok; karşılaştırma yazılarında bu açıkça yazıldı, rakip ilacın avantajları da belirtildi (4b dürüstlük kuralı).
 
 ## Açık İşler
 

@@ -328,6 +328,10 @@ POSTS = [
     ),
 ]
 
+# Faz 4: hastalık rehberleri, karşılaştırmalar, paylaşılabilir yazılar
+from blog_yeni_yazilar import YENI_POSTS
+POSTS += YENI_POSTS
+
 # İlaç rehberleri (her ilaç için bir yazı)
 from blog_ilac_rehberleri import ILAC_POSTS
 POSTS += ILAC_POSTS

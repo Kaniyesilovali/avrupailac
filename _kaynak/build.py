@@ -591,24 +591,49 @@ def cta_band(r):
 </section>"""
 
 # --------------------------------------------------------------------------- pages
+HOME_FEATURED = ["librela", "palladia", "milteforan", "cytopoint", "solensia", "stelfonta"]
+HOME_POSTS = ["kopeklerde-leishmaniasis", "kopeklerde-mast-hucreli-tumor", "librela-yan-etkileri"]
+# Hastalık → ilaç → rehber tablosu (ana sayfa, AEO için tablo + iç bağlantı)
+HOME_TABLE = [
+    ("Köpekte osteoartrit (eklem ağrısı)", ["librela"], "kopeklerde-osteoartrit-belirtileri-ve-tedavisi"),
+    ("Kedide osteoartrit", ["solensia"], "kedilerde-osteoartrit-sessiz-agri"),
+    ("Kaşıntı, atopik dermatit", ["cytopoint", "atopica-kedi"], "kopeklerde-kasinti-ve-atopik-dermatit"),
+    ("Leishmaniasis", ["milteforan"], "kopeklerde-leishmaniasis"),
+    ("Kalp kurdu", ["immiticide"], "kopeklerde-kalp-kurdu"),
+    ("Mast hücreli tümör", ["palladia", "stelfonta"], "kopeklerde-mast-hucreli-tumor"),
+    ("Cushing sendromu", ["vetoryl"], "kopeklerde-cushing-sendromu"),
+    ("Parvovirüs", ["virbagen-omega"], "kopeklerde-parvovirus"),
+]
+
+
 def build_home():
     r = ""
-    prods = "".join(product_card(PBY[s], r) for s in FEATURED)
-    faq_preview = [FAQ[0][1][0], FAQ[1][1][1], FAQ[2][1][0], FAQ[3][1][1]]
+    prods = "".join(product_card(PBY[s], r) for s in HOME_FEATURED)
+    pby_post = {x["slug"]: x for x in POSTS}
+    home_posts = [pby_post[s] for s in HOME_POSTS]
+    faq_preview = [FAQ[2][1][1], FAQ[2][1][0], FAQ[4][1][0], FAQ[1][1][0]]
+    def links(ps):
+        return " · ".join('<a href="urun/%s.html">%s</a>' % (x, PBY[x]["name"].split(" ")[0]) for x in ps)
+    rows = "".join(
+        f'<tr><td>{d}</td><td>{links(ps)}</td><td><a href="blog/{g}.html">{short_title(pby_post[g]["title"])}</a></td></tr>'
+        for d, ps, g in HOME_TABLE)
+    answer = ("Avrupa İlaç, Türkiye'de ve Kıbrıs'ta bulmakta zorlanılan orijinal veteriner ilaçlarını Lefkoşa'daki Animare Veteriner Kliniği'nden teslim eder. "
+              "Librela, Palladia, Milteforan ve Cytopoint gibi ilaçlar için stok ve fiyatı WhatsApp'tan sorabilir, Kıbrıs'a gelmeden ayırtabilir, "
+              "tedavi için gereken kutuların hepsini tek seferde alabilirsiniz. Kargo yoktur; ürün klinikten teslim edilir.")
     body = f"""
 <section class="hero">
   <div class="mx-auto max-w-6xl px-4 py-16 sm:py-24 grid lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
     <div>
       <p class="inline-flex items-center gap-2 rounded-full bg-mint-100 px-3 py-1 text-sm font-medium text-forest-700">{icon("shield", "w-4 h-4")} Orijinal ürün · Klinikten teslim</p>
-      <h1 class="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-forest-900">KKTC'de veteriner ilaçları,<br><span class="text-forest-500">bir mesaj uzağınızda.</span></h1>
-      <p class="mt-6 text-lg text-ink-700 leading-relaxed max-w-xl">{BRAND}, köpek ve kediler için orijinal veteriner ilaçlarını ve tamamlayıcı ürünleri tanıtır. İhtiyacınız olan ürünü seçin, <strong>WhatsApp ile sipariş verin</strong>; hazır olduğunda kliniğimizden teslim alın.</p>
+      <h1 class="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-forest-900">Bulamadığınız veteriner ilacı,<br><span class="text-forest-500">Kıbrıs'ta bir mesaj uzağınızda.</span></h1>
+      <p class="mt-6 text-lg text-ink-700 leading-relaxed max-w-xl">Librela, Palladia, Milteforan, Cytopoint ve Türkiye'de bulmakta zorlanılan diğer ilaçlar için <strong>WhatsApp'tan stok sorun</strong>, Kıbrıs'a gelmeden ayırtın, Lefkoşa'daki kliniğimizden teslim alın.</p>
       <div class="mt-8 flex flex-wrap gap-3">
-        <a href="{wa_link('Merhaba, sipariş vermek istiyorum.')}" data-wa data-msg="Merhaba, sipariş vermek istiyorum." target="_blank" rel="noopener" class="btn-wa text-base">{icon("wa", "w-5 h-5")} WhatsApp ile Sipariş</a>
-        <a href="urunler.html" class="btn-ghost text-base">Ürünleri İncele {icon("arrow", "w-4 h-4")}</a>
+        <a href="{wa_link('Merhaba, bir ilacın stoğunu sormak istiyorum.')}" data-wa data-msg="Merhaba, bir ilacın stoğunu sormak istiyorum." target="_blank" rel="noopener" class="btn-wa text-base">{icon("wa", "w-5 h-5")} WhatsApp'tan Stok Sor</a>
+        <a href="urunler.html" class="btn-ghost text-base">İlaçları İncele {icon("arrow", "w-4 h-4")}</a>
       </div>
       <dl class="mt-10 grid grid-cols-3 gap-4 max-w-md">
-        <div><dt class="text-xs text-ink-500">Yanıt süresi</dt><dd class="font-display text-2xl text-forest-900">~15 dk</dd></div>
-        <div><dt class="text-xs text-ink-500">Hazırlanma</dt><dd class="font-display text-2xl text-forest-900">Aynı gün</dd></div>
+        <div><dt class="text-xs text-ink-500">Yanıt (mesai içi)</dt><dd class="font-display text-2xl text-forest-900">~15 dk</dd></div>
+        <div><dt class="text-xs text-ink-500">Stoktaki ürün</dt><dd class="font-display text-2xl text-forest-900">Aynı gün</dd></div>
         <div><dt class="text-xs text-ink-500">Teslim</dt><dd class="font-display text-2xl text-forest-900">Klinikten</dd></div>
       </dl>
     </div>
@@ -620,48 +645,70 @@ def build_home():
 
 <section class="mx-auto max-w-6xl px-4 -mt-6 relative z-10">
   <ul class="grid sm:grid-cols-3 gap-4">
-    <li class="feature">{icon("shield", "w-7 h-7 text-forest-500")}<div><h2 class="font-semibold">Orijinal ürünler</h2><p class="text-sm text-ink-500">Yetkili distribütörlerden, orijinal ambalajında.</p></div></li>
-    <li class="feature">{icon("chat", "w-7 h-7 text-forest-500")}<div><h2 class="font-semibold">WhatsApp ile kolay sipariş</h2><p class="text-sm text-ink-500">Üye olmadan, form doldurmadan tek mesajla.</p></div></li>
-    <li class="feature">{icon("pin", "w-7 h-7 text-forest-500")}<div><h2 class="font-semibold">Klinikten teslim</h2><p class="text-sm text-ink-500">Siparişiniz hazır olunca haber veririz, Gönyeli'deki kliniğimizden alırsınız.</p></div></li>
+    <li class="feature">{icon("shield", "w-7 h-7 text-forest-500")}<div><h2 class="font-semibold">Orijinal ürün, soğuk zincir</h2><p class="text-sm text-ink-500">Yetkili distribütörden, orijinal ambalajında. Buzdolabı ürünleri 2–8 °C'de saklanır.</p></div></li>
+    <li class="feature">{icon("chat", "w-7 h-7 text-forest-500")}<div><h2 class="font-semibold">Gelmeden ayırtın</h2><p class="text-sm text-ink-500">Geliş tarihinizi ve kutu sayısını yazın; ürünü sizin için ayıralım.</p></div></li>
+    <li class="feature">{icon("pin", "w-7 h-7 text-forest-500")}<div><h2 class="font-semibold">Lefkoşa'da klinikten teslim</h2><p class="text-sm text-ink-500">Gönyeli'deki Animare Veteriner Kliniği'nden alırsınız. Ödeme teslimde.</p></div></li>
   </ul>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 mt-24" aria-labelledby="nereden">
+  <div class="max-w-3xl">
+    <p class="eyebrow">Kısaca</p>
+    <h2 id="nereden" class="section-title">Türkiye'de bulunmayan veteriner ilaçlarını nereden bulabilirim?</h2>
+    <div class="answer-box mt-6"><p>{answer}</p></div>
+  </div>
+  <div class="mt-8 grid md:grid-cols-2 gap-6">
+    <a href="{HUB}" class="feature hover:border-forest-500">{icon("arrow", "w-7 h-7 text-forest-500")}<div><h3 class="font-semibold text-lg">Türkiye'den geliyorum</h3><p class="text-sm text-ink-500 mt-1">İlacı gelmeden nasıl ayırtırım, stokta yoksa ne olur, kaç kutu alabilirim? Türkiye'den sipariş sayfası tüm adımları anlatır.</p></div></a>
+    <a href="urunler.html" class="feature hover:border-forest-500">{icon("pin", "w-7 h-7 text-forest-500")}<div><h3 class="font-semibold text-lg">Kıbrıs'ta yaşıyorum</h3><p class="text-sm text-ink-500 mt-1">Hekiminizin önerdiği ilacı katalogda bulun, WhatsApp'tan yazın; stoktaysa aynı gün hazırlarız.</p></div></a>
+  </div>
 </section>
 
 <section class="mx-auto max-w-6xl px-4 mt-24" aria-labelledby="nasil">
   <div class="max-w-2xl">
     <p class="eyebrow">3 adımda sipariş</p>
     <h2 id="nasil" class="section-title">WhatsApp ile nasıl sipariş verilir?</h2>
-    <p class="mt-3 text-ink-500">Sipariş vermek için üye olmanıza gerek yok. Tüm süreç WhatsApp üzerinden ilerler.</p>
+    <p class="mt-3 text-ink-500">Üyelik ve form yok. Tüm süreç tek bir WhatsApp sohbetinde ilerler.</p>
   </div>
   <ol class="mt-10 grid md:grid-cols-3 gap-6 steps">
-    <li><span class="step-n">1</span><h3 class="font-semibold text-lg">Ürünü seçin</h3><p class="text-ink-500 text-sm mt-1">Ürünler sayfasından ihtiyacınız olan ürünü ve adedi belirleyin; fiyat ve stok bilgisini WhatsApp'ta iletiyoruz.</p></li>
-    <li><span class="step-n">2</span><h3 class="font-semibold text-lg">WhatsApp'a tıklayın</h3><p class="text-ink-500 text-sm mt-1">“Sipariş Ver” butonu, ürün bilgisi hazır bir mesajla WhatsApp'ı açar. Göndermeniz yeterli.</p></li>
-    <li><span class="step-n">3</span><h3 class="font-semibold text-lg">Klinikten teslim alın</h3><p class="text-ink-500 text-sm mt-1">Siparişiniz hazır olunca haber veririz; kliniğimize uğrayıp teslim alın, ödemeyi orada yapın.</p></li>
+    <li><span class="step-n">1</span><h3 class="font-semibold text-lg">İlacı ve kutu sayısını yazın</h3><p class="text-ink-500 text-sm mt-1">Ürün sayfasındaki butona tıklayın; ürün adı hazır mesajla WhatsApp açılır. Türkiye'den geliyorsanız geliş tarihinizi ekleyin.</p></li>
+    <li><span class="step-n">2</span><h3 class="font-semibold text-lg">Stok ve fiyatı bildiririz</h3><p class="text-ink-500 text-sm mt-1">Mesai içinde yaklaşık 15 dakikada yanıt veririz. Stokta değilse temin süresini söyler, ürünü sizin için ayırırız.</p></li>
+    <li><span class="step-n">3</span><h3 class="font-semibold text-lg">Klinikten teslim alın</h3><p class="text-ink-500 text-sm mt-1">Ürün hazır olunca haber veririz. Gönyeli'deki kliniğe uğrayın, ödemeyi teslimde yapın. Buzdolabı ürünleri için soğutucu çanta getirin.</p></li>
   </ol>
+</section>
+
+<section class="mx-auto max-w-6xl px-4 mt-24" aria-labelledby="hastalik">
+  <div class="max-w-2xl">
+    <p class="eyebrow">Hastalığa göre</p>
+    <h2 id="hastalik" class="section-title">Hangi hastalıkta hangi ilaç kullanılıyor?</h2>
+    <p class="mt-3 text-ink-500">Katalogdaki ilaçların kullanıldığı başlıca hastalıklar ve ilgili rehberler. İlaç seçimi, doz ve tedavi süresi her zaman veteriner hekiminizin kararıdır.</p>
+  </div>
+  <div class="prose-site max-w-4xl mt-6">
+    <table><thead><tr><th>Hastalık</th><th>Katalogdaki ilaç</th><th>Rehber</th></tr></thead><tbody>{rows}</tbody></table>
+  </div>
 </section>
 
 <section class="mx-auto max-w-6xl px-4 mt-24" aria-labelledby="one-cikan">
   <div class="flex flex-wrap items-end justify-between gap-4">
-    <div><p class="eyebrow">Ürünler</p><h2 id="one-cikan" class="section-title">Öne çıkan ürünler</h2></div>
-    <a href="urunler.html" class="link-arrow">Tüm ürünler {icon("arrow", "w-4 h-4")}</a>
+    <div><p class="eyebrow">En çok sorulanlar</p><h2 id="one-cikan" class="section-title">En çok aranan ilaçlar</h2></div>
+    <a href="urunler.html" class="link-arrow">Tüm ilaçlar {icon("arrow", "w-4 h-4")}</a>
   </div>
   <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{prods}</div>
 </section>
 
 <section class="mx-auto max-w-6xl px-4 mt-24" aria-labelledby="blogdan">
   <div class="flex flex-wrap items-end justify-between gap-4">
-    <div><p class="eyebrow">Blog</p><h2 id="blogdan" class="section-title">Evcil hayvan sağlığı rehberleri</h2></div>
-    <a href="blog.html" class="link-arrow">Tüm yazılar {icon("arrow", "w-4 h-4")}</a>
+    <div><p class="eyebrow">Rehberler</p><h2 id="blogdan" class="section-title">Kaynaklı Türkçe rehberler</h2><p class="mt-3 text-ink-500 max-w-2xl">Her rehberde hastalık ve ilaç hakkında güncel kılavuzlar, Avrupa ve ABD ilaç kurumlarının verileri ve kaynak listesi yer alır.</p></div>
+    <a href="blog.html" class="link-arrow">Tüm rehberler {icon("arrow", "w-4 h-4")}</a>
   </div>
-  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{"".join(post_card(x, r) for x in POSTS[:3])}</div>
+  <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{"".join(post_card(x, r) for x in home_posts)}</div>
 </section>
-
 
 <section class="mx-auto max-w-6xl px-4 mt-24" aria-labelledby="sss-baslik">
   <div class="grid lg:grid-cols-[1fr_2fr] gap-10">
     <div>
       <p class="eyebrow">SSS</p>
       <h2 id="sss-baslik" class="section-title">Sıkça sorulan sorular</h2>
-      <p class="mt-3 text-ink-500">En çok merak edilenler. Tüm sorular için SSS sayfamıza göz atın.</p>
+      <p class="mt-3 text-ink-500">Ayırtma, teslim ve ürünlerle ilgili en çok sorulanlar.</p>
       <a href="sss.html" class="mt-5 link-arrow">Tüm sorular {icon("arrow", "w-4 h-4")}</a>
     </div>
     <div class="grid sm:grid-cols-2 gap-4">{faq_block(faq_preview)}</div>
@@ -669,8 +716,8 @@ def build_home():
 </section>
 {cta_band(r)}
 """
-    page("index.html", f"KKTC'de Veteriner İlaçları – WhatsApp Sipariş | {BRAND}",
-         "Kıbrıs'ta (KKTC) köpek ve kediler için orijinal veteriner ilaçları: Librela, Cytopoint, Solensia ve fazlası. WhatsApp'tan sipariş, Lefkoşa'da teslim.",
+    page("index.html", f"Kıbrıs'ta Veteriner İlaçları – WhatsApp Sipariş | {BRAND}",
+         "Türkiye'de bulmakta zorlanılan Librela, Palladia, Milteforan ve Cytopoint gibi veteriner ilaçları Kıbrıs'ta. WhatsApp'tan ayırtın, Lefkoşa'da teslim alın.",
          body, [faq_schema(faq_preview)], active="index.html")
 
 
