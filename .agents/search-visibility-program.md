@@ -89,7 +89,7 @@ Henüz ölçülmedi.
 - 2026-12-11 — Analitik, siteyi yayına almadan önce kurulacak — ilk günden veri olsun diye.
 - 2026-12-11 — Ana sayfa başlığı "Kıbrıs'ta Veteriner İlaçları" olarak kaldı; "Türkiye'de bulunmayan veteriner ilaçları" sorgusu hub sayfasında. İki sayfa aynı sorguda yarışmasın diye.
 - 2026-12-11 — Faz 4 hekim onayı kapanmadan Faz 5'e geçildi (kullanıcı kararı). Risk düşük: teknik denetim içerikten bağımsız.
-- 2026-12-11 — Hekim onayı 32 yazının tamamı için kullanıcı aracılığıyla geldi; onay belgede işaretlenmedi, kullanıcı beyanı esas alındı. Yeni yazılar onaylanana kadar REVIEWED'a eklenmeyecek (build.py'de tüm POSTS otomatik ekleniyor — yeni yazı eklerken bu satır elle kümeye çevrilmeli).
+- 2026-12-11 — Hekim onayı 32 yazının tamamı için kullanıcı aracılığıyla geldi; onay belgede işaretlenmedi, kullanıcı beyanı esas alındı. REVIEWED açık liste (32 slug); yeni yazı onaylanana kadar listeye eklenmez.
 - 2026-12-11 — Ürün şeması Drug oldu: fiyat yayınlanmadığı için Product zengin sonucu zaten mümkün değildi; Drug, Search Console hatası üretmez ve etken madde/form bilgisini yapay zekaya taşır.
 - 2026-12-11 — Apoquel ve Glucantime katalogda yok; karşılaştırma yazılarında bu açıkça yazıldı, rakip ilacın avantajları da belirtildi (4b dürüstlük kuralı).
 

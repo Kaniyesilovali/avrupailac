@@ -357,7 +357,40 @@ REVIEWER = dict(name="Dr. Gökay Yeşilovalı", title="Veteriner Hekim, küçük
                 url="https://animare.vet/tr/hakkimizda/")
 # 2026-12-11: 32 yazının tamamı Dr. Gökay Yeşilovalı tarafından onaylandı (kullanıcı iletti; kontrol listesi:
 # https://claude.ai/artifact/3v3zTSgLYNNKretSN1VZFE). Yeni yazılar onaylanana kadar bu kümeye eklenmez.
-REVIEWED = {p["slug"] for p in POSTS}
+REVIEWED = {
+    "atopica-kedi-nedir",
+    "buzdolabinda-saklanan-veteriner-ilaclari",
+    "cerenia-nedir",
+    "cytopoint-mi-apoquel-mi",
+    "cytopoint-nedir",
+    "easotic-kulak-damlasi-nedir",
+    "immiticide-nedir",
+    "izofluran-nedir",
+    "kedilerde-osteoartrit-sessiz-agri",
+    "kibrista-leishmaniasis-yayginligi",
+    "kopeklerde-cushing-sendromu",
+    "kopeklerde-kalp-kurdu",
+    "kopeklerde-kasinti-ve-atopik-dermatit",
+    "kopeklerde-leishmaniasis",
+    "kopeklerde-mast-hucreli-tumor",
+    "kopeklerde-osteoartrit-belirtileri-ve-tedavisi",
+    "kopeklerde-parvovirus",
+    "leishmania-tedavisinde-kullanilan-ilaclar",
+    "librela-nedir",
+    "librela-yan-etkileri",
+    "megaderm-nedir",
+    "milteforan-nedir",
+    "ornipural-nedir",
+    "palladia-mi-stelfonta-mi",
+    "palladia-nedir",
+    "propalin-surup-nedir",
+    "solensia-nedir",
+    "stelfonta-nedir",
+    "suprelorin-mi-cerrahi-kisirlastirma-mi",
+    "suprelorin-nedir",
+    "vetoryl-nedir",
+    "virbagen-omega-nedir",
+}
 
 ORG = {
     "@type": ["Organization", "LocalBusiness", "VeterinaryCare"], "@id": SITE + "/#org", "name": BRAND, "legalName": "Animare Veteriner Kliniği", "url": SITE + "/",
