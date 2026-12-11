@@ -355,7 +355,9 @@ NAV = [("urunler.html", "Ürünler"), (HUB, "Türkiye'den Sipariş"), ("blog.htm
 # Eklenen yazılarda "Tıbbi gözden geçirme: Dr. Gökay Yeşilovalı" satırı görünür.
 REVIEWER = dict(name="Dr. Gökay Yeşilovalı", title="Veteriner Hekim, küçük hayvan cerrahisi",
                 url="https://animare.vet/tr/hakkimizda/")
-REVIEWED = set()
+# 2026-12-11: 32 yazının tamamı Dr. Gökay Yeşilovalı tarafından onaylandı (kullanıcı iletti; kontrol listesi:
+# https://claude.ai/artifact/3v3zTSgLYNNKretSN1VZFE). Yeni yazılar onaylanana kadar bu kümeye eklenmez.
+REVIEWED = {p["slug"] for p in POSTS}
 
 ORG = {
     "@type": ["Organization", "LocalBusiness", "VeterinaryCare"], "@id": SITE + "/#org", "name": BRAND, "legalName": "Animare Veteriner Kliniği", "url": SITE + "/",

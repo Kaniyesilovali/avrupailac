@@ -3,7 +3,7 @@
 **Rota:** greenfield (site henüz yayında değil)
 **Başlangıç:** 2026-12-11
 **Son güncelleme:** 2026-12-11 (9 yazı + ana sayfa)
-**Mevcut faz:** 5 — Teknik SEO + yapılandırılmış veri (Faz 4 hekim onayı bekliyor)
+**Mevcut faz:** 5 — Teknik SEO + yapılandırılmış veri (Cloudflare bot engeli bekliyor)
 **Öncelik:** dengeli
 
 ## Kurulum
@@ -25,8 +25,8 @@
 | 1b | Rakip profilleri | competitor-profiling | ✅ | `competitor-profiles/` (5 profil + `_summary.md`; SEO metrikleri ölçülmedi) |
 | 2 | İçerik stratejisi | content-strategy | ✅ | `.agents/content-strategy.md` |
 | 3 | Site mimarisi | site-architecture | ✅ | `.agents/site-architecture.md` (URL haritası onaylandı 2026-12-11) |
-| 4a | Para sayfaları | copywriting | ▶ | 17 ürün, hub, menü, SSS, ana sayfa metni (2026-12-11); 32 yazı. Kalan engel: hekim onayı |
-| 4b | Karşılaştırma sayfaları | competitors | ▶ | 4 ilaç karşılaştırması yazıldı (hekim onayı bekliyor) |
+| 4a | Para sayfaları | copywriting | ✅ | 17 ürün, hub, menü, SSS, ana sayfa, 32 yazı; 32/32 hekim onaylı (2026-12-11) |
+| 4b | Karşılaştırma sayfaları | competitors | ✅ | 4 ilaç karşılaştırması, hekim onaylı |
 | 4c | Ölçekli sayfalar | programmatic-seo | ☐ / n/a | |
 | 4d | Ücretsiz araç | free-tools | ☐ / n/a | |
 | 5a | Teknik denetim | seo-audit | ⏸ | `.agents/faz5-teknik-denetim.md`; kod hataları kapandı, Cloudflare bot engeli açık (kullanıcı eylemi) |
@@ -50,7 +50,7 @@ Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam d
 
 **Faz:** 4 — Sayfa üretimi
 **Çıkış kriteri:** İlk 15–25 sayfa 4a kontrol listesini geçiyor (doğrudan yanıt, 40–60 kelimelik pasaj, sorgu kalıbında H2, tablo/liste, isimli yazar, görünür güncelleme tarihi, kaynaklı istatistik).
-**Engel:** "İsimli yazar" maddesi hekimin içerikleri gerçekten gözden geçirmesine bağlı (`REVIEWED` kümesi build.py'de boş).
+**Faz 4 kapandı (2026-12-11):** 32 yazının tamamı Dr. Gökay Yeşilovalı tarafından onaylandı (kullanıcı iletti). `REVIEWED` = tüm yazılar; her yazıda görünür "Tıbbi gözden geçirme" satırı + şemada `reviewedBy`. Kontrol listesi: https://claude.ai/artifact/3v3zTSgLYNNKretSN1VZFE
 **Yapılan (2026-12-11, commit 54df0a1):** 24→17 ürün sayfası + varyant seçici; hub sayfası; menü (Ürünler · Türkiye'den Sipariş · Rehberler · SSS · Hakkımızda · İletişim); ürün ve ilaç rehberlerine "Türkiye'de var mı, nereden bulunur?" bölümü + SSS; SSS'ye "Türkiye'den Gelenler"; yazılarda "Son güncelleme"; leishmania slug'ı değişti. Kırık bağlantı yok.
 **Tamamlanan yazılar (hepsi hekim onayı bekliyor):** leishmania (1.200 kelime, 8 kaynak); köpek osteoartrit, kedi osteoartrit, kaşıntı/atopik dermatit, kalp kurdu, buzdolabı (her birinde kaynaklı tablo, sorgu kalıbında H2'ler, "nereden bulunur" bölümü, kaynak listesi).
 **Doğrulanamadığı için yazılmayan:** Kuzey Kıbrıs kalp kurdu verisi, köpeklerde atopik dermatit yaygınlık oranı.
@@ -89,6 +89,7 @@ Henüz ölçülmedi.
 - 2026-12-11 — Analitik, siteyi yayına almadan önce kurulacak — ilk günden veri olsun diye.
 - 2026-12-11 — Ana sayfa başlığı "Kıbrıs'ta Veteriner İlaçları" olarak kaldı; "Türkiye'de bulunmayan veteriner ilaçları" sorgusu hub sayfasında. İki sayfa aynı sorguda yarışmasın diye.
 - 2026-12-11 — Faz 4 hekim onayı kapanmadan Faz 5'e geçildi (kullanıcı kararı). Risk düşük: teknik denetim içerikten bağımsız.
+- 2026-12-11 — Hekim onayı 32 yazının tamamı için kullanıcı aracılığıyla geldi; onay belgede işaretlenmedi, kullanıcı beyanı esas alındı. Yeni yazılar onaylanana kadar REVIEWED'a eklenmeyecek (build.py'de tüm POSTS otomatik ekleniyor — yeni yazı eklerken bu satır elle kümeye çevrilmeli).
 - 2026-12-11 — Ürün şeması Drug oldu: fiyat yayınlanmadığı için Product zengin sonucu zaten mümkün değildi; Drug, Search Console hatası üretmez ve etken madde/form bilgisini yapay zekaya taşır.
 - 2026-12-11 — Apoquel ve Glucantime katalogda yok; karşılaştırma yazılarında bu açıkça yazıldı, rakip ilacın avantajları da belirtildi (4b dürüstlük kuralı).
 
@@ -99,6 +100,6 @@ Henüz ölçülmedi.
 - [ ] 4 karşılaştırma yazısına ItemList şeması — Faz 6
 
 - [ ] Türkiye'den gelenler için "Kıbrıs'a gelmeden ayırtın / depodan temin" akışı sitede anlatılmalı — Faz 4
-- [ ] Blog yazılarına yazar olarak Dr. Gökay Yeşilovalı (Person şeması + animare.vet profil bağlantısı) ve "Son güncelleme" tarihi — Faz 4/6
+- [x] Blog yazılarında hekim onayı (Person şeması + animare.vet profil bağlantısı) ve "Son güncelleme" tarihi — 2026-12-11
 - [ ] animare.vet'teki "binlerce evcil hayvan" ifadesi 2026 kuruluşla çelişiyor — kullanıcı karar verecek
 - [ ] Reçeteli ilaç kısıtının dizin/PR mecralarına etkisi — Faz 7
