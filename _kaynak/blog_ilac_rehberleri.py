@@ -1009,3 +1009,38 @@ for _x in ILAC_POSTS:
     if _x["slug"] in EK3:
         _h, _b = _x["sections"][2]
         _x["sections"][2] = (_h, _b + EK3[_x["slug"]])
+
+# Kaynaklar: resmi ürün bilgisi (EMA EPAR, AB Veteriner İlaç Veri Tabanı, FDA, UK VMD, üretici).
+_EMA = "https://www.ema.europa.eu/en/medicines/veterinary/EPAR/"
+_EUDB = "https://medicines.health.europa.eu/veterinary/en/"
+KAYNAK = {
+    "librela-nedir": [("EMA – Librela, Avrupa Kamu Değerlendirme Raporu (EPAR)", _EMA + "librela")],
+    "solensia-nedir": [("EMA – Solensia, Avrupa Kamu Değerlendirme Raporu (EPAR)", _EMA + "solensia")],
+    "cytopoint-nedir": [("EMA – Cytopoint, Avrupa Kamu Değerlendirme Raporu (EPAR)", _EMA + "cytopoint")],
+    "easotic-kulak-damlasi-nedir": [("EMA – Easotic, Avrupa Kamu Değerlendirme Raporu (EPAR)", _EMA + "easotic")],
+    "megaderm-nedir": [("Virbac – Megaderm omega 3 ve 6 takviyesi ürün sayfası", "https://au.virbac.com/products/cat-dog-skin/megaderm-omega-3-6-supplements")],
+    "atopica-kedi-nedir": [
+        ("Elanco – Atopica for Cats ürün bilgisi", "https://my.elanco.com/us/atopica-cat"),
+        ("ABD Federal Düzenlemeler (21 CFR 520.522) – Siklosporin oral solüsyon", "https://www.law.cornell.edu/cfr/text/21/520.522"),
+    ],
+    "cerenia-nedir": [("EMA – Cerenia, Avrupa Kamu Değerlendirme Raporu (EPAR)", _EMA + "cerenia")],
+    "virbagen-omega-nedir": [("EMA – Virbagen Omega, Avrupa Kamu Değerlendirme Raporu (EPAR)", _EMA + "virbagen-omega")],
+    "ornipural-nedir": [("AB Veteriner İlaç Veri Tabanı – Ornipural (Vetoquinol)", _EUDB + "600000035530")],
+    "propalin-surup-nedir": [("UK Veteriner İlaçları Direktörlüğü (VMD) – Propalin şurup ürün bilgisi", "https://www.vmd.defra.gov.uk/ProductInformationDatabase/product/A012378")],
+    "vetoryl-nedir": [
+        ("FDA – Vetoryl (trilostan) onay özeti, NADA 141-291", "https://animaldrugsatfda.fda.gov/adafda/app/search/public/document/downloadFoi/855"),
+        ("ABD Federal Düzenlemeler (21 CFR 520.2598) – Trilostan", "https://www.law.cornell.edu/cfr/text/21/520.2598"),
+    ],
+    "izofluran-nedir": [("AB Veteriner İlaç Veri Tabanı – Isoflutek 1000 mg/g inhalasyon buharı", _EUDB + "600000017238")],
+    "palladia-nedir": [("EMA – Palladia, Avrupa Kamu Değerlendirme Raporu (EPAR)", _EMA + "palladia")],
+    "stelfonta-nedir": [("EMA – Stelfonta, Avrupa Kamu Değerlendirme Raporu (EPAR)", _EMA + "stelfonta")],
+    "suprelorin-nedir": [("EMA – Suprelorin, Avrupa Kamu Değerlendirme Raporu (EPAR)", _EMA + "suprelorin")],
+    "milteforan-nedir": [("AB Veteriner İlaç Veri Tabanı – Milteforan 20 mg/ml oral solüsyon", _EUDB + "600000993036")],
+    "immiticide-nedir": [
+        ("Boehringer Ingelheim – Immiticide prospektüsü (2019)", "https://docs.boehringer-ingelheim.com/PI/Theras/2019_Immiticide_UPDATED_PI.pdf"),
+        ("ABD Federal Düzenlemeler (21 CFR 522.1362) – Melarsomin", "https://www.law.cornell.edu/cfr/text/21/522.1362"),
+    ],
+}
+for _x in ILAC_POSTS:
+    _x["sources"] = KAYNAK[_x["slug"]]
+    _x["updated"] = "2026-12-11"
