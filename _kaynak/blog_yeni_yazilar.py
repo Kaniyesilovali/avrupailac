@@ -85,7 +85,7 @@ YENI_POSTS = [
         slug="palladia-mi-stelfonta-mi",
         title="Palladia mı Stelfonta mı? Mast Hücreli Tümörde İki Seçeneğin Karşılaştırması",
         seo_title="Palladia mı Stelfonta mı?",
-        desc="Palladia (toseranib) ve Stelfonta (tigilanol tiglat) arasındaki farklar: nasıl uygulanır, hangi tümörde kullanılır, çalışmalarda ne kadar etkili, yan etkileri neler?",
+        desc="Palladia (toseranib) ile Stelfonta (tigilanol tiglat) arasındaki farklar: nasıl uygulanır, hangi tümörde kullanılır, ne kadar etkili, yan etkileri neler?",
         date="2026-12-11", updated="2026-12-11", cat="Onkoloji",
         summary="Palladia ve Stelfonta, köpeklerde mast hücreli tümörde kullanılan ama birbirinin yerine geçmeyen iki ilaçtır. Stelfonta, çıkarılamayan ve yayılmamış tek bir tümöre klinikte yapılan bir enjeksiyondur. Palladia ise tekrarlayan, derece II–III tümörlerde evde uzun süre verilen bir tablettir ve tüm vücuda etki eder. Hangisinin uygun olduğunu tümörün yeri, derecesi ve yayılımı belirler.",
         sections=[
@@ -146,7 +146,7 @@ YENI_POSTS = [
         slug="kopeklerde-cushing-sendromu",
         title="Köpeklerde Cushing Sendromu: Belirtiler, Tanı ve Tedavi",
         seo_title="Köpeklerde Cushing Sendromu",
-        desc="Köpeklerde Cushing sendromu (hiperadrenokortisizm) nedir? Çok su içme, karın şişliği, tüy dökülmesi gibi belirtiler, tanı testleri ve trilostan (Vetoryl) ile tedavi.",
+        desc="Köpeklerde Cushing sendromu (hiperadrenokortisizm) nedir? Çok su içme, karın şişliği gibi belirtiler, tanı testleri ve trilostan (Vetoryl) ile tedavi.",
         date="2026-12-11", updated="2026-12-11", cat="Endokrin ve Üreme",
         summary="Cushing sendromu, vücutta uzun süre fazla kortizol üretilmesiyle ortaya çıkan, genellikle orta yaşlı ve yaşlı köpeklerde görülen bir hormon hastalığıdır. Çok su içme, çok idrara çıkma, aşırı iştah, karın şişliği ve tüy dökülmesi en tipik belirtilerdir. İngiltere'deki geniş bir çalışmada köpeklerin %91'i trilostan ile tedavi edildi; tedavi ömür boyu sürer ve düzenli kan testiyle izlenir.",
         sections=[
@@ -204,7 +204,7 @@ YENI_POSTS = [
         slug="kopeklerde-parvovirus",
         title="Köpeklerde Parvovirüs: Belirtiler, İlk Saatler ve Tedavi",
         seo_title="Köpeklerde Parvo: Belirtiler ve Tedavi",
-        desc="Köpeklerde parvovirüs nasıl bulaşır, ilk belirtileri nelerdir, ne zaman acil? Tedavide sıvı desteği, kusma kontrolü ve interferon omega (Virbagen Omega), aşı ve korunma.",
+        desc="Köpeklerde parvovirüs nasıl bulaşır, ilk belirtileri nelerdir, ne zaman acil? Sıvı desteği, interferon omega (Virbagen Omega) ve aşıyla korunma.",
         date="2026-12-11", updated="2026-12-11", cat="Antiviral ve Bağışıklık",
         summary="Parvovirüs, özellikle aşısı tamamlanmamış yavru köpeklerde kusma, kanlı ishal ve hızlı sıvı kaybına yol açan, çok bulaşıcı bir virüs hastalığıdır. Belirti başladığında saatler önemlidir: hemen veteriner hekime gidin. Tedaviyle köpeklerin çoğu iyileşir; bir çalışmada yatırılarak tedavi edilen köpeklerin %90'ı, ayakta tedavi edilenlerin %80'i taburcu oldu.",
         sections=[
@@ -265,7 +265,7 @@ YENI_POSTS = [
         slug="leishmania-tedavisinde-kullanilan-ilaclar",
         title="Leishmania Tedavisinde Kullanılan İlaçlar: Milteforan, Glucantime ve Allopurinol",
         seo_title="Leishmania Tedavisinde Kullanılan İlaçlar",
-        desc="Köpeklerde leishmaniasis tedavisinde kullanılan ilaçların karşılaştırması: miltefosin (Milteforan), meglumin antimonyat (Glucantime), allopurinol ve domperidon. Kılavuzlar ne diyor?",
+        desc="Köpeklerde leishmaniasis tedavisinde kullanılan ilaçların karşılaştırması: Milteforan, Glucantime, allopurinol ve domperidon. Kılavuzlar ne diyor?",
         date="2026-12-11", updated="2026-12-11", cat="Antiparaziter",
         summary="Köpeklerde leishmaniasis tedavisi iki ilacın birlikte kullanılmasına dayanır. Kılavuzlar miltefosin (Milteforan) veya meglumin antimonyatı (Glucantime) allopurinol ile birlikte ilk seçenek olarak önerir. Miltefosin ağızdan verilir, antimonyat ise enjeksiyonla uygulanır. Allopurinol aylarca sürdürülür. Domperidon bazı durumlarda destek olarak eklenebilir. Seçimi köpeğin evresi ve böbrek durumu belirler.",
         sections=[
@@ -380,7 +380,7 @@ YENI_POSTS = [
         slug="cytopoint-mi-apoquel-mi",
         title="Cytopoint mi Apoquel mi? Köpeklerde Kaşıntı Tedavisinde İki Seçenek",
         seo_title="Cytopoint mi Apoquel mi?",
-        desc="Cytopoint (lokivetmab) ve Apoquel (oklasitinib) arasındaki farklar: nasıl etki eder, nasıl verilir, kimler için uygun, yan etkiler. Kaşıntı tedavisinde doğru seçim.",
+        desc="Cytopoint (lokivetmab) ile Apoquel (oklasitinib) arasındaki farklar: nasıl etki eder, nasıl verilir, kimler için uygun ve yan etkileri neler?",
         date="2026-12-11", updated="2026-12-11", cat="Dermatoloji ve Kulak",
         summary="Cytopoint ve Apoquel, köpeklerde alerjik kaşıntıyı kontrol eden iki farklı ilaçtır. Cytopoint, kaşıntı sinyalini taşıyan IL-31'i hedefleyen ve ayda bir klinikte yapılan bir enjeksiyondur. Apoquel ise her gün ağızdan verilen bir tablettir ve birkaç farklı kaşıntı ve iltihap sinyalini baskılar. Apoquel 12 aydan küçük ve 3 kg'dan hafif köpeklerde kullanılmaz.",
         sections=[
@@ -487,7 +487,7 @@ YENI_POSTS = [
         slug="kibrista-leishmaniasis-yayginligi",
         title="Kıbrıs'ta Köpek Leishmaniasis'i: Yaygınlık Verileri ve Korunma",
         seo_title="Kıbrıs'ta Köpek Leishmaniasis Yaygınlığı",
-        desc="Kıbrıs'ta köpeklerde leishmaniasis ne kadar yaygın? Kuzey ve Güney Kıbrıs'taki çalışmaların verileri, Türkiye ile karşılaştırma, tatarcık türleri ve korunma önerileri.",
+        desc="Kıbrıs'ta köpeklerde leishmaniasis ne kadar yaygın? Kuzey ve Güney Kıbrıs çalışmaları, Türkiye ile karşılaştırma ve korunma önerileri.",
         date="2026-12-11", updated="2026-12-11", cat="Antiparaziter",
         summary="Kıbrıs'ta yapılan çalışmalar köpeklerde leishmaniasis antikor pozitifliğini %1,9 ile %14,9 arasında buluyor. Adanın güneyinde yapılan ve 2010'da yayımlanan geniş bir taramada oran %14,9'du; bu, 10 yıl öncesine göre 9 kat artış demekti. Kuzey Kıbrıs'ta 2016'da test edilen 281 köpeğin %3,55'i pozitifti. Adadaki köpeklerde hastalığın etkeni Leishmania infantum, ana taşıyıcısı Phlebotomus tobbi tatarcığıdır.",
         sections=[

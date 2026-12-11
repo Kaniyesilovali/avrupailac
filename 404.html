@@ -34,7 +34,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -63,6 +64,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {

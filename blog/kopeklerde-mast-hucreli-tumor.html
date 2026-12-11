@@ -32,7 +32,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -61,6 +62,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -138,12 +158,12 @@
    },
    "mentions": [
     {
-     "@type": "Product",
+     "@type": "Drug",
      "name": "Palladia",
      "url": "https://avrupailac.animare.vet/urun/palladia.html"
     },
     {
-     "@type": "Product",
+     "@type": "Drug",
      "name": "Stelfonta 1 mg/ml",
      "url": "https://avrupailac.animare.vet/urun/stelfonta.html"
     }
@@ -339,7 +359,7 @@
   <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6"><article class="post-card flex flex-col">
   <p class="text-xs font-semibold uppercase tracking-wider text-forest-700">Onkoloji</p>
   <h3 class="mt-2 text-lg font-semibold leading-snug"><a href="../blog/palladia-mi-stelfonta-mi.html" class="hover:text-forest-700">Palladia mı Stelfonta mı? Mast Hücreli Tümörde İki Seçeneğin Karşılaştırması</a></h3>
-  <p class="mt-2 text-sm text-ink-500 leading-relaxed grow">Palladia (toseranib) ve Stelfonta (tigilanol tiglat) arasındaki farklar: nasıl uygulanır, hangi tümörde kullanılır, çalışmalarda ne kadar etkili, yan etkileri neler?</p>
+  <p class="mt-2 text-sm text-ink-500 leading-relaxed grow">Palladia (toseranib) ile Stelfonta (tigilanol tiglat) arasındaki farklar: nasıl uygulanır, hangi tümörde kullanılır, ne kadar etkili, yan etkileri neler?</p>
   <p class="mt-4 text-xs text-ink-500"><time datetime="2026-12-11">11 Aralık 2026</time> · 3 dk okuma</p>
 </article><article class="post-card flex flex-col">
   <p class="text-xs font-semibold uppercase tracking-wider text-forest-700">Onkoloji</p>

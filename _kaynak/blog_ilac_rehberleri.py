@@ -107,7 +107,7 @@ ILAC_POSTS = [
         slug="cytopoint-nedir",
         title="Cytopoint Nedir? Köpeklerde Alerjik Kaşıntıya Uzun Etkili Enjeksiyon",
         seo_title="Cytopoint Nedir? Köpeklerde Alerjik Kaşıntı",
-        desc="Cytopoint nedir, köpeklerde kaşıntıyı nasıl keser, etkisi ne kadar sürer? Lokivetmab içeren enjeksiyonun kimlere uygulandığı ve tedavide dikkat edilmesi gerekenler.",
+        desc="Cytopoint nedir, köpeklerde kaşıntıyı nasıl keser, etkisi ne kadar sürer? Lokivetmab içeren enjeksiyonun kimlere uygulandığı ve dikkat edilecekler.",
         date=D, cat="Dermatoloji ve Kulak",
         summary="Cytopoint nedir: Köpeklerde atopik ve alerjik dermatite bağlı kaşıntıyı kontrol etmek için kullanılan, lokivetmab içeren bir monoklonal antikor enjeksiyonudur. Kaşıntı sinyalini taşıyan IL-31'i nötralize eder. Klinikte deri altına uygulanır, etkisi genellikle 4–8 hafta sürer. Kaşıntıyı keser ama altta yatan nedenin araştırılması yine gerekir.",
         sections=[
@@ -339,7 +339,7 @@ ILAC_POSTS += [
         slug="virbagen-omega-nedir",
         title="Virbagen Omega Nedir? Köpeklerde Parvo, Kedilerde FeLV ve FIV",
         seo_title="Virbagen Omega Nedir? Parvo, FeLV ve FIV",
-        desc="Virbagen Omega nedir, köpeklerde parvovirüs ve kedilerde FeLV/FIV enfeksiyonunda nasıl kullanılır? Rekombinant interferon tedavisi, destek bakım ve korunma yolları.",
+        desc="Virbagen Omega nedir, köpeklerde parvovirüs ve kedilerde FeLV/FIV enfeksiyonunda nasıl kullanılır? Rekombinant interferon tedavisi ve korunma.",
         date=D, cat="Antiviral ve Bağışıklık",
         summary="Virbagen Omega nedir: Rekombinant kedi interferonu omega içeren bir immünomodülatördür. Köpeklerde parvovirüs enfeksiyonunda klinik bulguları ve ölüm oranını azaltmak, kedilerde FeLV ve/veya FIV ile enfekte hayvanlarda klinik tabloyu iyileştirmek için kullanılır. Klinikte sulandırılarak uygulanır ve sıvı tedavisi gibi destek tedavilerle birlikte verilir.",
         sections=[

@@ -32,7 +32,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -61,6 +62,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -117,22 +137,24 @@
    ]
   },
   {
-   "@type": "Product",
+   "@type": "Drug",
    "@id": "https://avrupailac.animare.vet/urun/isoflutek-izofluran.html#product",
    "name": "Isoflutek (İzofluran) 250 ml",
    "description": "Genel anestezinin başlatılması ve sürdürülmesi için kullanılan inhalasyon anesteziği.",
+   "url": "https://avrupailac.animare.vet/urun/isoflutek-izofluran.html",
    "image": "https://avrupailac.animare.vet/assets/img/urun/isoflutek-izofluran-250-ml.jpg",
-   "category": "Anestezi",
-   "sku": "ISOFLUTEK-IZOFLURAN",
-   "brand": {
-    "@type": "Brand",
+   "isProprietary": true,
+   "activeIngredient": "İzofluran (1000 mg/g)",
+   "dosageForm": "İnhalasyon anesteziği (sıvı)",
+   "manufacturer": {
+    "@type": "Organization",
     "name": "Karizoo"
    },
    "additionalProperty": [
     {
      "@type": "PropertyValue",
-     "name": "Etken madde",
-     "value": "İzofluran (1000 mg/g)"
+     "name": "Kategori",
+     "value": "Anestezi"
     },
     {
      "@type": "PropertyValue",

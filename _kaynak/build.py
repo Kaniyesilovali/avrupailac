@@ -290,6 +290,14 @@ def product_faqs(p):
             (f"{p['name']} içinde hangi etken madde var?", f"{p['name']}, etken madde olarak {p['active']} içerir. Ambalaj: {p['size']}, form: {p['form'].lower()}.")]
 
 
+SUPPLEMENTS = {"megaderm"}
+
+
+def entity_type(p):
+    """Veteriner ilaçları Drug, besin takviyesi DietarySupplement (schema.org)."""
+    return "DietarySupplement" if p["slug"] in SUPPLEMENTS else "Drug"
+
+
 def img_file(p):
     return p["img"] or f"{p['slug']}.svg"
 
@@ -350,13 +358,16 @@ REVIEWER = dict(name="Dr. Gökay Yeşilovalı", title="Veteriner Hekim, küçük
 REVIEWED = set()
 
 ORG = {
-    "@type": ["Organization", "PetStore"], "@id": SITE + "/#org", "name": BRAND, "legalName": "Animare Veteriner Kliniği", "url": SITE + "/",
+    "@type": ["Organization", "LocalBusiness", "VeterinaryCare"], "@id": SITE + "/#org", "name": BRAND, "legalName": "Animare Veteriner Kliniği", "url": SITE + "/",
     "logo": SITE + "/assets/img/logo.svg", "image": SITE + "/assets/img/og-image.jpg",
     "email": EMAIL, "telephone": PHONE,
     "address": {"@type": "PostalAddress", "streetAddress": "ŞHT Hüseyin Amca Cad. Mar 101 Dük: 1", "addressLocality": "Gönyeli", "addressRegion": "Lefkoşa, KKTC", "addressCountry": "CY"},
     "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE,
                      "availableLanguage": ["tr"], "url": f"https://wa.me/{WA}"},
     "openingHours": ["Mo-Fr 09:30-18:30", "Sa 10:00-15:00"],
+    "parentOrganization": {"@type": "VeterinaryCare", "name": "Animare Veteriner Kliniği", "url": "https://animare.vet/"},
+    "areaServed": [{"@type": "Country", "name": "Kuzey Kıbrıs"}, {"@type": "Country", "name": "Türkiye"}],
+    "knowsLanguage": ["tr", "en"],
     "openingHoursSpecification": [
         {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:30", "closes": "18:30"},
         {"@type": "OpeningHoursSpecification", "dayOfWeek": "Saturday", "opens": "10:00", "closes": "15:00"}],
@@ -749,6 +760,7 @@ def build_products():
     <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Kategori filtresi"><span class="filter-label">Kategori</span>{filters}</div>
   </div>
   <p class="mt-6 text-sm text-ink-500" aria-live="polite" data-result-count>{len(PRODUCTS)} ürün gösteriliyor</p>
+  <h2 class="sr-only">Tüm ürünler</h2>
   <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-product-grid>{cards}</div>
   <p class="mt-4 hidden rounded-2xl border border-mint-200 bg-white p-6 text-ink-700" data-empty>Bu tür ve kategori için ürün bulunamadı. Aradığınız ürün için <a href="https://wa.me/{WA}" class="text-forest-700 underline underline-offset-4">WhatsApp'tan bize yazın</a>.</p>
 </section>
@@ -858,10 +870,11 @@ def build_product(p):
                [x for x in PRODUCTS if x["cat"] != p["cat"]])[:3]
     schema = [
         breadcrumb([("Ana Sayfa", ""), ("Ürünler", "urunler.html"), (p["name"], url)]),
-        {"@type": "Product", "@id": f"{SITE}/{url}#product", "name": product_label(p), "description": p["short"],
-         "image": f"{SITE}/assets/img/urun/{img_file(p)}", "category": p["cat"], "sku": p["slug"].upper(),
-         **({"brand": {"@type": "Brand", "name": p["maker"]}} if p["maker"] else {}),
-         "additionalProperty": [{"@type": "PropertyValue", "name": "Etken madde", "value": p["active"]},
+        {"@type": entity_type(p), "@id": f"{SITE}/{url}#product", "name": product_label(p), "description": p["short"],
+         "url": f"{SITE}/{url}", "image": f"{SITE}/assets/img/urun/{img_file(p)}", "isProprietary": True,
+         "activeIngredient": p["active"], **({"dosageForm": p["form"]} if entity_type(p) == "Drug" else {}),
+         **({"manufacturer": {"@type": "Organization", "name": p["maker"]}} if p["maker"] else {}),
+         "additionalProperty": [{"@type": "PropertyValue", "name": "Kategori", "value": p["cat"]},
                                 {"@type": "PropertyValue", "name": "Form", "value": p["form"]},
                                 {"@type": "PropertyValue", "name": "Ambalaj", "value": p["size"]},
                                 {"@type": "PropertyValue", "name": "Hedef tür", "value": p["species"]}]},
@@ -964,12 +977,15 @@ def build_blog_index():
     cards = "".join(post_card(x, r) for x in POSTS)
     blog_schema = {"@type": "Blog", "@id": SITE + "/blog.html#blog", "name": f"{BRAND} Blog", "url": SITE + "/blog.html",
                    "inLanguage": "tr-TR", "publisher": {"@id": SITE + "/#org"},
-                   "blogPost": [{"@type": "BlogPosting", "headline": x["title"], "url": f"{SITE}/blog/{x['slug']}.html", "datePublished": x["date"]} for x in POSTS]}
+                   "blogPost": [{"@type": "BlogPosting", "headline": x["title"], "url": f"{SITE}/blog/{x['slug']}.html", "datePublished": x["date"],
+                                  "dateModified": x.get("updated", x["date"]), "author": {"@id": SITE + "/#org"},
+                                  "image": next((img_url(PBY[s]) for s in x["products"] if img_url(PBY[s])), f"{SITE}/assets/img/og-image.jpg")} for x in POSTS]}
     body = f"""
 {crumbs([("Ana Sayfa", "index.html"), ("Rehberler", "blog.html")], r)}
 <section class="mx-auto max-w-6xl px-4 pt-6">
   <h1 class="font-display text-4xl sm:text-5xl text-forest-900">Köpek ve Kedi Sağlığı Rehberleri</h1>
   <p class="mt-4 text-lg text-ink-700 max-w-2xl">Köpek ve kedilerde sık görülen sağlık sorunları, belirtiler, tedavi seçenekleri ve ilaçların doğru saklanması üzerine anlaşılır rehberler.</p>
+  <h2 class="sr-only">Tüm rehberler</h2>
   <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{cards}</div>
   <p class="mt-10 text-sm text-ink-500 max-w-3xl">Yazılar genel bilgilendirme amaçlıdır; veteriner hekim muayenesi, teşhis veya tedavi yerine geçmez.</p>
 </section>
@@ -1010,10 +1026,13 @@ def build_post(post):
          "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
          "mainEntityOfPage": f"{SITE}/{url}", "image": post_img or f"{SITE}/assets/img/og-image.jpg",
          "articleSection": post["cat"], "isPartOf": {"@id": SITE + "/blog.html#blog"},
-         "mentions": [{"@type": "Product", "name": x["name"], "url": f"{SITE}/urun/{x['slug']}.html"} for x in prods],
+         "mentions": [{"@type": entity_type(x), "name": x["name"], "url": f"{SITE}/urun/{x['slug']}.html"} for x in prods],
          **({"citation": [{"@type": "CreativeWork", "name": n, "url": u} for n, u in post["sources"]]} if post.get("sources") else {})},
         faq_schema(post["faqs"]),
     ]
+    if post["slug"] in REVIEWED:
+        schema.append({"@type": "WebPage", "@id": f"{SITE}/{url}", "url": f"{SITE}/{url}", "lastReviewed": updated,
+                       "reviewedBy": {"@type": "Person", "name": REVIEWER["name"], "jobTitle": REVIEWER["title"], "url": REVIEWER["url"]}})
     body = f"""
 {crumbs([("Ana Sayfa", "index.html"), ("Rehberler", "blog.html"), (post["title"], url)], r)}
 <article class="mx-auto max-w-6xl px-4 pt-6 grid lg:grid-cols-[2fr_1fr] gap-12">

@@ -32,7 +32,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -61,6 +62,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -117,22 +137,24 @@
    ]
   },
   {
-   "@type": "Product",
+   "@type": "Drug",
    "@id": "https://avrupailac.animare.vet/urun/atopica-kedi.html#product",
    "name": "Atopica Kedi Oral Solüsyon 5 ml",
    "description": "Kedilerde kronik alerjik dermatitin semptomatik tedavisinde kullanılan siklosporin oral solüsyonu.",
+   "url": "https://avrupailac.animare.vet/urun/atopica-kedi.html",
    "image": "https://avrupailac.animare.vet/assets/img/urun/atopica-kedi-100-mg-ml-5-ml.jpg",
-   "category": "Dermatoloji ve Kulak",
-   "sku": "ATOPICA-KEDI",
-   "brand": {
-    "@type": "Brand",
+   "isProprietary": true,
+   "activeIngredient": "Siklosporin (100 mg/ml)",
+   "dosageForm": "Oral solüsyon",
+   "manufacturer": {
+    "@type": "Organization",
     "name": "Elanco"
    },
    "additionalProperty": [
     {
      "@type": "PropertyValue",
-     "name": "Etken madde",
-     "value": "Siklosporin (100 mg/ml)"
+     "name": "Kategori",
+     "value": "Dermatoloji ve Kulak"
     },
     {
      "@type": "PropertyValue",

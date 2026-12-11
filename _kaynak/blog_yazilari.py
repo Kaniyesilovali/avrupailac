@@ -159,7 +159,7 @@ POSTS = [
         slug="kopeklerde-leishmaniasis",
         title="Köpeklerde Leishmaniasis (Kala-azar): Belirtiler, Tedavi ve İlaçlar",
         seo_title="Köpeklerde Leishmaniasis: Belirtiler ve Tedavi",
-        desc="Köpeklerde leishmaniasis nasıl bulaşır, belirtileri nelerdir, nasıl tedavi edilir? Türkiye ve Kıbrıs'taki yaygınlık verileri, tedavide kullanılan ilaçlar ve korunma.",
+        desc="Köpeklerde leishmaniasis nasıl bulaşır, belirtileri nelerdir, nasıl tedavi edilir? Türkiye ve Kıbrıs yaygınlık verileri, ilaçlar ve korunma.",
         date="2026-12-10", updated="2026-12-11", cat="Antiparaziter",
         summary="Leishmaniasis, tatarcık (kum sineği) ısırığıyla bulaşan Leishmania infantum parazitinin neden olduğu, Türkiye ve Kıbrıs dahil Akdeniz havzasında yaygın bir köpek hastalığıdır. Tüy dökülmesi, deri yaraları, tırnak uzaması, kilo kaybı ve böbrek sorunları başlıca belirtilerdir. Tedavi edilen köpeklerin çoğu klinik olarak iyileşir; ancak parazit genellikle vücuttan tamamen temizlenmez ve ömür boyu takip gerekir.",
         sections=[

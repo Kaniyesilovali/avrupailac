@@ -32,7 +32,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -61,6 +62,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -117,22 +137,24 @@
    ]
   },
   {
-   "@type": "Product",
+   "@type": "Drug",
    "@id": "https://avrupailac.animare.vet/urun/immiticide.html#product",
    "name": "Immiticide 25 mg/ml 5 × 2 ml",
    "description": "Köpeklerde erişkin kalp kurdu (Dirofilaria immitis) enfeksiyonunun tedavisinde kullanılan melarsomin.",
+   "url": "https://avrupailac.animare.vet/urun/immiticide.html",
    "image": "https://avrupailac.animare.vet/assets/img/urun/immiticide-25-mg-ml.jpg",
-   "category": "Antiparaziter",
-   "sku": "IMMITICIDE",
-   "brand": {
-    "@type": "Brand",
+   "isProprietary": true,
+   "activeIngredient": "Melarsomin dihidroklorür (25 mg/ml)",
+   "dosageForm": "Enjeksiyonluk liyofilizat + çözücü",
+   "manufacturer": {
+    "@type": "Organization",
     "name": "Boehringer Ingelheim"
    },
    "additionalProperty": [
     {
      "@type": "PropertyValue",
-     "name": "Etken madde",
-     "value": "Melarsomin dihidroklorür (25 mg/ml)"
+     "name": "Kategori",
+     "value": "Antiparaziter"
     },
     {
      "@type": "PropertyValue",

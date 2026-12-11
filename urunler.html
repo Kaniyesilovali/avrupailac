@@ -34,7 +34,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -63,6 +64,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -259,6 +279,7 @@
     <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Kategori filtresi"><span class="filter-label">Kategori</span><button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Tüm kategoriler</button><button type="button" class="chip" data-filter="Anestezi" aria-pressed="false">Anestezi</button><button type="button" class="chip" data-filter="Üroloji" aria-pressed="false">Üroloji</button><button type="button" class="chip" data-filter="Dermatoloji ve Kulak" aria-pressed="false">Dermatoloji ve Kulak</button><button type="button" class="chip" data-filter="Antiviral ve Bağışıklık" aria-pressed="false">Antiviral ve Bağışıklık</button><button type="button" class="chip" data-filter="Gastroenteroloji ve Karaciğer" aria-pressed="false">Gastroenteroloji ve Karaciğer</button><button type="button" class="chip" data-filter="Ağrı ve Osteoartrit" aria-pressed="false">Ağrı ve Osteoartrit</button><button type="button" class="chip" data-filter="Onkoloji" aria-pressed="false">Onkoloji</button><button type="button" class="chip" data-filter="Endokrin ve Üreme" aria-pressed="false">Endokrin ve Üreme</button><button type="button" class="chip" data-filter="Antiparaziter" aria-pressed="false">Antiparaziter</button></div>
   </div>
   <p class="mt-6 text-sm text-ink-500" aria-live="polite" data-result-count>17 ürün gösteriliyor</p>
+  <h2 class="sr-only">Tüm ürünler</h2>
   <div class="mt-4 grid sm:grid-cols-2 lg:grid-cols-3 gap-6" data-product-grid><div data-cat="Anestezi" data-species="kedi kopek" class="flex"><article class="product-card group">
   <a href="urun/isoflutek-izofluran.html" class="block" aria-label="Isoflutek (İzofluran) detayları">
     <div class="product-visual"><img src="assets/img/urun/isoflutek-izofluran-250-ml.jpg" alt="Isoflutek (İzofluran) 250 ml ambalaj görseli" width="400" height="300" loading="lazy" class="w-full h-full object-contain"></div>

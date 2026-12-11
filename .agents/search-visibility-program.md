@@ -3,7 +3,7 @@
 **Rota:** greenfield (site henüz yayında değil)
 **Başlangıç:** 2026-12-11
 **Son güncelleme:** 2026-12-11 (9 yazı + ana sayfa)
-**Mevcut faz:** 4 — Sayfa üretimi
+**Mevcut faz:** 5 — Teknik SEO + yapılandırılmış veri (Faz 4 hekim onayı bekliyor)
 **Öncelik:** dengeli
 
 ## Kurulum
@@ -14,7 +14,7 @@
 | Site tipi | yerel e-ticaret kataloğu (fiyatsız, WhatsApp siparişi, klinikten teslim) |
 | Çok dilli | hayır (tr) |
 | Kapasite | Claude içerik + kod üretir, kullanıcı her fazda onaylar |
-| Yapay zeka bot erişimi | açık: GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, Google-Extended, Applebot-Extended açık; CCBot ayrı satır yok (`*` ile açık). Kontrol: 2026-12-11 |
+| Yapay zeka bot erişimi | **Yerel `robots.txt` açık, canlıda ENGELLİ.** Cloudflare: GPTBot, ClaudeBot, PerplexityBot → 403; managed robots.txt eğitim botlarını `Disallow` ediyor. OAI-SearchBot 200. Kullanıcı Cloudflare panelinden düzeltecek. Kontrol: 2026-12-11 |
 
 ## Faz Durumu
 
@@ -29,8 +29,8 @@
 | 4b | Karşılaştırma sayfaları | competitors | ▶ | 4 ilaç karşılaştırması yazıldı (hekim onayı bekliyor) |
 | 4c | Ölçekli sayfalar | programmatic-seo | ☐ / n/a | |
 | 4d | Ücretsiz araç | free-tools | ☐ / n/a | |
-| 5a | Teknik denetim | seo-audit | ☐ | |
-| 5b | Yapılandırılmış veri | schema | ☐ | |
+| 5a | Teknik denetim | seo-audit | ⏸ | `.agents/faz5-teknik-denetim.md`; kod hataları kapandı, Cloudflare bot engeli açık (kullanıcı eylemi) |
+| 5b | Yapılandırılmış veri | schema | ▶ | 57 blok schema.org'a karşı geçerli; Rich Results Test yayın sonrası |
 | 6 | AEO + GEO | ai-seo | ☐ | |
 | 7 | Site dışı otorite | directory-submissions, public-relations, community-marketing, social | ☐ | |
 | 8 | Ölçüm | analytics | ☐ | |
@@ -40,6 +40,13 @@
 Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam dışı
 
 ## Mevcut Faz
+
+**Faz 5 (2026-12-11):** Çıkış kriteri: kritik teknik hatalar kapalı + her şablonda geçerli JSON-LD + doğrulama çıktısı kayıtlı.
+- ✅ Yerel: kırık bağlantı 0, H1/canonical/lang/OG tam, 9 meta açıklama kısaltıldı, liste sayfalarında H2 eklendi.
+- ✅ Şema: Product→Drug/DietarySupplement (fiyatsız Product Google'da hata verirdi), PetStore→LocalBusiness+VeterinaryCare, hekim onayında `reviewedBy`. schema.org doğrulaması: 0 sözlük hatası.
+- ⏸ **Engel:** Cloudflare yapay zeka bot engeli (PerplexityBot dahil 403) — kullanıcı panelden kapatacak. Rich Results Test ve PageSpeed yayın sonrası.
+
+**Önceki faz notları (Faz 4):**
 
 **Faz:** 4 — Sayfa üretimi
 **Çıkış kriteri:** İlk 15–25 sayfa 4a kontrol listesini geçiyor (doğrudan yanıt, 40–60 kelimelik pasaj, sorgu kalıbında H2, tablo/liste, isimli yazar, görünür güncelleme tarihi, kaynaklı istatistik).
@@ -81,9 +88,15 @@ Henüz ölçülmedi.
 - 2026-12-11 — Hekim adı yalnızca gerçekten gözden geçirilen yazılarda "Tıbbi gözden geçirme" olarak gösterilecek (REVIEWED kümesi); yapay zeka ile yazılmış içerik hekim imzasıyla yayınlanmayacak.
 - 2026-12-11 — Analitik, siteyi yayına almadan önce kurulacak — ilk günden veri olsun diye.
 - 2026-12-11 — Ana sayfa başlığı "Kıbrıs'ta Veteriner İlaçları" olarak kaldı; "Türkiye'de bulunmayan veteriner ilaçları" sorgusu hub sayfasında. İki sayfa aynı sorguda yarışmasın diye.
+- 2026-12-11 — Faz 4 hekim onayı kapanmadan Faz 5'e geçildi (kullanıcı kararı). Risk düşük: teknik denetim içerikten bağımsız.
+- 2026-12-11 — Ürün şeması Drug oldu: fiyat yayınlanmadığı için Product zengin sonucu zaten mümkün değildi; Drug, Search Console hatası üretmez ve etken madde/form bilgisini yapay zekaya taşır.
 - 2026-12-11 — Apoquel ve Glucantime katalogda yok; karşılaştırma yazılarında bu açıkça yazıldı, rakip ilacın avantajları da belirtildi (4b dürüstlük kuralı).
 
 ## Açık İşler
+
+- [ ] **Cloudflare:** AI Crawl Control'de PerplexityBot/ClaudeBot/GPTBot'a izin ver; managed robots.txt'i kapat (avrupailac + animare.vet) — Faz 5, kullanıcı
+- [ ] Yayın günü: Search Console kaydı + sitemap gönderimi; Rich Results Test + PageSpeed çıktısını `.agents/faz5-teknik-denetim.md`'ye ekle — Faz 5
+- [ ] 4 karşılaştırma yazısına ItemList şeması — Faz 6
 
 - [ ] Türkiye'den gelenler için "Kıbrıs'a gelmeden ayırtın / depodan temin" akışı sitede anlatılmalı — Faz 4
 - [ ] Blog yazılarına yazar olarak Dr. Gökay Yeşilovalı (Person şeması + animare.vet profil bağlantısı) ve "Son güncelleme" tarihi — Faz 4/6

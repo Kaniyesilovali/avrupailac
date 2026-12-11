@@ -32,7 +32,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -61,6 +62,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -117,22 +137,24 @@
    ]
   },
   {
-   "@type": "Product",
+   "@type": "Drug",
    "@id": "https://avrupailac.animare.vet/urun/cytopoint.html#product",
    "name": "Cytopoint 40 mg 2 × 1 ml (2 doz)",
    "description": "Köpeklerde alerjik ve atopik dermatite bağlı kaşıntıyı kontrol eden monoklonal antikor.",
+   "url": "https://avrupailac.animare.vet/urun/cytopoint.html",
    "image": "https://avrupailac.animare.vet/assets/img/urun/cytopoint-40-mg.jpg",
-   "category": "Dermatoloji ve Kulak",
-   "sku": "CYTOPOINT",
-   "brand": {
-    "@type": "Brand",
+   "isProprietary": true,
+   "activeIngredient": "Lokivetmab (40 mg/ml)",
+   "dosageForm": "Enjeksiyonluk çözelti",
+   "manufacturer": {
+    "@type": "Organization",
     "name": "Zoetis"
    },
    "additionalProperty": [
     {
      "@type": "PropertyValue",
-     "name": "Etken madde",
-     "value": "Lokivetmab (40 mg/ml)"
+     "name": "Kategori",
+     "value": "Dermatoloji ve Kulak"
     },
     {
      "@type": "PropertyValue",

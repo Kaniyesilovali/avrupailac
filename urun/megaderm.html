@@ -32,7 +32,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -61,6 +62,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -117,22 +137,23 @@
    ]
   },
   {
-   "@type": "Product",
+   "@type": "DietarySupplement",
    "@id": "https://avrupailac.animare.vet/urun/megaderm.html#product",
    "name": "Megaderm",
    "description": "Deri bariyerini ve tüy sağlığını destekleyen, omega-3 ve omega-6 içeren tamamlayıcı yem.",
+   "url": "https://avrupailac.animare.vet/urun/megaderm.html",
    "image": "https://avrupailac.animare.vet/assets/img/urun/megaderm.jpg",
-   "category": "Dermatoloji ve Kulak",
-   "sku": "MEGADERM",
-   "brand": {
-    "@type": "Brand",
+   "isProprietary": true,
+   "activeIngredient": "Omega-6 ve omega-3 yağ asitleri, E vitamini, B grubu vitaminleri, çinko",
+   "manufacturer": {
+    "@type": "Organization",
     "name": "Virbac"
    },
    "additionalProperty": [
     {
      "@type": "PropertyValue",
-     "name": "Etken madde",
-     "value": "Omega-6 ve omega-3 yağ asitleri, E vitamini, B grubu vitaminleri, çinko"
+     "name": "Kategori",
+     "value": "Dermatoloji ve Kulak"
     },
     {
      "@type": "PropertyValue",

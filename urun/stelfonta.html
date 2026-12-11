@@ -32,7 +32,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -61,6 +62,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -117,22 +137,24 @@
    ]
   },
   {
-   "@type": "Product",
+   "@type": "Drug",
    "@id": "https://avrupailac.animare.vet/urun/stelfonta.html#product",
    "name": "Stelfonta 1 mg/ml 1 flakon",
    "description": "Köpeklerde mast hücreli tümörlerin, tümör içine enjeksiyonla tedavisinde kullanılan ilaç.",
+   "url": "https://avrupailac.animare.vet/urun/stelfonta.html",
    "image": "https://avrupailac.animare.vet/assets/img/urun/stelfonta.jpg",
-   "category": "Onkoloji",
-   "sku": "STELFONTA",
-   "brand": {
-    "@type": "Brand",
+   "isProprietary": true,
+   "activeIngredient": "Tigilanol tiglat (1 mg/ml)",
+   "dosageForm": "Tümör içi enjeksiyonluk çözelti",
+   "manufacturer": {
+    "@type": "Organization",
     "name": "Virbac"
    },
    "additionalProperty": [
     {
      "@type": "PropertyValue",
-     "name": "Etken madde",
-     "value": "Tigilanol tiglat (1 mg/ml)"
+     "name": "Kategori",
+     "value": "Onkoloji"
     },
     {
      "@type": "PropertyValue",

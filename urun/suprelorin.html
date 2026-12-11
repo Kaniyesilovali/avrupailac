@@ -32,7 +32,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -61,6 +62,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -117,22 +137,24 @@
    ]
   },
   {
-   "@type": "Product",
+   "@type": "Drug",
    "@id": "https://avrupailac.animare.vet/urun/suprelorin.html#product",
    "name": "Suprelorin",
    "description": "Erkek köpeklerde 6 ay (4,7 mg) veya 12 ay (9,4 mg) süren geri dönüşümlü kısırlık sağlayan deslorelin implantı.",
+   "url": "https://avrupailac.animare.vet/urun/suprelorin.html",
    "image": "https://avrupailac.animare.vet/assets/img/urun/suprelorin-4-7-mg-2-implant.jpg",
-   "category": "Endokrin ve Üreme",
-   "sku": "SUPRELORIN",
-   "brand": {
-    "@type": "Brand",
+   "isProprietary": true,
+   "activeIngredient": "Deslorelin (4,7 veya 9,4 mg)",
+   "dosageForm": "Deri altı implant",
+   "manufacturer": {
+    "@type": "Organization",
     "name": "Virbac"
    },
    "additionalProperty": [
     {
      "@type": "PropertyValue",
-     "name": "Etken madde",
-     "value": "Deslorelin (4,7 veya 9,4 mg)"
+     "name": "Kategori",
+     "value": "Endokrin ve Üreme"
     },
     {
      "@type": "PropertyValue",

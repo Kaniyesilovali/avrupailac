@@ -32,7 +32,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -61,6 +62,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -117,22 +137,24 @@
    ]
   },
   {
-   "@type": "Product",
+   "@type": "Drug",
    "@id": "https://avrupailac.animare.vet/urun/vetoryl.html#product",
    "name": "Vetoryl",
    "description": "Köpeklerde Cushing sendromunun (hiperadrenokortisizm) tedavisinde kullanılan trilostan.",
+   "url": "https://avrupailac.animare.vet/urun/vetoryl.html",
    "image": "https://avrupailac.animare.vet/assets/img/urun/vetoryl.jpg",
-   "category": "Endokrin ve Üreme",
-   "sku": "VETORYL",
-   "brand": {
-    "@type": "Brand",
+   "isProprietary": true,
+   "activeIngredient": "Trilostan (10 veya 30 mg)",
+   "dosageForm": "Sert kapsül",
+   "manufacturer": {
+    "@type": "Organization",
     "name": "Dechra"
    },
    "additionalProperty": [
     {
      "@type": "PropertyValue",
-     "name": "Etken madde",
-     "value": "Trilostan (10 veya 30 mg)"
+     "name": "Kategori",
+     "value": "Endokrin ve Üreme"
     },
     {
      "@type": "PropertyValue",

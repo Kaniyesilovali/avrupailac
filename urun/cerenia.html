@@ -32,7 +32,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -61,6 +62,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -117,22 +137,24 @@
    ]
   },
   {
-   "@type": "Product",
+   "@type": "Drug",
    "@id": "https://avrupailac.animare.vet/urun/cerenia.html#product",
    "name": "Cerenia Enjeksiyonluk Çözelti 20 ml",
    "description": "Köpek ve kedilerde kusmanın önlenmesi ve tedavisinde kullanılan NK1 reseptör antagonisti.",
+   "url": "https://avrupailac.animare.vet/urun/cerenia.html",
    "image": "https://avrupailac.animare.vet/assets/img/urun/cerenia-20-ml.jpg",
-   "category": "Gastroenteroloji ve Karaciğer",
-   "sku": "CERENIA",
-   "brand": {
-    "@type": "Brand",
+   "isProprietary": true,
+   "activeIngredient": "Maropitant (10 mg/ml)",
+   "dosageForm": "Enjeksiyonluk çözelti",
+   "manufacturer": {
+    "@type": "Organization",
     "name": "Zoetis"
    },
    "additionalProperty": [
     {
      "@type": "PropertyValue",
-     "name": "Etken madde",
-     "value": "Maropitant (10 mg/ml)"
+     "name": "Kategori",
+     "value": "Gastroenteroloji ve Karaciğer"
     },
     {
      "@type": "PropertyValue",

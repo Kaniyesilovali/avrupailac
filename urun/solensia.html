@@ -32,7 +32,8 @@
   {
    "@type": [
     "Organization",
-    "PetStore"
+    "LocalBusiness",
+    "VeterinaryCare"
    ],
    "@id": "https://avrupailac.animare.vet/#org",
    "name": "Avrupa İlaç",
@@ -61,6 +62,25 @@
    "openingHours": [
     "Mo-Fr 09:30-18:30",
     "Sa 10:00-15:00"
+   ],
+   "parentOrganization": {
+    "@type": "VeterinaryCare",
+    "name": "Animare Veteriner Kliniği",
+    "url": "https://animare.vet/"
+   },
+   "areaServed": [
+    {
+     "@type": "Country",
+     "name": "Kuzey Kıbrıs"
+    },
+    {
+     "@type": "Country",
+     "name": "Türkiye"
+    }
+   ],
+   "knowsLanguage": [
+    "tr",
+    "en"
    ],
    "openingHoursSpecification": [
     {
@@ -117,22 +137,24 @@
    ]
   },
   {
-   "@type": "Product",
+   "@type": "Drug",
    "@id": "https://avrupailac.animare.vet/urun/solensia.html#product",
    "name": "Solensia 7 mg/ml 1 × 1 ml",
    "description": "Kedilerde osteoartrite bağlı ağrının giderilmesi için ayda bir uygulanan monoklonal antikor.",
+   "url": "https://avrupailac.animare.vet/urun/solensia.html",
    "image": "https://avrupailac.animare.vet/assets/img/urun/solensia-7-mg-ml.jpg",
-   "category": "Ağrı ve Osteoartrit",
-   "sku": "SOLENSIA",
-   "brand": {
-    "@type": "Brand",
+   "isProprietary": true,
+   "activeIngredient": "Frunevetmab (7 mg/ml)",
+   "dosageForm": "Enjeksiyonluk çözelti",
+   "manufacturer": {
+    "@type": "Organization",
     "name": "Zoetis"
    },
    "additionalProperty": [
     {
      "@type": "PropertyValue",
-     "name": "Etken madde",
-     "value": "Frunevetmab (7 mg/ml)"
+     "name": "Kategori",
+     "value": "Ağrı ve Osteoartrit"
     },
     {
      "@type": "PropertyValue",
