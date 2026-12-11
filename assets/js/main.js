@@ -106,4 +106,38 @@
 
   // Yıl
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  // Çerez izni (Consent Mode v2: varsayılan reddedildi, tercih localStorage'da)
+  var banner = document.querySelector("[data-consent]");
+  var choice = null;
+  try { choice = localStorage.getItem("ai_consent"); } catch (e) {}
+  if (banner && !choice) banner.hidden = false;
+  document.querySelectorAll("[data-consent-choice]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-consent-choice");
+      try { localStorage.setItem("ai_consent", v); } catch (e) {}
+      if (window.gtag) gtag("consent", "update", { analytics_storage: v });
+      if (banner) banner.hidden = true;
+    });
+  });
+
+  // Dönüşüm olayları: WhatsApp ve telefon tıklamaları (GTM'de "Özel Etkinlik" tetikleyicisiyle GA4'e gönderilir)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a") : null;
+    if (!a || !window.dataLayer) return;
+    var href = a.getAttribute("href") || "";
+    if (href.indexOf("wa.me") > -1) {
+      var box = a.closest("[data-order]");
+      var sel = box && box.querySelector("[data-variant]");
+      var qty = box && box.querySelector("[data-qty-input]");
+      window.dataLayer.push({
+        event: "whatsapp_click",
+        click_location: a.classList.contains("wa-float") ? "yuzen_buton" : (a.hasAttribute("data-wa-order") ? "urun_siparis" : "sayfa_ici"),
+        product_name: box ? (sel ? sel.value : box.getAttribute("data-product")) : undefined,
+        quantity: qty ? parseInt(qty.value, 10) : undefined
+      });
+    } else if (href.indexOf("tel:") === 0) {
+      window.dataLayer.push({ event: "phone_click" });
+    }
+  });
 })();

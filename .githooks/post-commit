@@ -1,0 +1,9 @@
+#!/bin/sh
+# Her commit'ten sonra dist/ (FileZilla yükleme klasörü) commit içeriğinden yeniden üretilir.
+# Commit'lenmemiş değişiklikler dist/'e girmez.
+ROOT=$(git rev-parse --show-toplevel)
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+git archive HEAD | tar -x -C "$TMP" || { echo "[dist] commit açılamadı" >&2; exit 0; }
+python3 "$ROOT/_kaynak/dist.py" "$TMP" || echo "[dist] UYARI: dist/ güncellenemedi" >&2
+exit 0

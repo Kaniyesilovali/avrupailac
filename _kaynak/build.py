@@ -1,14 +1,15 @@
 # -*- coding: utf-8 -*-
-"""Avrupa İlaç statik site üreticisi. Çıktı: /Users/mac14/avrupailac
+"""Avrupa İlaç statik site üreticisi. Çıktı: proje kök dizini
 Kullanım: npm run build  (sayfaları üretir + CSS derler)"""
 import json, os, re, html
 from urllib.parse import quote
 from blog_yazilari import POSTS
 from blog_ilac_rehberleri import ILAC_POSTS
 
-OUT = "/Users/mac14/avrupailac"
+OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # proje kökü
 SITE = "https://avrupailac.animare.vet"
 BRAND = "Avrupa İlaç"
+GTM_ID = "GTM-N29FR2BD"     # Google Tag Manager kapsayıcısı (GA4 etiketi GTM panelinden bağlanır)
 WA = "905338449192"          # WhatsApp numarası (ülke kodu ile, + ve boşluk olmadan)
 PHONE = "+90 533 844 91 92"
 EMAIL = "info@animare.vet"
@@ -440,6 +441,14 @@ def page(path, title, desc, body, schema=None, og_type="website", active="", ima
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){{dataLayer.push(arguments);}}
+var _c; try {{ _c = localStorage.getItem("ai_consent"); }} catch (e) {{}}
+gtag("consent", "default", {{ad_storage: "denied", ad_user_data: "denied", ad_personalization: "denied",
+  analytics_storage: _c === "granted" ? "granted" : "denied", wait_for_update: 500}});
+(function(w,d,s,l,i){{w[l]=w[l]||[];w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');
+</script>
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
@@ -467,6 +476,7 @@ def page(path, title, desc, body, schema=None, og_type="website", active="", ima
 </script>
 </head>
 <body class="bg-cream font-sans text-ink-900 antialiased">
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 <a href="#icerik" class="skip-link">İçeriğe geç</a>
 
 <div class="bg-forest-900 text-mint-100 text-xs sm:text-sm">
@@ -533,6 +543,11 @@ def page(path, title, desc, body, schema=None, og_type="website", active="", ima
 </footer>
 
 <a href="{wa_link('Merhaba, sipariş vermek istiyorum.')}" data-wa data-msg="Merhaba, sipariş vermek istiyorum." target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp ile yazın">{icon("wa", "w-7 h-7")}<span class="wa-float-label">Sipariş ver</span></a>
+
+<div class="consent" data-consent hidden role="dialog" aria-label="Çerez tercihi">
+  <p>Siteyi nasıl kullandığınızı anlamak için analitik çerezler kullanıyoruz. Reklam çerezi kullanmıyoruz.</p>
+  <div class="consent-actions"><button type="button" class="btn-ghost" data-consent-choice="denied">Reddet</button><button type="button" class="btn-wa" data-consent-choice="granted">Kabul et</button></div>
+</div>
 
 <script>window.WA_NUMBER = "{WA}";</script>
 <script src="{r}assets/js/main.js" defer></script>
@@ -1374,7 +1389,13 @@ body { font-feature-settings: "ss01"; }
 @keyframes wa-pulse { 0% { transform: scale(1); opacity: .55; } 80%, 100% { transform: scale(1.35); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
 
-@media print { header, footer, .wa-float, .cta-band { display: none !important; } }
+/* Çerez izni bandı */
+.consent { position: fixed; left: 1rem; bottom: 1rem; z-index: 60; max-width: 24rem; background: #fff; border: 1px solid #c3d9ff; border-radius: 1rem; padding: 1rem 1.1rem; box-shadow: 0 16px 40px -20px rgba(26,35,50,.45); font-size: .875rem; color: #1a2332; }
+.consent[hidden] { display: none; }
+.consent-actions { margin-top: .75rem; display: flex; gap: .5rem; justify-content: flex-end; }
+@media (max-width: 640px) { .consent { left: .75rem; right: .75rem; bottom: 5.5rem; max-width: none; } }
+
+@media print { header, footer, .wa-float, .consent, .cta-band { display: none !important; } }
 """
 
 JS = r"""/* Avrupa İlaç – menü, WhatsApp sipariş bağlantıları, filtre */
@@ -1485,6 +1506,40 @@ JS = r"""/* Avrupa İlaç – menü, WhatsApp sipariş bağlantıları, filtre *
 
   // Yıl
   document.querySelectorAll("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
+
+  // Çerez izni (Consent Mode v2: varsayılan reddedildi, tercih localStorage'da)
+  var banner = document.querySelector("[data-consent]");
+  var choice = null;
+  try { choice = localStorage.getItem("ai_consent"); } catch (e) {}
+  if (banner && !choice) banner.hidden = false;
+  document.querySelectorAll("[data-consent-choice]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var v = b.getAttribute("data-consent-choice");
+      try { localStorage.setItem("ai_consent", v); } catch (e) {}
+      if (window.gtag) gtag("consent", "update", { analytics_storage: v });
+      if (banner) banner.hidden = true;
+    });
+  });
+
+  // Dönüşüm olayları: WhatsApp ve telefon tıklamaları (GTM'de "Özel Etkinlik" tetikleyicisiyle GA4'e gönderilir)
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a") : null;
+    if (!a || !window.dataLayer) return;
+    var href = a.getAttribute("href") || "";
+    if (href.indexOf("wa.me") > -1) {
+      var box = a.closest("[data-order]");
+      var sel = box && box.querySelector("[data-variant]");
+      var qty = box && box.querySelector("[data-qty-input]");
+      window.dataLayer.push({
+        event: "whatsapp_click",
+        click_location: a.classList.contains("wa-float") ? "yuzen_buton" : (a.hasAttribute("data-wa-order") ? "urun_siparis" : "sayfa_ici"),
+        product_name: box ? (sel ? sel.value : box.getAttribute("data-product")) : undefined,
+        quantity: qty ? parseInt(qty.value, 10) : undefined
+      });
+    } else if (href.indexOf("tel:") === 0) {
+      window.dataLayer.push({ event: "phone_click" });
+    }
+  });
 })();
 """
 
@@ -1592,6 +1647,8 @@ def build_404():
     # 404 indekslenmesin
     f = os.path.join(OUT, "404.html")
     s = open(f, encoding="utf-8").read().replace('content="index, follow, max-image-preview:large, max-snippet:-1"', 'content="noindex, follow"')
+    # 404 her klasörden sunulabilir (ör. /blog/yok.html); göreli linkler kökten çözülsün
+    s = s.replace("<head>", '<head>\n<base href="/">', 1)
     open(f, "w", encoding="utf-8").write(s)
 
 

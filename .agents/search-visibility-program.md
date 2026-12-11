@@ -33,7 +33,7 @@
 | 5b | Yapılandırılmış veri | schema | ▶ | 57 blok schema.org'a karşı geçerli; Rich Results Test yayın sonrası |
 | 6 | AEO + GEO | ai-seo | ☐ | |
 | 7 | Site dışı otorite | directory-submissions, public-relations, community-marketing, social | ☐ | |
-| 8 | Ölçüm | analytics | ☐ | |
+| 8 | Ölçüm | analytics | ▶ | GTM-N29FR2BD 57 sayfada; Consent Mode v2 (varsayılan reddedildi) + çerez bandı; `whatsapp_click`, `phone_click` dataLayer olayları. GTM'de GA4 etiketleri kullanıcıda |
 | 9 | Dönüşüm | cro, popups, signup, emails, ab-testing | ☐ | |
 | 10 | Döngüler | marketing-loops | ☐ | |
 
@@ -90,10 +90,15 @@ Henüz ölçülmedi.
 - 2026-12-11 — Ana sayfa başlığı "Kıbrıs'ta Veteriner İlaçları" olarak kaldı; "Türkiye'de bulunmayan veteriner ilaçları" sorgusu hub sayfasında. İki sayfa aynı sorguda yarışmasın diye.
 - 2026-12-11 — Faz 4 hekim onayı kapanmadan Faz 5'e geçildi (kullanıcı kararı). Risk düşük: teknik denetim içerikten bağımsız.
 - 2026-12-11 — Hekim onayı 32 yazının tamamı için kullanıcı aracılığıyla geldi; onay belgede işaretlenmedi, kullanıcı beyanı esas alındı. REVIEWED açık liste (32 slug); yeni yazı onaylanana kadar listeye eklenmez.
+- 2026-12-11 — Analitik GA4 yerine GTM kapsayıcısıyla kuruldu (kullanıcı GTM kimliği verdi). Consent Mode v2 varsayılan reddedildi + çerez bandı: Türkiye'den gelen ziyaretçiler için KVKK güvenli varsayılan.
 - 2026-12-11 — Ürün şeması Drug oldu: fiyat yayınlanmadığı için Product zengin sonucu zaten mümkün değildi; Drug, Search Console hatası üretmez ve etken madde/form bilgisini yapay zekaya taşır.
 - 2026-12-11 — Apoquel ve Glucantime katalogda yok; karşılaştırma yazılarında bu açıkça yazıldı, rakip ilacın avantajları da belirtildi (4b dürüstlük kuralı).
 
 ## Açık İşler
+
+- [ ] GTM panelinde: GA4 Google etiketi + `whatsapp_click`/`phone_click` olay etiketleri; GA4'te `whatsapp_click` anahtar etkinlik — Faz 8, kullanıcı
+- [ ] Gizlilik / çerez aydınlatma metni (KVKK) — çerez bandı şu an bağlantısız; metin kullanıcıdan/hukukçudan — Faz 8
+- [ ] Tarayıcıda izin bandı ve olay testi yapılamadı (otomatik izin reddi); yayın sonrası GTM Önizleme ile doğrulanacak — Faz 8
 
 - [ ] **Cloudflare:** AI Crawl Control'de PerplexityBot/ClaudeBot/GPTBot'a izin ver; managed robots.txt'i kapat (avrupailac + animare.vet) — Faz 5, kullanıcı
 - [ ] Yayın günü: Search Console kaydı + sitemap gönderimi; Rich Results Test + PageSpeed çıktısını `.agents/faz5-teknik-denetim.md`'ye ekle — Faz 5
