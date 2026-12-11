@@ -45,7 +45,8 @@ Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam d
 **Çıkış kriteri:** İlk 15–25 sayfa 4a kontrol listesini geçiyor (doğrudan yanıt, 40–60 kelimelik pasaj, sorgu kalıbında H2, tablo/liste, isimli yazar, görünür güncelleme tarihi, kaynaklı istatistik).
 **Engel:** "İsimli yazar" maddesi hekimin içerikleri gerçekten gözden geçirmesine bağlı (`REVIEWED` kümesi build.py'de boş).
 **Yapılan (2026-12-11, commit edilmedi):** 24→17 ürün sayfası + varyant seçici; hub sayfası; menü (Ürünler · Türkiye'den Sipariş · Rehberler · SSS · Hakkımızda · İletişim); ürün ve ilaç rehberlerine "Türkiye'de var mı, nereden bulunur?" bölümü + SSS; SSS'ye "Türkiye'den Gelenler"; yazılarda "Son güncelleme"; leishmania slug'ı değişti. Kırık bağlantı yok.
-**Sonraki adım:** 6 sağlık rehberini genişlet (önce leishmania) + 17 nedir yazısına kaynak/istatistik; sonra 9 yeni yazı (4b karşılaştırmalar dahil); ana sayfa metni.
+**Tamamlanan yazılar:** leishmania rehberi (1.200 kelime, 2 tablo, 8 kaynak; hekim onayı bekliyor).
+**Sonraki adım:** kalan 5 sağlık rehberini genişlet + 17 nedir yazısına kaynak/istatistik; sonra 9 yeni yazı (4b karşılaştırmalar dahil); ana sayfa metni.
 
 ## Taşınanlar
 

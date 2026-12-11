@@ -82,6 +82,9 @@ body { font-feature-settings: "ss01"; }
 
 /* Blog / içerik tipografisi */
 .prose-site { color: #3f4a5c; line-height: 1.8; font-size: 1.05rem; }
+.prose-site table { width: 100%; margin: 1.5rem 0; border-collapse: separate; border-spacing: 0; font-size: .925rem; border: 1px solid #c3d9ff; border-radius: 1rem; overflow: hidden; background: #fff; }
+.prose-site thead th { background: #dfeaff; color: #1a2332; font-weight: 600; text-align: left; padding: .7rem .9rem; }
+.prose-site tbody td { padding: .7rem .9rem; border-top: 1px solid #dfeaff; vertical-align: top; line-height: 1.5; }
 .prose-site h1 { color: #1a2332; }
 .prose-site h2 { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; color: #1a2332; margin: 2.4rem 0 .8rem; letter-spacing: -0.01em; scroll-margin-top: 6rem; }
 .prose-site h3 { font-weight: 700; color: #1a2332; margin: 1.6rem 0 .5rem; }

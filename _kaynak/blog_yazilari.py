@@ -131,42 +131,88 @@ POSTS = [
     ),
     dict(
         slug="kopeklerde-leishmaniasis",
-        title="Kıbrıs'ta Köpeklerde Leishmaniasis (Kala-azar): Belirtiler, Tedavi ve Korunma",
-        seo_title="Kıbrıs'ta Köpeklerde Leishmaniasis (Kala-azar)",
-        desc="Leishmaniasis Kıbrıs dahil Akdeniz bölgesinde köpekler için ciddi bir hastalıktır. Kum sineğiyle bulaşma, belirtiler, tanı, tedavi ve korunma yolları.",
-        date="2026-12-10", cat="Antiparaziter",
-        summary="Leishmaniasis, kum sinekleriyle bulaşan Leishmania parazitinin neden olduğu, Kıbrıs dahil Akdeniz havzasında yaygın bir köpek hastalığıdır. Tüy dökülmesi, kepeklenme, tırnak uzaması, kilo kaybı ve böbrek sorunları başlıca belirtilerdir. Tedavi uzun soluklu ve ömür boyu takip gerektirir; en etkili yaklaşım kum sineği ısırıklarını önlemektir.",
+        title="Köpeklerde Leishmaniasis (Kala-azar): Belirtiler, Tedavi ve İlaçlar",
+        seo_title="Köpeklerde Leishmaniasis: Belirtiler ve Tedavi",
+        desc="Köpeklerde leishmaniasis nasıl bulaşır, belirtileri nelerdir, nasıl tedavi edilir? Türkiye ve Kıbrıs'taki yaygınlık verileri, tedavide kullanılan ilaçlar ve korunma.",
+        date="2026-12-10", updated="2026-12-11", cat="Antiparaziter",
+        summary="Leishmaniasis, tatarcık (kum sineği) ısırığıyla bulaşan Leishmania infantum parazitinin neden olduğu, Türkiye ve Kıbrıs dahil Akdeniz havzasında yaygın bir köpek hastalığıdır. Tüy dökülmesi, deri yaraları, tırnak uzaması, kilo kaybı ve böbrek sorunları başlıca belirtilerdir. Tedavi edilen köpeklerin çoğu klinik olarak iyileşir; ancak parazit genellikle vücuttan tamamen temizlenmez ve ömür boyu takip gerekir.",
         sections=[
-            ("Leishmaniasis nasıl bulaşır?",
-             "<p>Hastalığa Leishmania infantum adlı tek hücreli bir parazit neden olur ve köpeğe enfekte <strong>kum sineklerinin</strong> (Phlebotomus) ısırığıyla bulaşır. Kum sinekleri sivrisinekten küçüktür, sessiz uçar ve en çok alacakaranlıkta ve gece aktiftir. Sıcak iklimi nedeniyle Kıbrıs'ta kum sinekleri yılın büyük bölümünde, özellikle ilkbahardan sonbahara kadar aktiftir.</p>"
-             "<p>Leishmaniasis zoonotik bir hastalıktır, yani insanlarda da görülebilir; ancak insana bulaş da kum sineği aracılığıyla olur, köpekle normal temas yoluyla değil.</p>"),
-            ("Belirtiler",
-             "<p>Enfekte köpeklerin bir kısmında uzun süre hiçbir belirti görülmeyebilir. Hastalık geliştiğinde sık görülen bulgular şunlardır:</p>"
+            ("Leishmaniasis nedir, nasıl bulaşır?",
+             "<p>Leishmaniasis, Leishmania infantum adlı tek hücreli bir parazitin neden olduğu, köpeklerde deriyi, böbrekleri ve iç organları etkileyen kronik bir hastalıktır. Köpeğe enfekte <strong>tatarcık</strong> (kum sineği, Phlebotomus) ısırığıyla bulaşır. Sivrisinekle bulaşmaz.</p>"
+             "<p>Tatarcıklar sivrisinekten küçüktür, sessiz uçar ve en çok alacakaranlıkta ve gece aktiftir. Sıcak iklim nedeniyle Türkiye'nin Ege ve Akdeniz kıyılarında ve Kıbrıs'ta ilkbahardan sonbahara kadar etkindirler.</p>"
+             "<p>Hastalık zoonotiktir, yani insanlarda da görülebilir. Ancak insana da tatarcık ısırığıyla bulaşır; köpekle normal temas bulaş yolu değildir.</p>"),
+            ("Türkiye ve Kıbrıs'ta ne kadar yaygın?",
+             "<p>Leishmaniasis Türkiye'de ve Kıbrıs'ta endemiktir; görülme sıklığı bölgeye göre büyük farklılık gösterir. Türkiye'de yapılan çalışmalarda köpeklerde antikor pozitifliği %2,5 ile %46 arasında değişir ve ortalama yaklaşık %15,8 olarak bildirilmiştir. Kuzey Kıbrıs'ta 2016'da test edilen 281 köpeğin %3,55'i pozitif bulunmuştur.</p>"
+             "<table><thead><tr><th>Bölge</th><th>Bulgu</th><th>Kaynak</th></tr></thead><tbody>"
+             "<tr><td>Türkiye geneli</td><td>Çalışmalara göre %2,5–46; ortalama ~%15,8</td><td>Özbel ve ark., Türkiye Parazitoloji Dergisi'nde aktarıldığı şekliyle</td></tr>"
+             "<tr><td>Muğla</td><td>131 köpeğin 49'u (%37,4) seropozitif</td><td>Türkiye Parazitoloji Dergisi, 2020</td></tr>"
+             "<tr><td>İstanbul</td><td>94 sahipli köpeğin %1,06'sı seropozitif</td><td>Cumhuriyet Üniv. Sağlık Bilimleri Enst. Dergisi</td></tr>"
+             "<tr><td>Kuzey Kıbrıs</td><td>281 köpeğin 10'u (%3,55) seropozitif; bunların 4'ünde belirti var</td><td>Türkiye Parazitoloji Dergisi, 2016</td></tr>"
+             "<tr><td>Kuzey Kıbrıs (çalışmalar arası)</td><td>%1,9–13,2</td><td>Kıbrıs protozoon hastalıkları derlemesi, 2020</td></tr>"
+             "</tbody></table>"
+             "<p>Bu oranlar farklı yıllarda, farklı testlerle ve farklı köpek gruplarında ölçüldüğü için birebir karşılaştırılamaz. Ortak sonuç şudur: Ege, Akdeniz ve Kıbrıs'ta yaşayan köpekler risk altındadır ve düzenli tarama önemlidir.</p>"),
+            ("Leishmaniasis belirtileri nelerdir?",
+             "<p>Enfekte köpeklerin bir kısmı aylarca, hatta yıllarca belirti göstermez. Kuzey Kıbrıs çalışmasında da pozitif köpeklerin yarısından azında belirti vardı. Hastalık geliştiğinde en sık görülen bulgular şunlardır:</p>"
              "<ul><li>Göz çevresinde “gözlük” şeklinde tüy dökülmesi, kulak uçlarında ve burunda yaralar</li>"
              "<li>Kuru, kepekli deri</li>"
              "<li>Tırnakların anormal uzaması</li>"
              "<li>İştah olduğu hâlde kilo kaybı, kas erimesi, halsizlik</li>"
              "<li>Lenf düğümlerinde büyüme</li>"
              "<li>Burun kanaması, göz iltihabı</li>"
-             "<li>İleri dönemde böbrek yetmezliği (çok su içme, çok idrara çıkma)</li></ul>"),
-            ("Tanı",
-             "<p>Veteriner hekim, kan testleriyle (serolojik testler) Leishmania antikorlarını ve gerekirse PCR ile parazitin kendisini araştırır. Hastalığın evresini belirlemek ve tedaviyi planlamak için kan sayımı, biyokimya ve idrar testleri (özellikle böbrek değerleri ve idrarda protein) yapılır.</p>"),
-            ("Tedavi",
-             "<p>Tedavi, hastalığın evresine göre veteriner hekim tarafından planlanır. Kullanılan ilaçlardan biri, ağızdan yemekle birlikte verilen miltefosin içeren <a href=\"../urun/milteforan.html\">Milteforan</a>dır. Genellikle uzun süreli kullanılan ve parazitin çoğalmasını baskılayan başka bir ilaçla birlikte uygulanır.</p>"
-             "<p>Tedavi köpeklerin çoğunda belirtileri belirgin şekilde düzeltir; ancak parazit vücuttan her zaman tamamen temizlenmez ve hastalık tekrarlayabilir. Bu yüzden tedavi sonrası düzenli kontroller ömür boyu sürdürülmelidir.</p>"),
-            ("Korunma",
-             "<ul><li><strong>Kum sineği kovucular:</strong> Veteriner hekiminizin önereceği kovucu tasma veya damla (spot-on) ürünleri, özellikle kum sineği sezonunda aksatmadan kullanın.</li>"
+             "<li>İleri dönemde böbrek yetmezliği: çok su içme, çok idrara çıkma</li></ul>"
+             "<p>Bu belirtilerin birçoğu başka hastalıklarda da görülür. Tanıyı yalnızca veteriner hekim koyabilir.</p>"),
+            ("Leishmaniasis nasıl teşhis edilir?",
+             "<p>Veteriner hekim kan testleriyle Leishmania antikorlarını (serolojik test) ve gerekirse PCR ile parazitin kendisini araştırır. Tanı konduktan sonra kan sayımı, biyokimya ve idrar testleriyle, özellikle böbrek değerleri ve idrarda protein kaybı ölçülerek hastalığın evresi belirlenir.</p>"
+             "<p>Uluslararası LeishVet grubu hastalığı dört evrede sınıflandırır. Evre, tedavinin seçimini ve köpeğin uzun vadeli durumunu (prognoz) belirleyen en önemli bilgidir:</p>"
+             "<table><thead><tr><th>Evre</th><th>Genel tablo</th><th>Prognoz</th></tr></thead><tbody>"
+             "<tr><td>I — Hafif</td><td>Lenf düğümü büyümesi veya hafif deri bulguları; böbrek değerleri normal</td><td>İyi</td></tr>"
+             "<tr><td>II — Orta</td><td>Yaygın deri bulguları, kilo kaybı, kan değerlerinde hafif bozukluk</td><td>İyi–orta</td></tr>"
+             "<tr><td>III — Ağır</td><td>II. evre bulgularına ek olarak böbrek veya göz tutulumu</td><td>Orta–kötü</td></tr>"
+             "<tr><td>IV — Çok ağır</td><td>İleri böbrek yetmezliği, ağır protein kaybı</td><td>Kötü</td></tr>"
+             "</tbody></table>"),
+            ("Leishmaniasis tedavisi nasıl yapılır?",
+             "<p>Leishmaniasis tedavisi, parazitin çoğalmasını baskılayan iki ilacın birlikte kullanılmasına dayanır ve hastalığın evresine göre veteriner hekim tarafından planlanır. Güncel uluslararası kılavuzlar, ilk seçenek olarak meglumin antimonyat veya miltefosinin allopurinol ile birlikte kullanılmasını önerir.</p>"
+             "<table><thead><tr><th>İlaç</th><th>Nasıl verilir</th><th>Tedavideki yeri</th></tr></thead><tbody>"
+             "<tr><td>Meglumin antimonyat</td><td>Enjeksiyon</td><td>Allopurinol ile birlikte ilk seçenek</td></tr>"
+             "<tr><td>Miltefosin (<a href=\"../urun/milteforan.html\">Milteforan</a>)</td><td>Ağızdan, yemekle</td><td>Allopurinol ile birlikte ilk seçenek; tek başına önerilmez</td></tr>"
+             "<tr><td>Allopurinol</td><td>Ağızdan, uzun süreli</td><td>Parazit çoğalmasını baskılar; aylarca sürdürülür</td></tr>"
+             "</tbody></table>"
+             "<p>Dünya Veteriner Dermatoloji Birliği'nin (WAVD) 2025 uzlaşı raporu, miltefosin–allopurinol ve meglumin antimonyat–allopurinol kombinasyonlarını birinci basamak tedavi olarak değerlendirir ve miltefosinin tek başına kullanılmamasını önerir. Hangi kombinasyonun seçileceği; köpeğin evresine, böbrek durumuna ve ilaca erişime göre hekim tarafından belirlenir.</p>"
+             "<p>Tedavi sırasında kusma ve ishal gibi sindirim sistemi yan etkileri görülebilir; allopurinol uzun kullanımda idrar yolunda kristal ve taş oluşumuna yol açabilir. Bu nedenle tedavi boyunca düzenli kan ve idrar kontrolü yapılır. İlaçların ayrıntıları için <a href=\"milteforan-nedir.html\">Milteforan nedir?</a> rehberimize bakabilirsiniz.</p>"),
+            ("Leishmania ilacı nereden bulunur?",
+             "<p>Miltefosin içeren Milteforan, Türkiye'de bulmakta zorlanılan veteriner ilaçlarından biridir. Avrupa İlaç'ta Milteforan'ın 60 ml ve 90 ml ambalajları için stok ve fiyatı WhatsApp'tan sorabilir, Kıbrıs'a gelmeden ayırtabilir ve Gönyeli / Lefkoşa'daki Animare Veteriner Kliniği'nden teslim alabilirsiniz.</p>"
+             "<p>Kaç şişe gerektiği köpeğin kilosuna ve hekimin planladığı tedaviye göre değişir. Tedavinin tamamı için gereken miktarı tek seferde ayırabiliriz. Ayrıntılar için <a href=\"../urun/milteforan.html\">Milteforan ürün sayfasına</a> ve <a href=\"../turkiyede-bulunmayan-veteriner-ilaclari.html\">Türkiye'de bulunmayan veteriner ilaçları</a> sayfasına bakabilirsiniz.</p>"),
+            ("Leishmaniasis tamamen iyileşir mi?",
+             "<p>Tedavi edilen köpeklerin çoğu klinik olarak iyileşir: deri bulguları geriler, kilo ve enerji geri gelir. Ancak LeishVet kılavuzuna göre parazit genellikle vücuttan tamamen temizlenmez ve hastalık yıllar sonra tekrarlayabilir. Bu yüzden tedavi sonrası düzenli kontroller ömür boyu sürdürülür.</p>"
+             "<p>Uzun vadeli durumu en çok böbrekler belirler. Erken evrede tanı konan ve böbrekleri sağlam olan köpekler genellikle uzun ve iyi bir yaşam sürer.</p>"),
+            ("Köpeğim uyutulmak zorunda mı?",
+             "<p>Hayır, leishmaniasis tanısı tek başına uyutma gerekçesi değildir. Erken ve orta evrede tanı konan köpeklerin büyük kısmı tedaviye iyi yanıt verir. Uyutma kararı yalnızca ileri böbrek yetmezliği gibi tedaviye yanıt vermeyen çok ağır durumlarda, hekim ve sahip tarafından birlikte değerlendirilir.</p>"),
+            ("Leishmaniasis'ten nasıl korunulur?",
+             "<p>En etkili korunma, tatarcık ısırığını önlemektir. Önlemler birlikte uygulandığında en iyi sonucu verir:</p>"
+             "<ol><li><strong>Kovucu ürünler:</strong> Veteriner hekiminizin önereceği tatarcık kovucu tasma veya damla (spot-on) ürünleri, sezon boyunca aksatmadan kullanın.</li>"
              "<li><strong>Akşam saatleri:</strong> Gün batımından gün doğumuna kadar köpeğinizi mümkünse içeride tutun.</li>"
              "<li><strong>Ortam:</strong> Köpeğin yattığı alanda ince gözlü sineklik kullanın.</li>"
-             "<li><strong>Düzenli test:</strong> Risk bölgesinde yaşayan köpeklerde yıllık tarama testi erken tanı sağlar.</li>"
-             "<li><strong>Aşı:</strong> Uygun köpeklerde leishmaniasis aşısı korunmaya ek destek sağlayabilir; kovucuların yerine geçmez.</li></ul>"),
+             "<li><strong>Aşı:</strong> Uygun köpeklerde leishmaniasis aşısı korunmaya ek destek sağlar; kovucuların yerine geçmez.</li>"
+             "<li><strong>Yıllık test:</strong> Ege, Akdeniz ve Kıbrıs'ta yaşayan köpeklerde yılda bir tarama testi, tercihen sezon bittikten sonra, erken tanı sağlar.</li></ol><p>Korunma ve aşı hakkında ayrıntılı bilgi için Animare Veteriner Kliniği'nin <a href=\"https://animare.vet/tr/blog/kopeklerde-leishmaniasis/\" rel=\"noopener\">köpeklerde leishmaniasis rehberine</a> bakabilirsiniz.</p>"),
         ],
         faqs=[
-            ("Leishmaniasis köpekten insana geçer mi?", "Doğrudan temasla değil. Hem köpeğe hem insana bulaşma enfekte kum sineğinin ısırığıyla olur. Köpeğinizi kum sineklerinden korumak aileniz için de koruyucudur."),
-            ("Leishmaniasis tamamen iyileşir mi?", "Tedaviyle köpeklerin çoğunda belirtiler düzelir ve iyi bir yaşam kalitesi sağlanır; ancak parazit her zaman tamamen yok edilemez. Bu nedenle ömür boyu düzenli kontrol gerekir."),
-            ("Kıbrıs'ta köpeğimi ne zaman test ettirmeliyim?", "Risk bölgesinde yaşayan köpeklerde yılda bir kez, tercihen kum sineği sezonu bittikten sonra tarama testi önerilir. Test planını veteriner hekiminizle belirleyin."),
+            ("Leishmaniasis köpekten insana geçer mi?", "Doğrudan temasla geçmez. Hem köpeğe hem insana bulaş enfekte tatarcığın ısırığıyla olur. Köpeğinizi tatarcıklardan korumak aileniz için de koruyucudur."),
+            ("Leishmaniasis sivrisinekle mi bulaşır?", "Hayır. Leishmaniasis tatarcık (kum sineği, Phlebotomus) ısırığıyla bulaşır. Tatarcıklar sivrisinekten daha küçüktür ve en çok alacakaranlıkta aktiftir. Sivrisinekle bulaşan köpek hastalığı ise kalp kurdudur."),
+            ("Leishmaniasis tamamen iyileşir mi?", "Tedaviyle köpeklerin çoğunda belirtiler düzelir; ancak parazit genellikle tamamen yok edilemez ve hastalık tekrarlayabilir. Bu nedenle ömür boyu düzenli kontrol gerekir."),
+            ("Milteforan tek başına kullanılır mı?", "Güncel kılavuzlar miltefosinin allopurinol ile birlikte kullanılmasını, tek başına kullanılmamasını önerir. Tedavi planını ve dozu veteriner hekiminiz belirler."),
+            ("Köpeğimi ne zaman test ettirmeliyim?", "Ege, Akdeniz veya Kıbrıs'ta yaşayan köpeklerde yılda bir kez, tercihen tatarcık sezonu bittikten sonra tarama testi önerilir. Belirti görürseniz beklemeden hekiminize başvurun."),
         ],
-        products=["milteforan", "milteforan"],
+        sources=[
+            ("LeishVet guidelines for the practical management of canine leishmaniosis (Parasites & Vectors, 2011)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC3125381/"),
+            ("LeishVet — Directions for the diagnosis, clinical staging, treatment and prevention of canine leishmaniosis", "https://www.leishvet.org/canine-leishmaniosis-directions/"),
+            ("WAVD Consensus Statement: Treatment and Prevention of Canine Leishmaniosis (2025)", "https://pmc.ncbi.nlm.nih.gov/articles/PMC12590123/"),
+            ("Seroprevalence of Canine Leishmaniasis in Northern Cyprus (Türkiye Parazitoloji Dergisi, 2016)", "https://turkiyeparazitolderg.org/article/10.5152/tpd.2016.4807.pdf"),
+            ("The Current Status of Protozoan Parasitic Diseases in Cyprus (Environmental Sciences Proceedings, 2020)", "https://doi.org/10.3390/environsciproc2020002061"),
+            ("Muğla Yöresinde Köpek Visseral Leishmaniasis'in Moleküler ve Serolojik Prevalansı (Türkiye Parazitoloji Dergisi)", "https://turkiyeparazitolderg.org/tr/makaleler/mugla-yoresinde-kopek-visseral-leishmaniasisin-molekuler-ve-serolojik-prevalansi/doi/tpd.galenos.2020.7010"),
+            ("Kanin Leishmaniasis Şüphesi Olan Olguların Değerlendirilmesi: Beş Yıllık Retrospektif Çalışma (Türkiye Parazitoloji Dergisi)", "https://turkiyeparazitolderg.org/tr/makaleler/kanin-leishmaniasis-suphesi-olan-olgularin-degerlendirilmesi-bes-yillik-retrospektif-calisma-2016-2021/tpd.galenos.2021.70299"),
+            ("İstanbul İlinde Sahipli Köpeklerde Leishmania Hastalığının Seroprevalansı (CÜSBED)", "http://cusbed.cumhuriyet.edu.tr/en/pub/article/1288702"),
+        ],
+        products=["milteforan"],
     ),
     dict(
         slug="kopeklerde-kalp-kurdu",

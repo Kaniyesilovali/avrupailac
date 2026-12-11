@@ -919,7 +919,7 @@ def build_blog_index():
                    "inLanguage": "tr-TR", "publisher": {"@id": SITE + "/#org"},
                    "blogPost": [{"@type": "BlogPosting", "headline": x["title"], "url": f"{SITE}/blog/{x['slug']}.html", "datePublished": x["date"]} for x in POSTS]}
     body = f"""
-{crumbs([("Ana Sayfa", "index.html"), ("Blog", "blog.html")], r)}
+{crumbs([("Ana Sayfa", "index.html"), ("Rehberler", "blog.html")], r)}
 <section class="mx-auto max-w-6xl px-4 pt-6">
   <h1 class="font-display text-4xl sm:text-5xl text-forest-900">Köpek ve Kedi Sağlığı Rehberleri</h1>
   <p class="mt-4 text-lg text-ink-700 max-w-2xl">Köpek ve kedilerde sık görülen sağlık sorunları, belirtiler, tedavi seçenekleri ve ilaçların doğru saklanması üzerine anlaşılır rehberler.</p>
@@ -930,7 +930,7 @@ def build_blog_index():
 """
     page("blog.html", f"Blog – Köpek ve Kedi Sağlığı Rehberleri | {BRAND}",
          "Köpek ve kedi sağlığı rehberleri ve katalogdaki her veteriner ilacı için ayrıntılı bilgi: ne işe yarar, nasıl etki eder, nelere dikkat edilir.",
-         body, [breadcrumb([("Ana Sayfa", ""), ("Blog", "blog.html")]), blog_schema], active="blog.html")
+         body, [breadcrumb([("Ana Sayfa", ""), ("Rehberler", "blog.html")]), blog_schema], active="blog.html")
 
 
 def build_post(post):
@@ -947,6 +947,9 @@ def build_post(post):
             f'<p>{availability_answer(main)}</p><p>Ürün bilgileri ve sipariş için <a href="{r}urun/{main["slug"]}.html">{main["name"]} ürün sayfasına</a>, '
             f'Türkiye\'de bulmakta zorlanılan diğer ilaçlar için <a href="{r}{HUB}">Türkiye\'de bulunmayan veteriner ilaçları</a> sayfasına bakabilirsiniz.</p>'))
     toc = "".join(f'<li><a href="#{anchor(h)}" class="hover:text-forest-700">{h}</a></li>' for h, _ in post["sections"])
+    sources_html = ("" if not post.get("sources") else
+        '<h2 id="kaynaklar">Kaynaklar</h2><ol class="text-sm">' +
+        "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in post["sources"]) + "</ol>")
     sections = "".join(f'<h2 id="{anchor(h)}">{h}</h2>\n{b}\n' for h, b in post["sections"])
     prods = [PBY[s] for s in dict.fromkeys(post["products"])]
     prod_html = "".join(product_card(x, r) for x in prods)
@@ -954,17 +957,18 @@ def build_post(post):
     others = [x for x in POSTS if x["slug"] != post["slug"]]
     others = ([x for x in others if x["cat"] == post["cat"]] + [x for x in others if x["cat"] != post["cat"]])[:3]
     schema = [
-        breadcrumb([("Ana Sayfa", ""), ("Blog", "blog.html"), (post["title"], url)]),
+        breadcrumb([("Ana Sayfa", ""), ("Rehberler", "blog.html"), (post["title"], url)]),
         {"@type": "BlogPosting", "@id": f"{SITE}/{url}#post", "headline": post["title"], "description": post["desc"],
          "datePublished": post["date"], "dateModified": updated, "inLanguage": "tr-TR",
          "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
          "mainEntityOfPage": f"{SITE}/{url}", "image": post_img or f"{SITE}/assets/img/og-image.jpg",
          "articleSection": post["cat"], "isPartOf": {"@id": SITE + "/blog.html#blog"},
-         "mentions": [{"@type": "Product", "name": x["name"], "url": f"{SITE}/urun/{x['slug']}.html"} for x in prods]},
+         "mentions": [{"@type": "Product", "name": x["name"], "url": f"{SITE}/urun/{x['slug']}.html"} for x in prods],
+         **({"citation": [{"@type": "CreativeWork", "name": n, "url": u} for n, u in post["sources"]]} if post.get("sources") else {})},
         faq_schema(post["faqs"]),
     ]
     body = f"""
-{crumbs([("Ana Sayfa", "index.html"), ("Blog", "blog.html"), (post["title"], url)], r)}
+{crumbs([("Ana Sayfa", "index.html"), ("Rehberler", "blog.html"), (post["title"], url)], r)}
 <article class="mx-auto max-w-6xl px-4 pt-6 grid lg:grid-cols-[2fr_1fr] gap-12">
   <div class="prose-site max-w-3xl">
     <p class="eyebrow">{post['cat']}</p>
@@ -976,6 +980,7 @@ def build_post(post):
     <div class="note"><strong>Önemli:</strong> Bu yazı genel bilgilendirme amaçlıdır ve veteriner hekim muayenesi, teşhis veya tedavi yerine geçmez. İlaç seçimi, doz ve tedavi süresi için veteriner hekiminize danışınız.</div>
     <h2 id="sikca-sorulan-sorular">Sıkça Sorulan Sorular</h2>
     <div class="grid gap-4 not-prose">{faq_block(post["faqs"])}</div>
+    {sources_html}
   </div>
   <aside class="space-y-6 lg:sticky lg:top-24 self-start">
     <nav class="rounded-2xl border border-mint-200 bg-white p-6" aria-label="İçindekiler">
@@ -1241,6 +1246,9 @@ body { font-feature-settings: "ss01"; }
 
 /* Blog / içerik tipografisi */
 .prose-site { color: #3f4a5c; line-height: 1.8; font-size: 1.05rem; }
+.prose-site table { width: 100%; margin: 1.5rem 0; border-collapse: separate; border-spacing: 0; font-size: .925rem; border: 1px solid #c3d9ff; border-radius: 1rem; overflow: hidden; background: #fff; }
+.prose-site thead th { background: #dfeaff; color: #1a2332; font-weight: 600; text-align: left; padding: .7rem .9rem; }
+.prose-site tbody td { padding: .7rem .9rem; border-top: 1px solid #dfeaff; vertical-align: top; line-height: 1.5; }
 .prose-site h1 { color: #1a2332; }
 .prose-site h2 { font-family: var(--font-display); font-size: 1.7rem; line-height: 1.2; color: #1a2332; margin: 2.4rem 0 .8rem; letter-spacing: -0.01em; scroll-margin-top: 6rem; }
 .prose-site h3 { font-weight: 700; color: #1a2332; margin: 1.6rem 0 .5rem; }
