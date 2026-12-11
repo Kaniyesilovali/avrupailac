@@ -13,8 +13,8 @@ ILAC_POSTS = [
     dict(
         slug="librela-nedir",
         title="Librela Nedir, Ne İşe Yarar? Köpeklerde Osteoartrit Ağrısı İçin Rehber",
-        seo_title="Librela Nedir? Köpeklerde Osteoartrit Ağrısında Bedinvetmab",
-        desc="Librela nedir, nasıl etki eder, hangi köpeklerde kullanılır? Bedinvetmab içeren aylık enjeksiyonun etkisi, olası yan etkileri ve tedavi süreci hakkında bilmeniz gerekenler.",
+        seo_title="Librela Nedir? Köpeklerde Osteoartrit Ağrısı",
+        desc="Librela nedir, nasıl etki eder, hangi köpeklerde kullanılır? Bedinvetmab içeren aylık enjeksiyonun etkisi, olası yan etkileri ve tedavi süreci.",
         date=D, cat="Ağrı ve Osteoartrit",
         summary="Librela nedir sorusunun kısa cevabı: Köpeklerde osteoartrite (eklem kireçlenmesine) bağlı ağrıyı azaltmak için kullanılan, bedinvetmab içeren bir monoklonal antikor enjeksiyonudur. Ağrı sinyalinde rol oynayan sinir büyüme faktörüne (NGF) bağlanır. Klinikte deri altına uygulanır ve etkisi yaklaşık bir ay sürer. Uygun güç köpeğin kilosuna göre veteriner hekim tarafından seçilir.",
         sections=[
@@ -60,7 +60,7 @@ ILAC_POSTS = [
     dict(
         slug="solensia-nedir",
         title="Solensia Nedir? Kedilerde Osteoartrit Ağrısına Aylık Enjeksiyon",
-        seo_title="Solensia Nedir? Kedilerde Osteoartrit Ağrısında Frunevetmab",
+        seo_title="Solensia Nedir? Kedilerde Osteoartrit Ağrısı",
         desc="Solensia nedir, kedilerde nasıl etki eder, kimlere uygulanır? Frunevetmab içeren aylık enjeksiyonun etkisi, yan etkileri ve evde dikkat edilmesi gerekenler.",
         date=D, cat="Ağrı ve Osteoartrit",
         summary="Solensia nedir: Kedilerde osteoartrite bağlı ağrıyı azaltmak için kullanılan, frunevetmab içeren kedi tipi bir monoklonal antikor enjeksiyonudur. Ağrı sinyallerinde rol oynayan NGF'ye bağlanır, klinikte deri altına uygulanır ve etkisi yaklaşık bir ay sürer. Kediler ağrıyı sakladığı için tedaviye karar vermede sahibin gözlemleri belirleyicidir.",
@@ -106,7 +106,7 @@ ILAC_POSTS = [
     dict(
         slug="cytopoint-nedir",
         title="Cytopoint Nedir? Köpeklerde Alerjik Kaşıntıya Uzun Etkili Enjeksiyon",
-        seo_title="Cytopoint Nedir? Köpeklerde Kaşıntıda Lokivetmab Rehberi",
+        seo_title="Cytopoint Nedir? Köpeklerde Alerjik Kaşıntı",
         desc="Cytopoint nedir, köpeklerde kaşıntıyı nasıl keser, etkisi ne kadar sürer? Lokivetmab içeren enjeksiyonun kimlere uygulandığı ve tedavide dikkat edilmesi gerekenler.",
         date=D, cat="Dermatoloji ve Kulak",
         summary="Cytopoint nedir: Köpeklerde atopik ve alerjik dermatite bağlı kaşıntıyı kontrol etmek için kullanılan, lokivetmab içeren bir monoklonal antikor enjeksiyonudur. Kaşıntı sinyalini taşıyan IL-31'i nötralize eder. Klinikte deri altına uygulanır, etkisi genellikle 4–8 hafta sürer. Kaşıntıyı keser ama altta yatan nedenin araştırılması yine gerekir.",
@@ -146,7 +146,7 @@ ILAC_POSTS = [
     dict(
         slug="easotic-kulak-damlasi-nedir",
         title="Easotic Kulak Damlası Nedir? Köpeklerde Dış Kulak İltihabı Rehberi",
-        seo_title="Easotic Kulak Damlası Nedir? Köpeklerde Otitis Eksterna",
+        seo_title="Easotic Kulak Damlası Nedir, Nasıl Kullanılır?",
         desc="Easotic kulak damlası nedir, hangi kulak iltihaplarında kullanılır, nasıl uygulanır? İçeriği, uygulama ipuçları ve kulak zarı kontrolünün neden önemli olduğu.",
         date=D, cat="Dermatoloji ve Kulak",
         summary="Easotic kulak damlası nedir: Köpeklerde dış kulak iltihabının (otitis eksterna) tedavisinde kullanılan; bir kortikosteroid, bir mantar ilacı ve bir antibiyotiği bir arada içeren kulak süspansiyonudur. Dozaj pompasıyla kulak kanalına uygulanır. Kullanmadan önce veteriner hekimin kulak zarının sağlam olduğunu kontrol etmesi gerekir.",
@@ -195,8 +195,8 @@ ILAC_POSTS = [
     dict(
         slug="megaderm-nedir",
         title="Megaderm Nedir? Kedi ve Köpeklerde Deri ve Tüy Sağlığı İçin Omega Desteği",
-        seo_title="Megaderm Nedir? Kedi ve Köpeklerde Omega-3 ve Omega-6 Desteği",
-        desc="Megaderm nedir, ne işe yarar, 4 ml mi 8 ml mi seçilmeli? Omega-3 ve omega-6 içeren bu tamamlayıcı yemin deri bariyeri, tüy dökülmesi ve alerjik deri sorunlarındaki yeri.",
+        seo_title="Megaderm Nedir? Deri ve Tüy İçin Omega Desteği",
+        desc="Megaderm nedir, 4 ml mi 8 ml mi seçilmeli? Omega-3 ve omega-6 içeren tamamlayıcı yemin deri bariyeri, tüy dökülmesi ve alerjik deri sorunlarındaki yeri.",
         date=D, cat="Dermatoloji ve Kulak",
         summary="Megaderm nedir: Kedi ve köpeklerde deri bariyerini ve tüy sağlığını desteklemek için kullanılan, omega-6 ve omega-3 yağ asitleri, E vitamini, B vitaminleri ve çinko içeren tamamlayıcı bir yemdir. Tek dozluk poşetler mamanın üzerine dökülerek verilir. İlaç değil, destektir; sonuçlar genellikle birkaç hafta düzenli kullanımda görülür.",
         sections=[
@@ -241,8 +241,8 @@ ILAC_POSTS = [
     dict(
         slug="atopica-kedi-nedir",
         title="Atopica Kedi Nedir? Kedilerde Kronik Alerjik Dermatit ve Siklosporin",
-        seo_title="Atopica Kedi Nedir? Kedilerde Alerjik Dermatitte Siklosporin",
-        desc="Atopica kedi oral solüsyon nedir, kedilerde hangi deri sorunlarında kullanılır, nasıl verilir? Siklosporin tedavisinde yan etkiler, toksoplazma riski ve aşı uyarıları.",
+        seo_title="Atopica Kedi Nedir? Kedilerde Alerjik Dermatit",
+        desc="Atopica kedi oral solüsyon nedir, hangi deri sorunlarında kullanılır, nasıl verilir? Siklosporin tedavisinde yan etkiler, toksoplazma ve aşı uyarıları.",
         date=D, cat="Dermatoloji ve Kulak",
         summary="Atopica kedi nedir: Kedilerde kronik alerjik dermatitin belirtilerini kontrol etmek için kullanılan, siklosporin içeren bir oral solüsyondur. Bağışıklık sisteminin aşırı tepkisini baskılayarak kaşıntı ve deri lezyonlarını azaltır. Yemeğe karıştırılabilir. Etkisi birkaç haftada belirginleşir ve tedavi süresince veteriner hekim takibi gerekir.",
         sections=[
@@ -292,8 +292,8 @@ ILAC_POSTS += [
     dict(
         slug="cerenia-nedir",
         title="Cerenia Nedir? Kedi ve Köpeklerde Kusmayı Önleyen Maropitant",
-        seo_title="Cerenia Nedir? Kedi ve Köpeklerde Kusmaya Karşı Maropitant",
-        desc="Cerenia nedir, kedi ve köpeklerde kusmayı nasıl önler, hangi durumlarda kullanılır? Maropitant enjeksiyonunun etkisi, sınırları ve kusmada ne zaman acil hekime gidilmeli.",
+        seo_title="Cerenia Nedir? Kedi ve Köpekte Kusma Önleyici",
+        desc="Cerenia nedir, kedi ve köpeklerde kusmayı nasıl önler? Maropitant enjeksiyonunun kullanım alanları, sınırları ve kusmada ne zaman hekime gidilmeli.",
         date=D, cat="Gastroenteroloji ve Karaciğer",
         summary="Cerenia nedir: Kedi ve köpeklerde kusmanın önlenmesi ve tedavisi için kullanılan, maropitant içeren bir ilaçtır. Kusma merkezinde rol oynayan NK1 reseptörlerini bloke eder. Enjeksiyonluk formu klinikte uygulanır. Kusmayı durdurur ama nedenini ortadan kaldırmaz; bu yüzden kusmanın sebebi mutlaka araştırılmalıdır.",
         sections=[
@@ -338,7 +338,7 @@ ILAC_POSTS += [
     dict(
         slug="virbagen-omega-nedir",
         title="Virbagen Omega Nedir? Köpeklerde Parvo, Kedilerde FeLV ve FIV",
-        seo_title="Virbagen Omega Nedir? Parvo, FeLV ve FIV'de İnterferon Omega",
+        seo_title="Virbagen Omega Nedir? Parvo, FeLV ve FIV",
         desc="Virbagen Omega nedir, köpeklerde parvovirüs ve kedilerde FeLV/FIV enfeksiyonunda nasıl kullanılır? Rekombinant interferon tedavisi, destek bakım ve korunma yolları.",
         date=D, cat="Antiviral ve Bağışıklık",
         summary="Virbagen Omega nedir: Rekombinant kedi interferonu omega içeren bir immünomodülatördür. Köpeklerde parvovirüs enfeksiyonunda klinik bulguları ve ölüm oranını azaltmak, kedilerde FeLV ve/veya FIV ile enfekte hayvanlarda klinik tabloyu iyileştirmek için kullanılır. Klinikte sulandırılarak uygulanır ve sıvı tedavisi gibi destek tedavilerle birlikte verilir.",
@@ -384,8 +384,8 @@ ILAC_POSTS += [
     dict(
         slug="ornipural-nedir",
         title="Ornipural Nedir? Hayvanlarda Karaciğer ve Sindirim Desteği",
-        seo_title="Ornipural Nedir? Kedi ve Köpeklerde Karaciğer Desteği",
-        desc="Ornipural nedir, ne işe yarar, hangi hayvanlarda kullanılır? Betain, arjinin, ornitin ve sitrülin içeren hepatoprotektif enjeksiyonun karaciğer ve sindirim sorunlarındaki yeri.",
+        seo_title="Ornipural Nedir? Hayvanlarda Karaciğer Desteği",
+        desc="Ornipural nedir, ne işe yarar? Betain, arjinin, ornitin ve sitrülin içeren hepatoprotektif enjeksiyonun karaciğer ve sindirim sorunlarındaki yeri.",
         date=D, cat="Gastroenteroloji ve Karaciğer",
         summary="Ornipural nedir: Betain, arjinin, ornitin, sitrülin ve sorbitol içeren, karaciğer ve sindirim fonksiyonlarını destekleyen bir enjeksiyonluk çözeltidir. Köpek, kedi, at ve çiftlik hayvanlarında kullanılır. Karaciğerin toksik maddeleri işlemesine ve yağ metabolizmasına destek olur. Bir destek ürünüdür; karaciğer sorununun nedeni ayrıca araştırılmalıdır.",
         sections=[
@@ -432,8 +432,8 @@ ILAC_POSTS += [
     dict(
         slug="propalin-surup-nedir",
         title="Propalin Şurup Nedir? Kısırlaştırılmış Dişi Köpeklerde İdrar Kaçırma",
-        seo_title="Propalin Şurup Nedir? Dişi Köpeklerde İdrar Kaçırma Tedavisi",
-        desc="Propalin şurup nedir, dişi köpeklerde idrar kaçırmayı nasıl kontrol eder? Üretral sfinkter yetersizliği, tanı süreci, olası yan etkiler ve şurubun evde güvenli saklanması.",
+        seo_title="Propalin Şurup Nedir? Köpeklerde İdrar Kaçırma",
+        desc="Propalin şurup nedir, dişi köpeklerde idrar kaçırmayı nasıl kontrol eder? Üretral sfinkter yetersizliği, tanı, olası yan etkiler ve güvenli saklama.",
         date=D, cat="Üroloji",
         summary="Propalin şurup nedir: Dişi köpeklerde üretral sfinkter yetersizliğine bağlı idrar kaçırmanın tedavisinde kullanılan, fenilpropanolamin içeren oral bir şuruptur. İdrar kanalını kapatan kasın tonusunu artırır. Özellikle kısırlaştırma sonrası uykuda ya da dinlenirken idrar kaçıran köpeklerde kullanılır. Kalp ve tansiyon sorunlarında hekim değerlendirmesi önemlidir.",
         sections=[
@@ -482,8 +482,8 @@ ILAC_POSTS += [
     dict(
         slug="vetoryl-nedir",
         title="Vetoryl Nedir? Köpeklerde Cushing Sendromu Tedavisinde Trilostan",
-        seo_title="Vetoryl Nedir? Köpeklerde Cushing Sendromu ve Trilostan",
-        desc="Vetoryl nedir, köpeklerde Cushing sendromunu nasıl kontrol eder? Hiperadrenokortisizm belirtileri, tanı, trilostan tedavisinde takip testleri ve dikkat edilmesi gereken uyarı işaretleri.",
+        seo_title="Vetoryl Nedir? Köpeklerde Cushing Sendromu",
+        desc="Vetoryl nedir, köpeklerde Cushing sendromunu nasıl kontrol eder? Belirtiler, tanı, trilostan tedavisinde takip testleri ve dikkat edilecek uyarı işaretleri.",
         date=D, cat="Endokrin ve Üreme",
         summary="Vetoryl nedir: Köpeklerde Cushing sendromunun (hiperadrenokortisizm) tedavisinde kullanılan, trilostan içeren sert kapsüllerdir. Böbreküstü bezinde kortizol üretimini azaltır. Yemekle birlikte verilir. Tedavi ömür boyu sürer ve düzenli kan testleriyle takip edilir; halsizlik, kusma ve iştahsızlık gibi belirtilerde hemen hekime başvurulmalıdır.",
         sections=[
@@ -528,8 +528,8 @@ ILAC_POSTS += [
     dict(
         slug="izofluran-nedir",
         title="İzofluran (Isoflutek) Nedir? Kedi ve Köpeklerde Gaz Anestezisi",
-        seo_title="İzofluran (Isoflutek) Nedir? Kedi ve Köpeklerde Gaz Anestezisi",
-        desc="İzofluran nedir, kedi ve köpeklerde gaz anestezisi nasıl uygulanır, ne kadar güvenlidir? Isoflutek, anestezi öncesi hazırlık, ameliyat sırasında izlem ve uyanma süreci.",
+        seo_title="İzofluran (Isoflutek) Nedir? Gaz Anestezisi",
+        desc="İzofluran nedir, kedi ve köpeklerde gaz anestezisi nasıl uygulanır, ne kadar güvenlidir? Isoflutek, anestezi öncesi hazırlık, izlem ve uyanma süreci.",
         date=D, cat="Anestezi",
         summary="İzofluran nedir: Kedi, köpek ve diğer hayvanlarda genel anestezinin başlatılması ve sürdürülmesi için kullanılan bir inhalasyon (gaz) anesteziğidir. Isoflutek, izofluran içeren bir üründür. Özel bir vaporizatör ile oksijenle birlikte solutulur; derinliği anlık ayarlanabilir ve hayvan genellikle hızla uyanır. Yalnızca veteriner hekim tarafından klinikte uygulanır.",
         sections=[
@@ -583,8 +583,8 @@ ILAC_POSTS += [
     dict(
         slug="palladia-nedir",
         title="Palladia Nedir? Köpeklerde Mast Hücreli Tümör Tedavisinde Toseranib",
-        seo_title="Palladia Nedir? Köpeklerde Mast Hücreli Tümörde Toseranib",
-        desc="Palladia nedir, köpeklerde mast hücreli tümörde nasıl etki eder? Toseranib tedavisinde yan etkiler, takip testleri ve tabletlerin evde güvenli kullanımı hakkında rehber.",
+        seo_title="Palladia Nedir? Köpeklerde Mast Hücreli Tümör",
+        desc="Palladia nedir, köpeklerde mast hücreli tümörde nasıl etki eder? Toseranib tedavisinde yan etkiler, takip testleri ve tabletlerin güvenli kullanımı.",
         date=D, cat="Onkoloji",
         summary="Palladia nedir: Köpeklerde tekrarlayan ve cerrahiyle çıkarılamayan mast hücreli tümörlerin tedavisinde kullanılan, toseranib fosfat içeren ağızdan verilen bir kanser ilacıdır. Tümör büyümesini ve tümörü besleyen damar oluşumunu sağlayan reseptörleri bloke eder. Tedavi düzenli kan testleriyle izlenir; tabletler eldivenle tutulmalı ve bölünmemelidir.",
         sections=[
@@ -627,8 +627,8 @@ ILAC_POSTS += [
     dict(
         slug="stelfonta-nedir",
         title="Stelfonta Nedir? Köpeklerde Mast Hücreli Tümöre Ameliyatsız Tedavi",
-        seo_title="Stelfonta Nedir? Köpeklerde Mast Hücreli Tümörde Tigilanol Tiglat",
-        desc="Stelfonta nedir, köpeklerde mast hücreli tümörü ameliyatsız nasıl yok eder? Tigilanol tiglat enjeksiyonu, uygulama sonrası yara süreci ve evde yara bakımı hakkında bilinmesi gerekenler.",
+        seo_title="Stelfonta Nedir? Köpeklerde Mast Hücre Tümörü",
+        desc="Stelfonta nedir, mast hücreli tümörü ameliyatsız nasıl yok eder? Tigilanol tiglat enjeksiyonu, uygulama sonrası yara süreci ve evde yara bakımı.",
         date=D, cat="Onkoloji",
         summary="Stelfonta nedir: Köpeklerde metastaz yapmamış mast hücreli tümörlerin tedavisinde, doğrudan tümörün içine enjekte edilen tigilanol tiglat içeren bir ilaçtır. Tümör dokusunu yerel olarak yıkar; birkaç gün içinde tümör yerinde bir yara oluşur ve bu yara genellikle birkaç hafta içinde iyileşir. Uygulama veteriner hekim tarafından, destek ilaçlarla birlikte yapılır.",
         sections=[
@@ -674,8 +674,8 @@ ILAC_POSTS += [
     dict(
         slug="suprelorin-nedir",
         title="Suprelorin Nedir? Erkek Köpeklerde Geri Dönüşümlü Kısırlaştırma İmplantı",
-        seo_title="Suprelorin Nedir? Erkek Köpeklerde Kimyasal Kısırlaştırma",
-        desc="Suprelorin nedir, erkek köpeklerde kimyasal kısırlaştırma nasıl çalışır? 4,7 mg ve 9,4 mg implant farkı, etkinin başlama süresi, olası yan etkiler ve cerrahiyle karşılaştırma.",
+        seo_title="Suprelorin Nedir? Kimyasal Kısırlaştırma",
+        desc="Suprelorin nedir, erkek köpeklerde kimyasal kısırlaştırma nasıl çalışır? 4,7 mg ve 9,4 mg implant farkı, etki süresi, yan etkiler ve cerrahiyle farkı.",
         date=D, cat="Endokrin ve Üreme",
         summary="Suprelorin nedir: Erkek köpeklerde geçici ve geri dönüşümlü kısırlık sağlayan, deslorelin içeren bir deri altı implantıdır. Testosteron üretimini baskılar. 4,7 mg implant en az 6 ay, 9,4 mg implant en az 12 ay etki gösterir. İmplantın etkisi hemen başlamaz; ilk haftalarda köpek hâlâ dölleyebilir.",
         sections=[
@@ -714,8 +714,8 @@ ILAC_POSTS += [
     dict(
         slug="milteforan-nedir",
         title="Milteforan Nedir? Köpeklerde Leishmaniasis Tedavisinde Miltefosin",
-        seo_title="Milteforan Nedir? Köpeklerde Leishmaniasis (Kala-azar) Tedavisi",
-        desc="Milteforan nedir, köpeklerde leishmaniasis tedavisinde nasıl kullanılır? Miltefosin oral solüsyonunun etkisi, yemekle verilmesinin önemi, yan etkileri ve evde güvenli kullanım.",
+        seo_title="Milteforan Nedir? Köpeklerde Leishmaniasis",
+        desc="Milteforan nedir, köpeklerde leishmaniasis tedavisinde nasıl kullanılır? Miltefosinin etkisi, yemekle verilmesinin önemi, yan etkileri ve güvenli kullanım.",
         date=D, cat="Antiparaziter",
         summary="Milteforan nedir: Köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan, miltefosin içeren ağızdan verilen bir solüsyondur. Leishmania parazitinin hücre zarını bozarak çoğalmasını engeller. Yemekle birlikte verilir; tedavi genellikle başka bir ilaçla birlikte planlanır ve ömür boyu takip gerektirir. Gebe kişiler ürüne temas etmemelidir.",
         sections=[
@@ -758,8 +758,8 @@ ILAC_POSTS += [
     dict(
         slug="immiticide-nedir",
         title="Immiticide Nedir? Köpeklerde Kalp Kurdu Tedavisinde Melarsomin",
-        seo_title="Immiticide Nedir? Köpeklerde Kalp Kurdu Tedavisi ve Melarsomin",
-        desc="Immiticide nedir, köpeklerde kalp kurdu tedavisi nasıl uygulanır? Melarsomin enjeksiyonu, tedavi öncesi hazırlık, egzersiz kısıtlamasının önemi ve evde izlenecek uyarı işaretleri.",
+        seo_title="Immiticide Nedir? Köpeklerde Kalp Kurdu",
+        desc="Immiticide nedir, kalp kurdu tedavisi nasıl uygulanır? Melarsomin enjeksiyonu, tedavi öncesi hazırlık, egzersiz kısıtlaması ve evde izlenecek uyarı işaretleri.",
         date=D, cat="Antiparaziter",
         summary="Immiticide nedir: Köpeklerde erişkin kalp kurdu (Dirofilaria immitis) enfeksiyonunun tedavisinde kullanılan, melarsomin içeren bir enjeksiyonluk ilaçtır. Bel bölgesindeki kaslara derin enjeksiyonla, klinikte uygulanır. Ölen kurtların akciğer damarlarını tıkama riski nedeniyle tedavi süresince sıkı egzersiz kısıtlaması hayati önem taşır.",
         sections=[

@@ -4,6 +4,7 @@ Kullanım: npm run build  (sayfaları üretir + CSS derler)"""
 import json, os, re, html
 from urllib.parse import quote
 from blog_yazilari import POSTS
+from blog_ilac_rehberleri import ILAC_POSTS
 
 OUT = "/Users/mac14/avrupailac"
 SITE = "https://avrupailac.animare.vet"
@@ -225,6 +226,30 @@ def product_faqs(p):
 def img_file(p):
     return p["img"] or f"{p['slug']}.svg"
 
+
+def img_url(p):
+    """Sosyal paylaşım için raster ürün görseli (SVG'ler WhatsApp/Facebook'ta görünmez)."""
+    return f"{SITE}/assets/img/urun/{p['img']}" if p["img"] else None
+
+
+def product_label(p):
+    """Ürün adı + ambalaj; ad ambalaj bilgisini zaten içeriyorsa tekrarlamaz
+    (ör. "Milteforan 20 mg/ml – 60 ml" + "60 ml" -> "Milteforan 20 mg/ml 60 ml")."""
+    words = p["name"].split()
+    for k in range(len(words) - 1, 1, -1):
+        tail = " ".join(words[-k:])
+        if tail in p["size"]:
+            return f"{' '.join(words[:-k]).rstrip(' –')} {p['size']}"
+    return f"{p['name']} {p['size']}"
+
+
+TITLE_MAX, DESC_MAX = 62, 160
+
+
+def fit(limit, *options):
+    """Sınıra sığan ilk seçeneği döndürür (arama sonuçlarında kesilmemesi için)."""
+    return next((o for o in options if len(o) <= limit), options[-1])
+
 # --------------------------------------------------------------------------- icons
 I = {
  "wa": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" class="{c}"><path d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35zM12.04 21.5h-.01a9.45 9.45 0 0 1-4.82-1.32l-.35-.2-3.58.94.96-3.49-.23-.36a9.43 9.43 0 0 1-1.45-5.03c0-5.22 4.25-9.47 9.48-9.47 2.53 0 4.9.99 6.7 2.78a9.41 9.41 0 0 1 2.77 6.7c0 5.22-4.25 9.46-9.47 9.46zm8.06-17.52A11.33 11.33 0 0 0 12.04.65C5.76.65.65 5.76.65 12.04c0 2.01.52 3.97 1.52 5.7L.55 23.65l6.04-1.58a11.37 11.37 0 0 0 5.44 1.39h.01c6.28 0 11.39-5.11 11.39-11.39 0-3.04-1.18-5.9-3.33-8.05z"/></svg>',
@@ -250,7 +275,7 @@ NAV = [("index.html", "Ana Sayfa"), ("urunler.html", "Ürünler"), ("blog.html",
 
 ORG = {
     "@type": ["Organization", "PetStore"], "@id": SITE + "/#org", "name": BRAND, "legalName": "Animare Veteriner Kliniği", "url": SITE + "/",
-    "logo": SITE + "/assets/img/logo.svg", "image": SITE + "/assets/img/og-image.svg",
+    "logo": SITE + "/assets/img/logo.svg", "image": SITE + "/assets/img/og-image.jpg",
     "email": EMAIL, "telephone": PHONE,
     "address": {"@type": "PostalAddress", "streetAddress": "ŞHT Hüseyin Amca Cad. Mar 101 Dük: 1", "addressLocality": "Gönyeli", "addressRegion": "Lefkoşa, KKTC", "addressCountry": "CY"},
     "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE,
@@ -268,8 +293,10 @@ def breadcrumb(items):
         {"@type": "ListItem", "position": i + 1, "name": n, "item": SITE + "/" + u} for i, (n, u) in enumerate(items)]}
 
 
-def page(path, title, desc, body, schema=None, og_type="website", active=""):
+def page(path, title, desc, body, schema=None, og_type="website", active="", image=None):
     depth = path.count("/")
+    og_image = image or f"{SITE}/assets/img/og-image.jpg"
+    og_dims = "" if image else '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
     r = "../" * depth
     canonical = SITE + "/" + ("" if path == "index.html" else path)
     graph = [ORG, WEBSITE] + (schema or [])
@@ -281,6 +308,10 @@ def page(path, title, desc, body, schema=None, og_type="website", active=""):
     mob_links = "".join(f'<a href="{r}{u}" class="block rounded-lg px-3 py-2.5 text-ink-700 hover:bg-mint-50">{n}</a>' for u, n in NAV)
     foot_links = "".join(f'<li><a href="{r}{u}" class="hover:text-white">{n}</a></li>' for u, n in NAV)
     foot_prod = "".join(f'<li><a href="{r}urun/{p["slug"]}.html" class="hover:text-white">{p["name"]}</a></li>' for p in (PBY[s] for s in FEATURED[:5]))
+    ilac_slugs = {x["slug"] for x in ILAC_POSTS}
+    foot_post = lambda x: f'<li class="break-inside-avoid pb-2"><a href="{r}blog/{x["slug"]}.html" class="hover:text-white">{esc(short_title(x["title"]))}</a></li>'
+    foot_konu = "".join(foot_post(x) for x in POSTS if x["slug"] not in ilac_slugs)
+    foot_ilac = "".join(foot_post(x) for x in POSTS if x["slug"] in ilac_slugs)
 
     doc = f"""<!DOCTYPE html>
 <html lang="tr">
@@ -298,7 +329,8 @@ def page(path, title, desc, body, schema=None, og_type="website", active=""):
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{canonical}">
-<meta property="og:image" content="{SITE}/assets/img/og-image.svg">
+<meta property="og:image" content="{og_image}">{og_dims}
+<meta property="og:image:alt" content="{esc(title)}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
@@ -359,6 +391,18 @@ def page(path, title, desc, body, schema=None, og_type="website", active=""):
     </div>
   </div>
   <div class="border-t border-white/10">
+    <nav class="mx-auto max-w-6xl px-4 py-10" aria-labelledby="foot-bilgi">
+      <div class="flex items-baseline justify-between gap-4 mb-5">
+        <h2 id="foot-bilgi" class="text-white font-semibold">Bilgi Merkezi</h2>
+        <a href="{r}blog.html" class="text-sm hover:text-white">Tüm yazılar →</a>
+      </div>
+      <div class="grid gap-8 lg:grid-cols-4 text-sm">
+        <div><h3 class="text-xs font-semibold uppercase tracking-wider text-mint-100/60 mb-3">Sağlık rehberleri</h3><ul>{foot_konu}</ul></div>
+        <div class="lg:col-span-3"><h3 class="text-xs font-semibold uppercase tracking-wider text-mint-100/60 mb-3">İlaç rehberleri</h3><ul class="sm:columns-2 lg:columns-3 gap-8">{foot_ilac}</ul></div>
+      </div>
+    </nav>
+  </div>
+  <div class="border-t border-white/10">
     <div class="mx-auto max-w-6xl px-4 py-6 text-xs leading-relaxed space-y-2">
       <p><strong class="text-white">Sağlık uyarısı:</strong> Bu sitedeki bilgiler genel bilgilendirme amaçlıdır; veteriner hekim muayenesi, teşhis veya tedavi yerine geçmez. Ürünler yalnızca hayvanlarda kullanım içindir. Doz, uygulama ve tedavi süresi için veteriner hekiminize danışınız.</p>
       <p>© <span data-year>2026</span> {BRAND}. Tüm hakları saklıdır.</p>
@@ -394,7 +438,7 @@ def product_card(p, r):
     msg = f"Merhaba, {p['name']} ({p['size']}) için fiyat ve stok bilgisi almak istiyorum."
     return f"""<article class="product-card group">
   <a href="{r}urun/{p['slug']}.html" class="block" aria-label="{p['name']} detayları">
-    <div class="product-visual"><img src="{r}assets/img/urun/{img_file(p)}" alt="{esc(p['name'])} {p['size']} ambalaj görseli" width="400" height="300" loading="lazy" class="w-full h-full object-contain"></div>
+    <div class="product-visual"><img src="{r}assets/img/urun/{img_file(p)}" alt="{esc(product_label(p))} ambalaj görseli" width="400" height="300" loading="lazy" class="w-full h-full object-contain"></div>
   </a>
   <div class="p-5 flex flex-col grow">
     <p class="text-xs font-semibold uppercase tracking-wider text-forest-700">{p['cat']} · {p['form']}</p>
@@ -420,6 +464,12 @@ TR_ASCII = str.maketrans("çğıöşüÇĞİÖŞÜ", "cgiosuCGIOSU")
 
 def anchor(text):
     return re.sub(r"[^a-z0-9]+", "-", text.translate(TR_ASCII).lower()).strip("-")
+
+
+def short_title(t):
+    """Footer için kısa başlık: ilk '?' veya ':' işaretine kadar."""
+    m = re.match(r"[^?:]*\?|[^?:]*(?=:)", t)
+    return (m.group(0) if m and m.group(0) else t).strip()
 
 
 def read_minutes(post):
@@ -474,7 +524,7 @@ def build_home():
   <div class="mx-auto max-w-6xl px-4 py-16 sm:py-24 grid lg:grid-cols-[1.15fr_1fr] gap-12 items-center">
     <div>
       <p class="inline-flex items-center gap-2 rounded-full bg-mint-100 px-3 py-1 text-sm font-medium text-forest-700">{icon("shield", "w-4 h-4")} Orijinal ürün · Klinikten teslim</p>
-      <h1 class="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-forest-900">Veteriner ilaçları,<br><span class="text-forest-500">bir mesaj uzağınızda.</span></h1>
+      <h1 class="mt-5 font-display text-4xl sm:text-5xl lg:text-6xl leading-[1.05] text-forest-900">KKTC'de veteriner ilaçları,<br><span class="text-forest-500">bir mesaj uzağınızda.</span></h1>
       <p class="mt-6 text-lg text-ink-700 leading-relaxed max-w-xl">{BRAND}, köpek ve kediler için orijinal veteriner ilaçlarını ve tamamlayıcı ürünleri tanıtır. İhtiyacınız olan ürünü seçin, <strong>WhatsApp ile sipariş verin</strong>; hazır olduğunda kliniğimizden teslim alın.</p>
       <div class="mt-8 flex flex-wrap gap-3">
         <a href="{wa_link('Merhaba, sipariş vermek istiyorum.')}" data-wa data-msg="Merhaba, sipariş vermek istiyorum." target="_blank" rel="noopener" class="btn-wa text-base">{icon("wa", "w-5 h-5")} WhatsApp ile Sipariş</a>
@@ -543,8 +593,8 @@ def build_home():
 </section>
 {cta_band(r)}
 """
-    page("index.html", f"{BRAND} | Veteriner İlaçları – WhatsApp ile Sipariş",
-         "Köpek ve kediler için orijinal veteriner ilaçları: Librela, Cytopoint, Solensia, Cerenia, Palladia ve daha fazlası. WhatsApp ile tek mesajla sipariş verin, Gönyeli / Lefkoşa'daki kliniğimizden teslim alın.",
+    page("index.html", f"KKTC'de Veteriner İlaçları – WhatsApp Sipariş | {BRAND}",
+         "Kıbrıs'ta (KKTC) köpek ve kediler için orijinal veteriner ilaçları: Librela, Cytopoint, Solensia ve fazlası. WhatsApp'tan sipariş, Lefkoşa'da teslim.",
          body, [faq_schema(faq_preview)], active="index.html")
 
 
@@ -569,7 +619,7 @@ def build_products():
     body = f"""
 {crumbs([("Ana Sayfa", "index.html"), ("Ürünler", "urunler.html")], r)}
 <section class="mx-auto max-w-6xl px-4 pt-6">
-  <h1 class="font-display text-4xl sm:text-5xl text-forest-900">Ürünler</h1>
+  <h1 class="font-display text-4xl sm:text-5xl text-forest-900">Köpek ve Kedi İlaçları</h1>
   <p class="mt-4 text-lg text-ink-700 max-w-2xl">Köpek ve kediler için veteriner ilaçlarımızı inceleyin. Fiyat ve stok bilgisi için ürün kartındaki <strong>WhatsApp</strong> butonuna tıklamanız yeterli.</p>
   <div class="mt-8 space-y-4">
     <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Hayvan türü filtresi"><span class="filter-label">Tür</span>{tur_filters}</div>
@@ -581,7 +631,7 @@ def build_products():
 </section>
 {cta_band(r)}
 """
-    page("urunler.html", f"Ürünler – Veteriner İlaçları | {BRAND}",
+    page("urunler.html", f"Ürünler – Köpek ve Kedi İlaçları Kataloğu | {BRAND}",
          "Anestezi, dermatoloji, osteoartrit, onkoloji, endokrin ve antiparaziter veteriner ilaçları. Fiyat ve stok için WhatsApp'tan yazın, klinikten teslim alın.",
          body, [breadcrumb([("Ana Sayfa", ""), ("Ürünler", "urunler.html")]), item_list], active="urunler.html")
 
@@ -595,7 +645,7 @@ def build_product(p):
                [x for x in PRODUCTS if x["cat"] != p["cat"]])[:3]
     schema = [
         breadcrumb([("Ana Sayfa", ""), ("Ürünler", "urunler.html"), (p["name"], url)]),
-        {"@type": "Product", "@id": f"{SITE}/{url}#product", "name": f"{p['name']} {p['size']}", "description": p["short"],
+        {"@type": "Product", "@id": f"{SITE}/{url}#product", "name": product_label(p), "description": p["short"],
          "image": f"{SITE}/assets/img/urun/{img_file(p)}", "category": p["cat"], "sku": p["slug"].upper(),
          **({"brand": {"@type": "Brand", "name": p["maker"]}} if p["maker"] else {}),
          "additionalProperty": [{"@type": "PropertyValue", "name": "Etken madde", "value": p["active"]},
@@ -611,7 +661,7 @@ def build_product(p):
 {crumbs([("Ana Sayfa", "index.html"), ("Ürünler", "urunler.html"), (p["name"], url)], r)}
 <section class="mx-auto max-w-6xl px-4 pt-6 grid lg:grid-cols-2 gap-10 lg:gap-14 items-start">
   <figure>
-    <div class="product-visual product-visual--lg"><img src="{r}assets/img/urun/{img_file(p)}" alt="{esc(p['name'])} {p['size']} ambalaj görseli" width="600" height="450" class="w-full h-full object-contain"></div>
+    <div class="product-visual product-visual--lg"><img src="{r}assets/img/urun/{img_file(p)}" alt="{esc(product_label(p))} ambalaj görseli" width="600" height="450" class="w-full h-full object-contain"></div>
     {f'<figcaption class="mt-2 text-xs text-ink-500">{p["img_note"]}</figcaption>' if p["img_note"] else ''}
   </figure>
   <div>
@@ -668,9 +718,16 @@ def build_product(p):
   <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{rel_html}</div>
 </section>
 """
-    page(url, f"{p['name']} {p['size']} – Etken Madde, Kullanım, Sipariş | {BRAND}",
-         f"{p['short']} {p['form']}, {p['size']}. Fiyat ve sipariş için WhatsApp, klinikten teslim.",
-         body, schema, og_type="product", active="urunler.html")
+    label = product_label(p)
+    active_name = p["active"].split("(")[0].strip()
+    # Etken madde başlığa yalnızca tek bileşenliyse ve ürün adında zaten geçmiyorsa eklenir.
+    with_active = ([f"{label} – {active_name} | {BRAND}"]
+                   if "," not in active_name and active_name.lower() not in label.lower() else [])
+    page(url,
+         fit(TITLE_MAX, *with_active, f"{label} | {BRAND}", label),
+         fit(DESC_MAX, f"{label}. {p['short']} WhatsApp'tan sipariş, Lefkoşa'da klinikten teslim.",
+             f"{label}. {p['short']} WhatsApp'tan sipariş.", f"{label}. {p['short']}", p["short"]),
+         body, schema, og_type="product", active="urunler.html", image=img_url(p))
 
 
 def related_posts_box(slug, r):
@@ -693,7 +750,7 @@ def build_blog_index():
     body = f"""
 {crumbs([("Ana Sayfa", "index.html"), ("Blog", "blog.html")], r)}
 <section class="mx-auto max-w-6xl px-4 pt-6">
-  <h1 class="font-display text-4xl sm:text-5xl text-forest-900">Blog</h1>
+  <h1 class="font-display text-4xl sm:text-5xl text-forest-900">Köpek ve Kedi Sağlığı Rehberleri</h1>
   <p class="mt-4 text-lg text-ink-700 max-w-2xl">Köpek ve kedilerde sık görülen sağlık sorunları, belirtiler, tedavi seçenekleri ve ilaçların doğru saklanması üzerine anlaşılır rehberler.</p>
   <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{cards}</div>
   <p class="mt-10 text-sm text-ink-500 max-w-3xl">Yazılar genel bilgilendirme amaçlıdır; veteriner hekim muayenesi, teşhis veya tedavi yerine geçmez.</p>
@@ -712,6 +769,7 @@ def build_post(post):
     sections = "".join(f'<h2 id="{anchor(h)}">{h}</h2>\n{b}\n' for h, b in post["sections"])
     prods = [PBY[s] for s in post["products"]]
     prod_html = "".join(product_card(x, r) for x in prods)
+    post_img = next((img_url(x) for x in prods if img_url(x)), None)
     others = [x for x in POSTS if x["slug"] != post["slug"]]
     others = ([x for x in others if x["cat"] == post["cat"]] + [x for x in others if x["cat"] != post["cat"]])[:3]
     schema = [
@@ -719,7 +777,7 @@ def build_post(post):
         {"@type": "BlogPosting", "@id": f"{SITE}/{url}#post", "headline": post["title"], "description": post["desc"],
          "datePublished": post["date"], "dateModified": post["date"], "inLanguage": "tr-TR",
          "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
-         "mainEntityOfPage": f"{SITE}/{url}", "image": f"{SITE}/assets/img/og-image.svg",
+         "mainEntityOfPage": f"{SITE}/{url}", "image": post_img or f"{SITE}/assets/img/og-image.jpg",
          "articleSection": post["cat"], "isPartOf": {"@id": SITE + "/blog.html#blog"},
          "mentions": [{"@type": "Product", "name": x["name"], "url": f"{SITE}/urun/{x['slug']}.html"} for x in prods]},
         faq_schema(post["faqs"]),
@@ -763,7 +821,8 @@ def build_post(post):
   <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">{"".join(post_card(x, r) for x in others)}</div>
 </section>
 """
-    page(url, f"{post['seo_title']} | {BRAND}", post["desc"], body, schema, og_type="article", active="blog.html")
+    page(url, fit(TITLE_MAX, f"{post['seo_title']} | {BRAND}", post["seo_title"]), post["desc"], body, schema,
+         og_type="article", active="blog.html", image=post_img)
 
 
 def build_faq():
@@ -784,7 +843,7 @@ def build_faq():
 </section>
 {cta_band(r)}
 """
-    page("sss.html", f"Sıkça Sorulan Sorular – Sipariş, Teslim Alma, Ödeme | {BRAND}",
+    page("sss.html", f"SSS – Sipariş, Teslim Alma ve Ödeme | {BRAND}",
          "WhatsApp ile sipariş, klinikten teslim alma, ödeme yöntemleri, iade ve ürün kullanımı hakkında sıkça sorulan soruların cevapları.",
          body, [breadcrumb([("Ana Sayfa", ""), ("Sıkça Sorulan Sorular", "sss.html")]), faq_schema(all_items)], active="sss.html")
 
@@ -816,8 +875,8 @@ def build_about():
   </aside>
 </section>
 """
-    page("hakkimizda.html", f"Hakkımızda | {BRAND}",
-         f"{BRAND} hakkında: orijinal veteriner ilaçları, WhatsApp ile kişisel sipariş deneyimi ve editoryal ilkelerimiz.",
+    page("hakkimizda.html", f"Hakkımızda – Animare Veteriner Kliniği | {BRAND}",
+         f"{BRAND}, Gönyeli / Lefkoşa'daki Animare Veteriner Kliniği'nin ilaç kataloğudur. Orijinal veteriner ilaçları, WhatsApp ile sipariş ve editoryal ilkelerimiz.",
          body, [breadcrumb([("Ana Sayfa", ""), ("Hakkımızda", "hakkimizda.html")]),
                 {"@type": "AboutPage", "url": SITE + "/hakkimizda.html", "about": {"@id": SITE + "/#org"}}], active="hakkimizda.html")
 
@@ -858,7 +917,7 @@ def build_contact():
 </section>
 """
     page("iletisim.html", f"İletişim – WhatsApp Sipariş Hattı | {BRAND}",
-         f"{BRAND} iletişim bilgileri: WhatsApp sipariş hattı, e-posta, klinik adresi, yol tarifi ve çalışma saatleri.",
+         f"{BRAND} iletişim bilgileri: WhatsApp sipariş hattı, e-posta, Gönyeli / Lefkoşa'daki klinik adresimiz, yol tarifi ve çalışma saatleri.",
          body, [breadcrumb([("Ana Sayfa", ""), ("İletişim", "iletisim.html")]),
                 {"@type": "ContactPage", "url": SITE + "/iletisim.html", "about": {"@id": SITE + "/#org"}}], active="iletisim.html")
 
@@ -1145,6 +1204,8 @@ def build_static():
     write("assets/img/logo-light.svg", LOGO.replace('fill="#1261d4"', 'fill="#eff6ff"').replace('stroke="#eff6ff"', 'stroke="#1261d4"'))
     write("assets/img/hero.svg", HERO)
     write("assets/img/og-image.svg", OG)
+    # og-image.jpg (sosyal paylaşım görseli) bu SVG'nin 1200×630 render'ıdır ve elle üretilip repoda tutulur.
+    # OG değişirse yeniden üretin: Chrome --headless --window-size=1200,630 --screenshot ile render edip JPG'ye çevirin.
     for p in PRODUCTS:
         if not p["img"]:
             write(f"assets/img/urun/{p['slug']}.svg", product_svg(p))

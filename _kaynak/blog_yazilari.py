@@ -15,7 +15,7 @@ POSTS = [
     dict(
         slug="kopeklerde-osteoartrit-belirtileri-ve-tedavisi",
         title="Köpeklerde Osteoartrit: Belirtiler, Tanı ve Tedavi Seçenekleri",
-        seo_title="Köpeklerde Osteoartrit (Eklem Kireçlenmesi): Belirtiler ve Tedavi",
+        seo_title="Köpeklerde Eklem Kireçlenmesi (Osteoartrit)",
         desc="Köpeklerde osteoartrit (eklem kireçlenmesi) nedir, hangi belirtilerle fark edilir, nasıl teşhis edilir? Kilo kontrolü, egzersiz ve ağrı yönetimi seçenekleri.",
         date="2026-12-10", cat="Ağrı ve Osteoartrit",
         summary="Osteoartrit, eklem kıkırdağının zamanla aşınmasıyla ilerleyen ve kronik ağrıya yol açan bir eklem hastalığıdır. Kalkarken zorlanma, merdivenden kaçınma ve yürüyüşe isteksizlik en sık belirtilerdir. Tedavi; kilo kontrolü, düzenli ve kontrollü egzersiz ile veteriner hekimin planladığı ağrı yönetiminin bir arada uygulanmasına dayanır.",
@@ -58,7 +58,7 @@ POSTS = [
     dict(
         slug="kedilerde-osteoartrit-sessiz-agri",
         title="Kedilerde Osteoartrit: Sessiz Ağrıyı Nasıl Fark Edersiniz?",
-        seo_title="Kedilerde Osteoartrit: Gözden Kaçan Belirtiler ve Tedavi",
+        seo_title="Kedilerde Osteoartrit: Belirtiler ve Tedavi",
         desc="Kediler eklem ağrısını saklar. Yükseğe atlamama, kum kabı dışına tuvalet ve tüy bakımında azalma gibi osteoartrit belirtilerini ve yönetim yollarını öğrenin.",
         date="2026-12-10", cat="Ağrı ve Osteoartrit",
         summary="Kedilerde osteoartrit oldukça yaygındır, ancak kediler ağrıyı topallayarak değil davranış değişiklikleriyle gösterir. Yükseğe atlamayı bırakma, kum kabının dışına tuvalet yapma, tüy bakımını azaltma ve daha çok saklanma önemli işaretlerdir. Veteriner hekim muayenesiyle başlayan tedavi, ortam düzenlemesi ve ağrı yönetimini birlikte içerir.",
@@ -94,7 +94,7 @@ POSTS = [
     dict(
         slug="kopeklerde-kasinti-ve-atopik-dermatit",
         title="Köpeklerde Kaşıntı ve Atopik Dermatit: Nedenleri ve Tedavi Yolları",
-        seo_title="Köpeklerde Kaşıntı ve Atopik Dermatit: Nedenler ve Tedavi",
+        seo_title="Köpeklerde Kaşıntı ve Atopik Dermatit Tedavisi",
         desc="Köpeğiniz sürekli kaşınıyor, patilerini yalıyor mu? Pire, besin alerjisi, atopik dermatit ve kulak enfeksiyonları gibi kaşıntı nedenleri ile tedavi seçenekleri.",
         date="2026-12-10", cat="Dermatoloji ve Kulak",
         summary="Köpeklerde kronik kaşıntının en sık nedenleri pire alerjisi, besin alerjisi ve atopik dermatittir; bunlara sıklıkla bakteri veya maya (Malassezia) enfeksiyonları eşlik eder. Tanı, diğer nedenlerin sırayla elenmesiyle konur. Tedavi; kaşıntının kontrolü, enfeksiyonların giderilmesi ve deri bariyerinin desteklenmesinden oluşur.",
@@ -132,7 +132,7 @@ POSTS = [
     dict(
         slug="kibrista-kopeklerde-leishmaniasis",
         title="Kıbrıs'ta Köpeklerde Leishmaniasis (Kala-azar): Belirtiler, Tedavi ve Korunma",
-        seo_title="Köpeklerde Leishmaniasis (Kala-azar): Kıbrıs İçin Rehber",
+        seo_title="Kıbrıs'ta Köpeklerde Leishmaniasis (Kala-azar)",
         desc="Leishmaniasis Kıbrıs dahil Akdeniz bölgesinde köpekler için ciddi bir hastalıktır. Kum sineğiyle bulaşma, belirtiler, tanı, tedavi ve korunma yolları.",
         date="2026-12-10", cat="Antiparaziter",
         summary="Leishmaniasis, kum sinekleriyle bulaşan Leishmania parazitinin neden olduğu, Kıbrıs dahil Akdeniz havzasında yaygın bir köpek hastalığıdır. Tüy dökülmesi, kepeklenme, tırnak uzaması, kilo kaybı ve böbrek sorunları başlıca belirtilerdir. Tedavi uzun soluklu ve ömür boyu takip gerektirir; en etkili yaklaşım kum sineği ısırıklarını önlemektir.",
@@ -171,7 +171,7 @@ POSTS = [
     dict(
         slug="kopeklerde-kalp-kurdu",
         title="Köpeklerde Kalp Kurdu (Dirofilaria immitis): Belirtiler, Tedavi ve Korunma",
-        seo_title="Köpeklerde Kalp Kurdu: Belirtiler, Tedavi ve Korunma",
+        seo_title="Köpeklerde Kalp Kurdu: Belirtiler ve Tedavi",
         desc="Sivrisineklerle bulaşan kalp kurdu köpekler için hayati risk taşır. Belirtiler, test, melarsomin tedavisi, egzersiz kısıtlaması ve aylık koruyucularla korunma.",
         date="2026-12-10", cat="Antiparaziter",
         summary="Kalp kurdu, sivrisineklerle bulaşan ve erişkin formu kalpte ve akciğer atardamarlarında yaşayan bir parazittir. Uzun süre belirti vermeyebilir; ilerledikçe öksürük, çabuk yorulma ve kalp yetmezliği gelişir. Tedavi, hekim gözetiminde uygulanan çok aşamalı bir protokol ve sıkı egzersiz kısıtlaması gerektirir. Korunma, tedaviden çok daha kolay ve güvenlidir.",
@@ -207,7 +207,7 @@ POSTS = [
     dict(
         slug="buzdolabinda-saklanan-veteriner-ilaclari",
         title="Buzdolabında Saklanan Veteriner İlaçları: Teslim Alırken ve Evde Nelere Dikkat Etmeli?",
-        seo_title="Soğuk Zincir: Buzdolabında Saklanan Veteriner İlaçları Rehberi",
+        seo_title="Buzdolabında Saklanan Veteriner İlaçları",
         desc="Cytopoint, Librela, Solensia, Stelfonta ve Virbagen Omega gibi 2–8 °C'de saklanan veteriner ilaçlarını klinikten eve taşıma ve evde saklama rehberi.",
         date="2026-12-10", cat="Kullanım Rehberi",
         summary="Monoklonal antikorlar ve bazı biyolojik ürünler 2–8 °C'de saklanmalı ve dondurulmamalıdır. Klinikten teslim alırken yanınızda soğutucu çanta getirin, ürünü eve varınca hemen buzdolabının orta rafına koyun. Donmuş, uzun süre sıcakta kalmış veya görünümü değişmiş ürünleri kullanmadan önce veteriner hekiminize danışın.",
