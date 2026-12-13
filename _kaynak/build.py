@@ -494,7 +494,7 @@ gtag("consent", "default", {{ad_storage: "denied", ad_user_data: "denied", ad_pe
     </a>
     <nav class="hidden lg:flex items-center gap-1 text-[15px]" aria-label="Ana menü">{nav_links}</nav>
     <div class="flex items-center gap-2">
-      <a href="{wa_link('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener" data-wa data-msg="Merhaba, ürünleriniz hakkında bilgi almak istiyorum." class="hidden sm:inline-flex btn-wa !py-2 !px-4 text-sm">{icon("wa", "w-4 h-4")} WhatsApp</a>
+      <a href="{wa_link('Merhaba, ürünleriniz hakkında bilgi almak istiyorum.')}" target="_blank" rel="noopener" data-wa data-msg="Merhaba, ürünleriniz hakkında bilgi almak istiyorum." class="max-sm:!hidden btn-wa !py-2 !px-4 text-sm">{icon("wa", "w-4 h-4")} WhatsApp</a>
       <button type="button" class="lg:hidden p-2 rounded-lg text-forest-900 hover:bg-mint-100" data-menu-toggle aria-expanded="false" aria-controls="mobil-menu" aria-label="Menüyü aç">{icon("menu", "w-6 h-6")}</button>
     </div>
   </div>
