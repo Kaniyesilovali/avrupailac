@@ -9,6 +9,19 @@ from blog_ilac_rehberleri import ILAC_POSTS
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # proje kökü
 SITE = "https://avrupailac.animare.vet"
 BRAND = "Avrupa İlaç"
+
+
+def brand_lockup(r, light=False):
+    """Animare logosu + altında, logo genişliğine yayılmış 'AVRUPA İLAÇ' (orijinal logodaki
+    'VETERINARY CLINIC' satırı gibi)."""
+    img = "animare-logo-light.png" if light else "animare-logo.png"
+    color = "text-white/85" if light else "text-[#242527]"
+    letters = "".join('<span class="w-1.5"></span>' if ch == " " else f"<span>{ch}</span>"
+                      for ch in BRAND.upper())
+    return (f'<span class="inline-flex flex-col gap-1 leading-none">'
+            f'<img src="{r}assets/img/{img}" alt="Animare" width="175" height="32" class="h-7 sm:h-8 w-auto">'
+            f'<span class="flex justify-between font-sans text-[10px] sm:text-[11px] font-semibold {color}" aria-hidden="true">{letters}</span>'
+            f'</span>')
 GTM_ID = "GTM-N29FR2BD"     # Google Tag Manager kapsayıcısı (GA4 etiketi GTM panelinden bağlanır)
 WA = "905338449192"          # WhatsApp numarası (ülke kodu ile, + ve boşluk olmadan)
 PHONE = "+90 533 844 91 92"
@@ -487,10 +500,8 @@ gtag("consent", "default", {{ad_storage: "denied", ad_user_data: "denied", ad_pe
 
 <header class="sticky top-0 z-40 border-b border-mint-200/70 bg-cream/90 backdrop-blur">
   <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4">
-    <a href="{r}index.html" class="flex items-center gap-2 sm:gap-2.5 shrink-0" aria-label="{BRAND} ana sayfa">
-      <img src="{r}assets/img/animare-logo.png" alt="Animare Veteriner Kliniği" width="153" height="28" class="h-6 sm:h-7 w-auto">
-      <span class="h-6 w-px bg-mint-200" aria-hidden="true"></span>
-      <span class="font-display text-lg sm:text-xl font-semibold text-forest-900">{BRAND}</span>
+    <a href="{r}index.html" class="flex items-center shrink-0" aria-label="{BRAND} ana sayfa">
+      {brand_lockup(r)}
     </a>
     <nav class="hidden lg:flex items-center gap-1 text-[15px]" aria-label="Ana menü">{nav_links}</nav>
     <div class="flex items-center gap-2">
@@ -508,7 +519,7 @@ gtag("consent", "default", {{ad_storage: "denied", ad_user_data: "denied", ad_pe
 <footer class="bg-forest-900 text-mint-100/80 mt-24">
   <div class="mx-auto max-w-6xl px-4 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
     <div>
-      <div class="flex items-center gap-2.5 mb-4"><img src="{r}assets/img/animare-logo-light.png" alt="Animare Veteriner Kliniği" width="153" height="28" class="h-7 w-auto"><span class="h-5 w-px bg-white/25" aria-hidden="true"></span><span class="font-display text-lg text-white">{BRAND}</span></div>
+      <div class="mb-4">{brand_lockup(r, light=True)}</div>
       <p class="text-sm leading-relaxed">Köpek ve kediler için veteriner ilaçları ve tamamlayıcı ürünlerin tanıtımı. Fiyat ve sipariş için WhatsApp'tan yazın, klinikten teslim alın.</p>
     </div>
     <div><h2 class="text-white font-semibold mb-3">Sayfalar</h2><ul class="space-y-2 text-sm">{foot_links}</ul></div>
