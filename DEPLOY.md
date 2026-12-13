@@ -1,4 +1,21 @@
-# Yayına alma (FileZilla)
+# Yayına alma
+
+## Otomatik yayın (GitHub Actions) — varsayılan yol
+
+`main` dalına her push'ta `.github/workflows/deploy.yml` çalışır: `npm ci && npm run dist`
+ile siteyi derler, `dist/` içeriğini FTP ile sunucuya yükler. Yalnızca değişen dosyalar gider;
+sunucudaki `.ftp-deploy-sync-state.json` dosyası neyin yüklendiğini tutar (silmeyin).
+
+- Elle tetikleme: GitHub → Actions → **Deploy** → *Run workflow*
+- Durum: GitHub → Actions sekmesi, ya da terminalde `gh run watch`
+- Repo secret'ları (Settings → Secrets and variables → Actions):
+  `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`,
+  `FTP_REMOTE_DIR` (FileZilla'da "Uzak site" yolu, sonu `/` ile, örn. `/public_html/avrupailac/`)
+- Sunucu TLS desteklemiyorsa workflow'da `protocol: ftps` → `ftp` yapın.
+
+Aşağıdaki FileZilla adımları yalnızca Actions çalışmadığında yedek yoldur.
+
+# Elle yayın (FileZilla)
 
 ## 1. Yayın paketini hazırla
 

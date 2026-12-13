@@ -1,0 +1,47 @@
+# main dalına her push'ta siteyi derler ve dist/ içeriğini FTP ile sunucuya yükler.
+# Gerekli repo secret'ları: FTP_SERVER, FTP_USERNAME, FTP_PASSWORD, FTP_REMOTE_DIR
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:  # GitHub > Actions > Deploy > "Run workflow" ile elle tetikleme
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false  # yükleme yarıda kesilmesin, sıradaki beklesin
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Bağımlılıkları kur
+        run: npm ci
+
+      - name: Derle ve dist/ hazırla
+        run: npm run dist
+
+      - name: FTP ile yükle
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          server-dir: ${{ secrets.FTP_REMOTE_DIR }}
+          local-dir: ./dist/
+          # FileZilla'daki "Açık TLS gerektir" ayarının karşılığı. Sunucu TLS desteklemiyorsa "ftp" yapın.
+          protocol: ftps
+          port: 21
+          log-level: standard
