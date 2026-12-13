@@ -395,7 +395,7 @@ REVIEWED = {
 
 ORG = {
     "@type": ["Organization", "LocalBusiness", "VeterinaryCare"], "@id": SITE + "/#org", "name": BRAND, "legalName": "Animare Veteriner Kliniği", "url": SITE + "/",
-    "logo": SITE + "/assets/img/logo.svg", "image": SITE + "/assets/img/og-image.jpg",
+    "logo": SITE + "/assets/img/animare-logo.png", "image": SITE + "/assets/img/og-image.jpg",
     "email": EMAIL, "telephone": PHONE,
     "address": {"@type": "PostalAddress", "streetAddress": "ŞHT Hüseyin Amca Cad. Mar 101 Dük: 1", "addressLocality": "Gönyeli", "addressRegion": "Lefkoşa, KKTC", "addressCountry": "CY"},
     "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE,
@@ -487,9 +487,10 @@ gtag("consent", "default", {{ad_storage: "denied", ad_user_data: "denied", ad_pe
 
 <header class="sticky top-0 z-40 border-b border-mint-200/70 bg-cream/90 backdrop-blur">
   <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4">
-    <a href="{r}index.html" class="flex items-center gap-2.5 shrink-0" aria-label="{BRAND} ana sayfa">
-      <img src="{r}assets/img/logo.svg" alt="" width="36" height="36">
-      <span class="font-display text-xl font-semibold text-forest-900">{BRAND}</span>
+    <a href="{r}index.html" class="flex items-center gap-2 sm:gap-2.5 shrink-0" aria-label="{BRAND} ana sayfa">
+      <img src="{r}assets/img/animare-logo.png" alt="Animare Veteriner Kliniği" width="153" height="28" class="h-6 sm:h-7 w-auto">
+      <span class="h-6 w-px bg-mint-200" aria-hidden="true"></span>
+      <span class="font-display text-lg sm:text-xl font-semibold text-forest-900">{BRAND}</span>
     </a>
     <nav class="hidden lg:flex items-center gap-1 text-[15px]" aria-label="Ana menü">{nav_links}</nav>
     <div class="flex items-center gap-2">
@@ -507,7 +508,7 @@ gtag("consent", "default", {{ad_storage: "denied", ad_user_data: "denied", ad_pe
 <footer class="bg-forest-900 text-mint-100/80 mt-24">
   <div class="mx-auto max-w-6xl px-4 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
     <div>
-      <div class="flex items-center gap-2.5 mb-4"><img src="{r}assets/img/logo-light.svg" alt="" width="32" height="32"><span class="font-display text-lg text-white">{BRAND}</span></div>
+      <div class="flex items-center gap-2.5 mb-4"><img src="{r}assets/img/animare-logo-light.png" alt="Animare Veteriner Kliniği" width="153" height="28" class="h-7 w-auto"><span class="h-5 w-px bg-white/25" aria-hidden="true"></span><span class="font-display text-lg text-white">{BRAND}</span></div>
       <p class="text-sm leading-relaxed">Köpek ve kediler için veteriner ilaçları ve tamamlayıcı ürünlerin tanıtımı. Fiyat ve sipariş için WhatsApp'tan yazın, klinikten teslim alın.</p>
     </div>
     <div><h2 class="text-white font-semibold mb-3">Sayfalar</h2><ul class="space-y-2 text-sm">{foot_links}</ul></div>
@@ -1547,9 +1548,7 @@ JS = r"""/* Avrupa İlaç – menü, WhatsApp sipariş bağlantıları, filtre *
 def build_static():
     write("assets/css/input.css", CSS)
     write("assets/js/main.js", JS)
-    write("assets/img/logo.svg", LOGO)
     write("assets/img/favicon.svg", LOGO)
-    write("assets/img/logo-light.svg", LOGO.replace('fill="#1261d4"', 'fill="#eff6ff"').replace('stroke="#eff6ff"', 'stroke="#1261d4"'))
     write("assets/img/hero.svg", HERO)
     write("assets/img/og-image.svg", OG)
     # og-image.jpg (sosyal paylaşım görseli) bu SVG'nin 1200×630 render'ıdır ve elle üretilip repoda tutulur.
