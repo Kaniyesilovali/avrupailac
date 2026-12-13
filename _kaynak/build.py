@@ -479,7 +479,9 @@ gtag("consent", "default", {{ad_storage: "denied", ad_user_data: "denied", ad_pe
 <meta name="twitter:title" content="{esc(title)}">
 <meta name="twitter:description" content="{esc(desc)}">
 <meta name="theme-color" content="#1261d4">
-<link rel="icon" href="{r}assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{r}favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="{r}assets/img/favicon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="{r}assets/img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -1274,7 +1276,6 @@ def product_svg(p):
 </svg>"""
 
 
-LOGO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="14" fill="#1261d4"/><path d="M24 11v26M11 24h26" stroke="#eff6ff" stroke-width="7" stroke-linecap="round"/><circle cx="35" cy="13" r="4" fill="#f0a500"/></svg>"""
 
 HERO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 480">
 <circle cx="270" cy="240" r="210" fill="#dfeaff"/>
@@ -1559,7 +1560,6 @@ JS = r"""/* Avrupa İlaç – menü, WhatsApp sipariş bağlantıları, filtre *
 def build_static():
     write("assets/css/input.css", CSS)
     write("assets/js/main.js", JS)
-    write("assets/img/favicon.svg", LOGO)
     write("assets/img/hero.svg", HERO)
     write("assets/img/og-image.svg", OG)
     # og-image.jpg (sosyal paylaşım görseli) bu SVG'nin 1200×630 render'ıdır ve elle üretilip repoda tutulur.

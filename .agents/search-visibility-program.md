@@ -1,6 +1,6 @@
 # Arama Görünürlüğü Programı — Avrupa İlaç
 
-**Rota:** greenfield (site henüz yayında değil)
+**Rota:** greenfield (site 2026-12-13'ten beri yayında)
 **Başlangıç:** 2026-12-11
 **Son güncelleme:** 2026-12-11 (9 yazı + ana sayfa)
 **Mevcut faz:** 5 — Teknik SEO + yapılandırılmış veri (Cloudflare bot engeli bekliyor)
@@ -10,11 +10,11 @@
 
 | Alan | Değer |
 |---|---|
-| Site | https://avrupailac.animare.vet (yayında değil) |
+| Site | https://avrupailac.animare.vet (yayında, GitHub Actions FTP ile) |
 | Site tipi | yerel e-ticaret kataloğu (fiyatsız, WhatsApp siparişi, klinikten teslim) |
 | Çok dilli | hayır (tr) |
 | Kapasite | Claude içerik + kod üretir, kullanıcı her fazda onaylar |
-| Yapay zeka bot erişimi | **Yerel `robots.txt` açık, canlıda ENGELLİ.** Cloudflare: GPTBot, ClaudeBot, PerplexityBot → 403; managed robots.txt eğitim botlarını `Disallow` ediyor. OAI-SearchBot 200. Kullanıcı Cloudflare panelinden düzeltecek. Kontrol: 2026-12-11 |
+| Yapay zeka bot erişimi | **Yerel `robots.txt` açık, canlıda ENGELLİ.** Cloudflare: GPTBot, ClaudeBot, PerplexityBot → 403; managed robots.txt eğitim botlarını `Disallow` ediyor. OAI-SearchBot 200. Kullanıcı Cloudflare panelinden düzeltecek. Yeniden kontrol 2026-12-13: değişmedi (GPTBot/ClaudeBot/PerplexityBot 403, managed robots.txt hâlâ var) |
 
 ## Faz Durumu
 
@@ -96,12 +96,15 @@ Henüz ölçülmedi.
 
 ## Açık İşler
 
-- [ ] GTM panelinde: GA4 Google etiketi + `whatsapp_click`/`phone_click` olay etiketleri; GA4'te `whatsapp_click` anahtar etkinlik — Faz 8, kullanıcı
+- [x] GTM panelinde GA4 etiketi + `whatsapp_click`/`phone_click` olay etiketleri (2026-12-11)
+- [ ] GTM kapsayıcısının yayınlandığını doğrula; GA4'te `whatsapp_click` anahtar etkinlik (olay gelince yıldızla) — Faz 8, kullanıcı
 - [ ] Gizlilik / çerez aydınlatma metni (KVKK) — çerez bandı şu an bağlantısız; metin kullanıcıdan/hukukçudan — Faz 8
 - [ ] Tarayıcıda izin bandı ve olay testi yapılamadı (otomatik izin reddi); yayın sonrası GTM Önizleme ile doğrulanacak — Faz 8
 
 - [ ] **Cloudflare:** AI Crawl Control'de PerplexityBot/ClaudeBot/GPTBot'a izin ver; managed robots.txt'i kapat (avrupailac + animare.vet) — Faz 5, kullanıcı
-- [ ] Yayın günü: Search Console kaydı + sitemap gönderimi; Rich Results Test + PageSpeed çıktısını `.agents/faz5-teknik-denetim.md`'ye ekle — Faz 5
+- [x] Search Console: URL ön eki mülkü, HTML dosyasıyla doğrulandı (`google6cf53fcfb238a7dc.html` silinmemeli), sitemap gönderildi (2026-12-13)
+- [ ] Search Console ↔ GA4 bağlantısı — Faz 8, kullanıcı
+- [ ] Rich Results Test + PageSpeed çıktısını `.agents/faz5-teknik-denetim.md`'ye ekle — Faz 5
 - [ ] 4 karşılaştırma yazısına ItemList şeması — Faz 6
 
 - [ ] Türkiye'den gelenler için "Kıbrıs'a gelmeden ayırtın / depodan temin" akışı sitede anlatılmalı — Faz 4

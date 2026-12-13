@@ -9,7 +9,7 @@ PROJECT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.abspath(sys.argv[1]) if len(sys.argv) > 1 else PROJECT
 DIST = os.path.join(PROJECT, "dist")
 
-ROOT_FILES_EXT = (".html", ".txt", ".xml")      # kökteki sayfalar, robots.txt, llms.txt, sitemap.xml
+ROOT_FILES_EXT = (".html", ".txt", ".xml", ".ico")  # kökteki sayfalar, robots.txt, llms.txt, sitemap.xml, favicon.ico
 DIRS = ("blog", "urun", "assets")
 SKIP = {os.path.join("assets", "css", "input.css")}  # Tailwind kaynağı, sunucuda gereksiz
 
