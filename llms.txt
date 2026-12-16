@@ -27,7 +27,7 @@ Türkiye'de bulmakta zorlanılan ilaçlar Kıbrıs'a gelmeden WhatsApp'tan ayır
 - [Suprelorin](https://avrupailac.animare.vet/urun/suprelorin.html): Erkek köpeklerde 6 ay (4,7 mg) veya 12 ay (9,4 mg) süren geri dönüşümlü kısırlık sağlayan deslorelin implantı. (Etken madde: Deslorelin (4,7 veya 9,4 mg); Deri altı implant, 4,7 / 9,4 mg · 2 implant; hedef tür: Erkek köpek (9,4 mg: erkek gelincik de))
 - [Ornipural](https://avrupailac.animare.vet/urun/ornipural.html): Karaciğer ve sindirim fonksiyonlarını destekleyen hepatoprotektif enjeksiyonluk çözelti. (Etken madde: Betain, arjinin, ornitin, sitrülin, sorbitol; Enjeksiyonluk çözelti, 100 ml; hedef tür: Köpek, kedi, at, sığır, koyun, keçi, domuz)
 - [Atopica Kedi Oral Solüsyon](https://avrupailac.animare.vet/urun/atopica-kedi.html): Kedilerde kronik alerjik dermatitin semptomatik tedavisinde kullanılan siklosporin oral solüsyonu. (Etken madde: Siklosporin (100 mg/ml); Oral solüsyon, 5 ml; hedef tür: Kedi)
-- [Milteforan 20 mg/ml](https://avrupailac.animare.vet/urun/milteforan.html): Köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan oral miltefosin solüsyonu. (Etken madde: Miltefosin (20 mg/ml); Oral solüsyon, 60 ml / 90 ml; hedef tür: Köpek)
+- [Milteforan 20 mg/ml](https://avrupailac.animare.vet/urun/milteforan.html): Köpeklerde leishmaniasis tedavisinde kullanılan oral miltefosin solüsyonu. (Etken madde: Miltefosin (20 mg/ml); Oral solüsyon, 60 ml / 90 ml; hedef tür: Köpek)
 - [Immiticide 25 mg/ml](https://avrupailac.animare.vet/urun/immiticide.html): Köpeklerde erişkin kalp kurdu (Dirofilaria immitis) enfeksiyonunun tedavisinde kullanılan melarsomin. (Etken madde: Melarsomin dihidroklorür (25 mg/ml); Enjeksiyonluk liyofilizat + çözücü, 5 × 2 ml; hedef tür: Köpek)
 
 ## Blog

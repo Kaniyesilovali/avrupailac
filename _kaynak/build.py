@@ -59,7 +59,7 @@ _VETORYL_DESC = ["Vetoryl, adrenal bezde kortizol üretimini azaltan trilostan i
 _VETORYL_USES = ["Hipofiz kaynaklı hiperadrenokortisizm", "Adrenal kaynaklı hiperadrenokortisizm", "Yemekle verilen sert kapsül"]
 _SUPRELORIN_DESC = "Suprelorin, bir GnRH agonisti olan deslorelin içeren, deri altına yerleştirilen yavaş salımlı bir implanttır. Testosteron düzeyini düşürerek geri dönüşümlü (kimyasal) kısırlaştırma sağlar."
 _MILTEFORAN_DESC = ["Milteforan, Leishmania parazitlerine karşı etkili olan miltefosin içerir.",
-                    "Köpeklerde leishmaniasisin (kala-azar) tedavisinde kullanılır. Yemekle birlikte ağızdan verilir; ambalajda doz şırıngası bulunur. 60 ml ve 90 ml ambalajlar, vücut ağırlığına göre tedavi süresince yeterli miktarı sağlamak için seçilir."]
+                    "Köpeklerde leishmaniasisin tedavisinde kullanılır. Yemekle birlikte ağızdan verilir; ambalajda doz şırıngası bulunur. 60 ml ve 90 ml ambalajlar, vücut ağırlığına göre tedavi süresince yeterli miktarı sağlamak için seçilir."]
 _MILTEFORAN_USES = ["Köpeklerde leishmaniasis tedavisi", "Yemeğe eklenen oral solüsyon", "Ambalajla gelen doz şırıngası"]
 _MEGADERM_USES = ["Deri bariyer fonksiyonuna destek", "Aşırı tüy dökülmesinde destek", "Parlak ve sağlıklı tüy", "Mamaya eklenen pratik tek dozluk poşet"]
 _MEGADERM_ACTIVE = "Omega-6 ve omega-3 yağ asitleri, E vitamini, B grubu vitaminleri, çinko"
@@ -183,11 +183,11 @@ PRODUCTS = [
        ["Kronik alerjik dermatit", "Kaşıntı ve deri lezyonlarının kontrolü", "Yemeğe karıştırılabilen oral solüsyon"], img="atopica-kedi-100-mg-ml-5-ml.jpg"),
     _p("milteforan", "Milteforan 20 mg/ml – 60 ml", "Antiparaziter", "Köpek", "Oral solüsyon", "60 ml",
        "Miltefosin (20 mg/ml)", "Virbac",
-       "Köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan oral miltefosin solüsyonu.",
+       "Köpeklerde leishmaniasis tedavisinde kullanılan oral miltefosin solüsyonu.",
        _MILTEFORAN_DESC, _MILTEFORAN_USES, img="milteforan-20-mg-ml-60-ml.jpg"),
     _p("milteforan", "Milteforan 20 mg/ml – 90 ml", "Antiparaziter", "Köpek", "Oral solüsyon", "90 ml",
        "Miltefosin (20 mg/ml)", "Virbac",
-       "Büyük köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan oral miltefosin solüsyonu.",
+       "Büyük köpeklerde leishmaniasis tedavisinde kullanılan oral miltefosin solüsyonu.",
        _MILTEFORAN_DESC, _MILTEFORAN_USES, img="milteforan-20-mg-ml-90-ml.jpg"),
     _p("immiticide", "Immiticide 25 mg/ml", "Antiparaziter", "Köpek",
        "Enjeksiyonluk liyofilizat + çözücü", "5 × 2 ml", "Melarsomin dihidroklorür (25 mg/ml)", "Boehringer Ingelheim",
