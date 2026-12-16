@@ -65,6 +65,13 @@ _MILTEFORAN_USES = ["Köpeklerde leishmaniasis tedavisi", "Yemeğe eklenen oral 
 _MEGADERM_USES = ["Deri bariyer fonksiyonuna destek", "Aşırı tüy dökülmesinde destek", "Parlak ve sağlıklı tüy", "Mamaya eklenen pratik tek dozluk poşet"]
 _MEGADERM_ACTIVE = "Omega-6 ve omega-3 yağ asitleri, E vitamini, B grubu vitaminleri, çinko"
 
+_CYCLAVANCE_DESC = ["Cyclavance, etken madde olarak siklosporin içeren seçici bir immünosupresiftir. T lenfositlerinde kalsinörin enzimini inhibe ederek başta IL-2 olmak üzere sitokin üretimini azaltır; alerjik reaksiyonda rol oynayan eozinofil ve mast hücrelerinin etkinliğini de baskılar.",
+                    "Köpeklerde atopik dermatitin kronik belirtilerinin tedavisinde, kedilerde kronik alerjik dermatitin semptomatik tedavisinde kullanılır. Klinik yanıt genellikle 4–8 hafta içinde alınır; belirtiler kontrol altına alındığında veteriner hekim uygulama sıklığını azaltabilir.",
+                    "Ambalajdaki ağız şırıngasıyla doğrudan ağza verilir. Köpeklerde yemekten en az 2 saat önce veya sonra uygulanır; kedilerde az miktarda mamaya da karıştırılabilir. Buzdolabına konulmaz; açıldıktan sonra 25 °C'nin üzerinde saklanmaz.",
+                    "6 aydan küçük veya 2 kg'ın altındaki köpeklerde, FeLV veya FIV ile enfekte kedilerde ve kötü huylu tümör öyküsü olan hayvanlarda kullanılmaz. Aşı zamanlaması tedaviye göre planlanmalıdır; hayvanınızın Cyclavance kullandığını aşı öncesinde veteriner hekiminize bildirin."]
+_CYCLAVANCE_USES = ["Köpeklerde kronik atopik dermatit", "Kedilerde kronik alerjik dermatit", "Ağız şırıngasıyla verilen oral çözelti"]
+_CYCLAVANCE_SHORT = "Köpeklerde atopik dermatitin, kedilerde kronik alerjik dermatitin tedavisinde kullanılan siklosporin oral çözeltisi."
+
 PRODUCTS = [
     _p("isoflutek-izofluran", "Isoflutek (İzofluran)", "Anestezi", "Köpek, kedi ve diğer hayvan türleri",
        "İnhalasyon anesteziği (sıvı)", "250 ml", "İzofluran (1000 mg/g)", "Karizoo",
@@ -182,6 +189,12 @@ PRODUCTS = [
        ["Atopica, bağışıklık yanıtını düzenleyen bir kalsinörin inhibitörü olan siklosporin içerir.",
         "Kedilerde kronik alerjik dermatitin semptomatik tedavisinde kullanılır. Solüsyon, ambalajdaki şırınga ile ölçülerek yemeğe karıştırılır ya da doğrudan ağza verilir."],
        ["Kronik alerjik dermatit", "Kaşıntı ve deri lezyonlarının kontrolü", "Yemeğe karıştırılabilen oral solüsyon"], img="atopica-kedi-100-mg-ml-5-ml.jpg"),
+    _p("cyclavance", "Cyclavance 100 mg/ml – 5 ml", "Dermatoloji ve Kulak", "Köpek, kedi", "Oral çözelti", "5 ml",
+       "Siklosporin (100 mg/ml)", "Virbac",
+       _CYCLAVANCE_SHORT, _CYCLAVANCE_DESC, _CYCLAVANCE_USES, img="cyclavance-100-mg-ml.jpg"),
+    _p("cyclavance", "Cyclavance 100 mg/ml – 15 ml", "Dermatoloji ve Kulak", "Köpek", "Oral çözelti", "15 ml",
+       "Siklosporin (100 mg/ml)", "Virbac",
+       _CYCLAVANCE_SHORT, _CYCLAVANCE_DESC, _CYCLAVANCE_USES, img="cyclavance-100-mg-ml.jpg"),
     _p("milteforan", "Milteforan 20 mg/ml – 60 ml", "Antiparaziter", "Köpek", "Oral solüsyon", "60 ml",
        "Miltefosin (20 mg/ml)", "Virbac",
        "Köpeklerde leishmaniasis tedavisinde kullanılan oral miltefosin solüsyonu.",
@@ -215,6 +228,7 @@ GROUP = {
                        uses=["Geri dönüşümlü kimyasal kısırlaştırma", "6 ay (4,7 mg) veya 12 ay (9,4 mg) etki süresi", "Önceden yüklü implant aplikatörü"],
                        img_note="Görselde 4,7 mg ambalaj gösterilmektedir."),
     "milteforan": dict(name="Milteforan 20 mg/ml", size="60 ml / 90 ml"),
+    "cyclavance": dict(name="Cyclavance 100 mg/ml", species="Köpek, kedi (15 ml ambalaj: köpek)", size="5 ml / 15 ml"),
     "megaderm": dict(name="Megaderm", species="Kedi ve köpek", size="28 × 4 ml / 28 × 8 ml",
                      desc=["Megaderm; dermatozlarda ve aşırı tüy dökülmesinde deri fonksiyonlarını desteklemek amacıyla formüle edilmiş tamamlayıcı bir yemdir. Esansiyel yağ asitlerini vitamin ve çinko ile bir arada sunar.",
                            "4 ml'lik tek dozluk poşetler kediler ve 10 kg'a kadar köpekler, 8 ml'lik poşetler 10 kg üzeri köpekler için uygundur; mamanın üzerine dökülerek verilir."],
@@ -673,7 +687,7 @@ HOME_POSTS = ["kopeklerde-leishmaniasis", "kopeklerde-mast-hucreli-tumor", "libr
 HOME_TABLE = [
     ("Köpekte osteoartrit (eklem ağrısı)", ["librela"], "kopeklerde-osteoartrit-belirtileri-ve-tedavisi"),
     ("Kedide osteoartrit", ["solensia"], "kedilerde-osteoartrit-sessiz-agri"),
-    ("Kaşıntı, atopik dermatit", ["cytopoint", "atopica-kedi"], "kopeklerde-kasinti-ve-atopik-dermatit"),
+    ("Kaşıntı, atopik dermatit", ["cytopoint", "cyclavance", "atopica-kedi"], "kopeklerde-kasinti-ve-atopik-dermatit"),
     ("Leishmaniasis", ["milteforan"], "kopeklerde-leishmaniasis"),
     ("Kalp kurdu", ["immiticide"], "kopeklerde-kalp-kurdu"),
     ("Mast hücreli tümör", ["palladia", "stelfonta"], "kopeklerde-mast-hucreli-tumor"),
