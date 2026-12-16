@@ -136,7 +136,7 @@ ILAC_POSTS = [
         ],
         faqs=[
             ("Cytopoint steroid mi?", "Hayır. Cytopoint, kaşıntı sinyalini taşıyan IL-31'i hedefleyen bir monoklonal antikordur; kortikosteroid içermez."),
-            ("Cytopoint kedilerde kullanılır mı?", "Hayır. Cytopoint köpek tipi bir antikordur ve köpekler için ruhsatlıdır. Kedilerde kronik alerjik dermatit için Atopica gibi farklı seçenekler değerlendirilir."),
+            ("Cytopoint kedilerde kullanılır mı?", "Hayır. Cytopoint köpek tipi bir antikordur ve köpekler için ruhsatlıdır. Kedilerde kronik alerjik dermatit için Atopica veya Cyclavance gibi farklı seçenekler değerlendirilir."),
             ("Cytopoint ile başka ilaç kullanılabilir mi?", "Pek çok köpekte antibiyotik, antiparaziter veya kulak ilaçlarıyla birlikte kullanılabilir. Son karar köpeğinizin durumuna göre veteriner hekiminize aittir."),
             ("Cytopoint alerjiyi tamamen geçirir mi?", "Hayır. Atopik dermatit genellikle ömür boyu yönetim gerektirir. Cytopoint kaşıntıyı kontrol eder; tetikleyicilerin azaltılması ve deri bakımı da tedavinin parçasıdır."),
         ],
@@ -248,7 +248,8 @@ ILAC_POSTS = [
         sections=[
             ("Atopica kedi nedir?",
              "<p><strong>Atopica kedi nedir</strong> diye soran sahiplerin kedisi çoğunlukla yüzünü ve boynunu kaşıyıp yara ediyor ya da karnını yalayarak tüysüz bırakıyordur. <a href=\"../urun/atopica-kedi.html\">Atopica Kedi Oral Solüsyon</a>, Elanco tarafından üretilen ve etken madde olarak <strong>siklosporin</strong> içeren bir veteriner ilacıdır.</p>"
-             "<p>Kedilerde kronik alerjik dermatitin belirtilerini kontrol etmek için kullanılır. Solüsyon formu, kedilere tablet yutturmanın zorluğunu ortadan kaldırır.</p>"),
+             "<p>Kedilerde kronik alerjik dermatitin belirtilerini kontrol etmek için kullanılır. Solüsyon formu, kedilere tablet yutturmanın zorluğunu ortadan kaldırır.</p>"
+             "<p>Aynı etken maddeyi içeren <a href=\"../urun/cyclavance.html\">Cyclavance</a> da kedilerde bu amaçla kullanılır; köpeklerde atopik dermatit için de ruhsatlıdır. Ayrıntılar için <a href=\"cyclavance-nedir.html\">Cyclavance nedir?</a> yazımıza bakabilirsiniz. İki ürün arasında kendi kararınızla geçiş yapmayın.</p>"),
             ("Kedilerde kronik alerjik dermatit nasıl görünür?",
              "<p>Kedilerdeki alerjik deri hastalığı köpeklerden farklı görünebilir. Sık görülen tablolar şunlardır:</p>"
              "<ul><li><strong>Baş ve boyunda kaşıntı:</strong> Kendi tırnaklarıyla açtığı yaralar ve kabuklar</li>"
@@ -278,12 +279,74 @@ ILAC_POSTS = [
              "<p>Köpeklerde kaşıntı için kullanılan <a href=\"cytopoint-nedir.html\">Cytopoint</a> gibi ilaçlar kediler için ruhsatlı değildir. Kediler birçok ilacı farklı işler; evdeki köpek veya insan ilaçlarını kedinize vermeyin. Destek olarak omega yağ asitleri içeren <a href=\"../urun/megaderm.html\">Megaderm 4 ml</a> hekiminizin önerisiyle kullanılabilir.</p>"),
         ],
         faqs=[
-            ("Atopica köpeklerde kullanılabilir mi?", "Bu ürün kediler için üretilmiş oral solüsyondur. Köpeklerde kullanılacak ürün ve form veteriner hekim tarafından ayrıca belirlenir."),
+            ("Atopica köpeklerde kullanılabilir mi?", "Bu ürün kediler için üretilmiş oral solüsyondur. Köpeklerde atopik dermatit için siklosporin içeren Cyclavance gibi seçenekler bulunur; kullanılacak ürün ve form veteriner hekim tarafından ayrıca belirlenir."),
             ("Atopica'nın etkisi ne zaman görülür?", "Siklosporinin etkisi kademeli olarak ortaya çıkar; belirgin iyileşme genellikle birkaç haftalık tedaviden sonra görülür."),
             ("Kedim Atopica kullanırken dışarı çıkabilir mi?", "Toksoplazma riski nedeniyle tedavi süresince avlanması ve çiğ et yemesi önlenmelidir. Dışarı çıkan kediler için hekiminizle birlikte karar verin."),
             ("Atopica'yı yemeğe karıştırabilir miyim?", "Evet, ölçülen miktar az miktarda yemeğe karıştırılabilir ya da doğrudan ağza verilebilir. Yemeğin tamamını yediğinden emin olun."),
         ],
-        products=["atopica-kedi", "megaderm"],
+        products=["atopica-kedi", "cyclavance", "megaderm"],
+    ),
+    # ------------------------------------------------------------------ CYCLAVANCE
+    dict(
+        slug="cyclavance-nedir",
+        title="Cyclavance Nedir? Köpek ve Kedilerde Alerjik Deri Hastalığında Siklosporin",
+        seo_title="Cyclavance Nedir? Köpek ve Kedide Alerjik Dermatit",
+        desc="Cyclavance nedir, köpek ve kedilerde hangi deri hastalıklarında kullanılır, etkisi ne zaman başlar? Uygulama, yan etkiler, aşı ve saklama bilgileri.",
+        date="2026-12-16", cat="Dermatoloji ve Kulak",
+        summary="Cyclavance nedir: Köpeklerde atopik dermatitin kronik belirtilerinin, kedilerde kronik alerjik dermatitin tedavisinde kullanılan, siklosporin içeren bir oral çözeltidir. Alerjide aşırı çalışan T lenfositlerini baskılar. Klinik yanıt genellikle 4–8 hafta içinde alınır. Tedavi öncesinde muayene, tedavi süresince veteriner hekim takibi gerekir.",
+        sections=[
+            ("Cyclavance nedir?",
+             "<p><strong>Cyclavance nedir</strong> sorusu çoğunlukla, kaşıntısı aylardır süren bir köpek veya kedi için uzun süreli tedavi konuşulurken gündeme gelir. <a href=\"../urun/cyclavance.html\">Cyclavance</a>, Virbac tarafından üretilen ve etken madde olarak <strong>siklosporin</strong> (100 mg/ml) içeren bir veteriner ilacıdır.</p>"
+             "<p>Ağızdan verilen bir çözeltidir; kortizon veya antibiyotik değildir. Şu iki durumda kullanılır:</p>"
+             "<ul><li><strong>Köpekler:</strong> Atopik dermatitin kronik belirtilerinin tedavisi</li>"
+             "<li><strong>Kediler:</strong> Kronik alerjik dermatitin belirtilerinin tedavisi</li></ul>"),
+            ("Cyclavance nasıl etki eder?",
+             "<p>Alerjik deri hastalığında bağışıklık sistemi, zararsız maddelere gereğinden güçlü tepki verir. Bu tepkide <strong>T lenfositleri</strong> adı verilen hücreler önemli rol oynar.</p>"
+             "<p>Siklosporin bu hücrelerdeki kalsinörin enzimini engeller. Böylece başta IL-2 olmak üzere iltihabı başlatan sinyal maddelerinin üretimi azalır. Eozinofil ve mast hücrelerinin etkinliği ile histamin salınımı da baskılanır. Sonuçta kaşıntı ve iltihap geriler.</p>"
+             "<p>Etkisi seçicidir: Kan hücrelerinin yapımını baskılamaz ve mikropları yutan hücrelerin çalışmasını etkilemez. Yine de bağışıklık yanıtını azalttığı için tedavi hekim takibi ister.</p>"),
+            ("Etkisi ne zaman başlar?",
+             "<p>Cyclavance hızlı etkili bir kaşıntı kesici değildir. Klinik yanıt genellikle <strong>4–8 hafta</strong> içinde alınır. Tedavinin başında kaşıntı şiddetliyse hekiminiz bu dönem için ek bir tedavi planlayabilir.</p>"
+             "<p>Belirtiler kontrol altına alındığında hekim uygulama sıklığını kademeli olarak azaltabilir. İlacı kendi kararınızla kesmeyin, azaltmayın veya artırmayın.</p>"),
+            ("Tedaviye başlamadan önce",
+             "<p>Kaşıntı yalnızca alerjiye özgü değildir. Hekiminiz önce pire ve diğer parazitleri, besin alerjisini, bakteri ve mantar enfeksiyonlarını araştırır. Tanı süreci için <a href=\"kopeklerde-kasinti-ve-atopik-dermatit.html\">köpeklerde kaşıntı ve atopik dermatit</a> rehberimize bakabilirsiniz.</p>"
+             "<h3>Kimlerde kullanılmaz?</h3>"
+             "<ul><li>6 aydan küçük veya 2 kg'ın altındaki köpeklerde</li>"
+             "<li>FeLV veya FIV ile enfekte kedilerde; tedavi öncesinde bu enfeksiyonlar açısından değerlendirme gerekir</li>"
+             "<li>Kötü huylu tümörü veya tümör öyküsü olan hayvanlarda</li>"
+             "<li>Siklosporine veya ilacın diğer bileşenlerine aşırı duyarlılığı olanlarda</li></ul>"
+             "<p>6 aydan küçük veya 2,3 kg'ın altındaki kedilerde etkinliği ve güvenliliği araştırılmamıştır. Diyabetli hayvanlarda kullanımı önerilmez. Ağır böbrek yetmezliği olan köpeklerde yakın takip gerekir. Gebe, emziren veya damızlık hayvanlar için hekiminize mutlaka bilgi verin.</p>"),
+            ("Cyclavance nasıl verilir?",
+             "<p>Çözelti, kutudan çıkan ağız şırıngasıyla ölçülür. Miktarı ve sıklığı hayvanınızın türüne ve kilosuna göre hekiminiz belirler.</p>"
+             "<ul><li><strong>Köpeklerde:</strong> Doğrudan ağza, yemekten en az 2 saat önce veya 2 saat sonra verilir. İlaç aç karnına daha iyi emilir.</li>"
+             "<li><strong>Kedilerde:</strong> Doğrudan ağza verilebilir ya da az miktarda mamaya karıştırılabilir. Kediniz ilaçlı mamayı bitirmezse kalanını hemen atın ve kabı iyice yıkayın.</li></ul>"
+             "<p>Uygulamadan sonra ellerinizi yıkayın, ilacı gözünüze temas ettirmeyin. Dolu şırıngayı çocukların yanında bırakmayın. Siklosporine alerjisi olan kişiler ilaca dokunmamalıdır.</p>"),
+            ("Yan etkileri ve tedavi sırasında dikkat edilecekler",
+             "<h3>Olası yan etkiler</h3>"
+             "<p>Köpeklerde kusma, yumuşak dışkı ve ishal görülebilir; genellikle hafif ve geçicidir. Halsizlik, iştahsızlık, diş eti büyümesi ve deri değişiklikleri de bildirilmiştir. Kedilerde en sık kusma, ishal ve kilo kaybı görülür.</p>"
+             "<p>Çok su içme ve çok idrar yapma diyabet belirtisi olabilir. Bu belirtilerde, lenf bezlerinde şişlikte, belirgin kilo kaybında veya devam eden kusmada hekiminize başvurun.</p>"
+             "<h3>Aşılar</h3>"
+             "<p>Siklosporin aşının etkisini azaltabilir. Tedavi sırasında ve tedaviden önceki ve sonraki iki haftada canlı aşı yapılmaz; inaktif aşılar da bu dönemde önerilmez. Aşı takvimini tedaviye başlamadan hekiminizle planlayın.</p>"
+             "<h3>Kedilerde toksoplazma</h3>"
+             "<p>Daha önce toksoplazmayla karşılaşmamış kediler tedavi sırasında enfekte olursa hastalık ağır seyredebilir. Kedinizi evde tutun, avlanmasını önleyin ve çiğ et vermeyin. Kilosunu düzenli takip edin.</p>"),
+            ("Cyclavance, Atopica ve Cytopoint arasındaki fark nedir?",
+             "<table><thead><tr><th></th><th>Cyclavance</th><th>Atopica Kedi</th><th>Cytopoint</th></tr></thead><tbody>"
+             "<tr><td>Etken madde</td><td>Siklosporin</td><td>Siklosporin</td><td>Lokivetmab</td></tr>"
+             "<tr><td>Hedef tür</td><td>Köpek ve kedi</td><td>Kedi</td><td>Köpek</td></tr>"
+             "<tr><td>Uygulama</td><td>Ağızdan çözelti</td><td>Ağızdan çözelti</td><td>Deri altı enjeksiyon</td></tr>"
+             "<tr><td>Etki</td><td>Kademeli, haftalar içinde</td><td>Kademeli, haftalar içinde</td><td>Kaşıntıda hızlı azalma</td></tr></tbody></table>"
+             "<p>Cytopoint yalnızca kaşıntı sinyalini hedefler; siklosporin ise alerjik iltihabı daha geniş biçimde baskılar. Ayrıntılar için <a href=\"atopica-kedi-nedir.html\">Atopica Kedi nedir?</a> ve <a href=\"cytopoint-nedir.html\">Cytopoint nedir?</a> yazılarını okuyabilirsiniz. Hangisinin uygun olduğuna hekiminiz karar verir.</p>"),
+            ("Cyclavance nasıl saklanır?",
+             "<p>Cyclavance <strong>buzdolabına konulmaz</strong>. Şişeyi kutusunda tutun; açıldıktan sonra 25 °C'nin üzerinde saklamayın ve 6 ay içinde kullanın. 15 °C'nin altında jelimsi bir görünüm oluşabilir; bu değişiklik 25 °C'ye kadar olan sıcaklıklarda geri döner ve ilacın kalitesini etkilemez.</p>"
+             "<p>Kıbrıs yazında ürünü sıcak arabada bırakmayın.</p>"),
+        ],
+        faqs=[
+            ("Cyclavance kortizon mu?", "Hayır. Cyclavance siklosporin içerir; kortikosteroid değildir. Bağışıklık yanıtını T lenfositleri üzerinden baskılar."),
+            ("Cyclavance kedilerde kullanılır mı?", "Evet, kedilerde kronik alerjik dermatitin belirtilerinin tedavisinde kullanılır. FeLV veya FIV ile enfekte kedilerde kullanılmaz. Kediler için 5 ml ambalaj bulunur."),
+            ("Cyclavance'ın etkisi ne zaman görülür?", "Klinik yanıt genellikle 4–8 hafta içinde alınır. Bu süre dolmadan ilacın işe yaramadığını düşünüp tedaviyi kendi kararınızla bırakmayın."),
+            ("Cyclavance buzdolabında mı saklanır?", "Hayır, buzdolabına konulmaz. Kutusunda tutulur; açıldıktan sonra 25 °C'nin üzerinde saklanmaz ve 6 ay içinde kullanılır."),
+            ("Cyclavance kullanırken aşı yapılabilir mi?", "Tedavi sırasında ve tedaviden önceki ve sonraki iki haftada canlı aşı yapılmaz, inaktif aşı da önerilmez. Aşı takvimini veteriner hekiminiz planlar."),
+        ],
+        products=["cyclavance", "atopica-kedi", "cytopoint"],
     ),
 ]
 
@@ -861,6 +924,14 @@ EK = {
         "<h3>Tetikleyicileri azaltmak</h3>"
         "<p>İlaç tedavisiyle birlikte çevresel önlemler de sonuçları iyileştirir. Evdeki tüm kedi ve köpeklere düzenli pire koruması uygulayın, kedinizin yatağını sık yıkayın, toz akarlarını azaltmak için düzenli havalandırma ve süpürme yapın. Besin alerjisi şüphesi varsa hekiminizin önereceği diyet denemesini eksiksiz uygulayın; deneme süresince ödül maması ve sofradan yiyecek vermeyin.</p>"
         "<p>Bu adımlar, kedinizin ilaca daha az ihtiyaç duymasını sağlayabilir.</p>"),
+    "cyclavance-nedir": ("Cyclavance hangi ilaçlarla etkileşir?",
+        "<p>Siklosporin bazı ilaçların etkisini değiştirebilir, bazı ilaçlar da siklosporinin kandaki düzeyini artırabilir veya azaltabilir. Ürün bilgisinde öne çıkanlar şunlardır:</p>"
+        "<ul><li><strong>Bazı parazit ilaçları:</strong> İvermektin ve milbemisin gibi ilaçlarla birlikte kullanımda sinir sistemi yan etkileri görülebilir.</li>"
+        "<li><strong>Mantar ilaçları:</strong> Ketokonazol gibi azol grubu ilaçlar siklosporinin kandaki düzeyini belirgin biçimde yükseltir.</li>"
+        "<li><strong>Bazı antibiyotikler:</strong> Eritromisin siklosporin düzeyini artırabilir. Aminoglikozid grubu antibiyotikler ve trimetoprim ile birlikte kullanımı, böbrek üzerindeki riski artırabileceği için önerilmez.</li>"
+        "<li><strong>Sara ilaçları:</strong> Bazıları siklosporinin kandaki düzeyini düşürebilir.</li>"
+        "<li><strong>Bağışıklığı baskılayan diğer ilaçlar:</strong> Birlikte kullanım önerilmez.</li></ul>"
+        "<p>Muayeneye giderken hayvanınızın kullandığı tüm ilaçların, parazit ürünlerinin ve takviyelerin listesini götürün. Parazit koruması alerjik hayvanlarda önemlidir; ürünü bırakmak yerine hangisinin uygun olduğunu hekiminize sorun.</p>"),
     "cerenia-nedir": ("Kusmanın sık nedenleri",
         "<p>Kedi ve köpeklerde kusma çok farklı nedenlerden kaynaklanabilir. Hekimin kusma önleyici bir ilaçla birlikte nedeni de araştırmasının sebebi budur. Sık görülen nedenler şunlardır:</p>"
         "<ul><li><strong>Beslenme hataları:</strong> Çöp karıştırma, ani mama değişikliği, yağlı yiyecekler</li>"
@@ -1022,7 +1093,9 @@ KAYNAK = {
     "atopica-kedi-nedir": [
         ("Elanco – Atopica for Cats ürün bilgisi", "https://my.elanco.com/us/atopica-cat"),
         ("ABD Federal Düzenlemeler (21 CFR 520.522) – Siklosporin oral solüsyon", "https://www.law.cornell.edu/cfr/text/21/520.522"),
+        ("VMD – Cyclavance 100 mg/ml ürün bilgisi (2024)", "https://www.vmd.defra.gov.uk/ProductInformationDatabase/files/SPC_Documents/SPC_2529786.PDF"),
     ],
+    "cyclavance-nedir": [("VMD – Cyclavance 100 mg/ml ürün bilgisi (2024)", "https://www.vmd.defra.gov.uk/ProductInformationDatabase/files/SPC_Documents/SPC_2529786.PDF")],
     "cerenia-nedir": [("EMA – Cerenia, Avrupa Kamu Değerlendirme Raporu (EPAR)", _EMA + "cerenia")],
     "virbagen-omega-nedir": [("EMA – Virbagen Omega, Avrupa Kamu Değerlendirme Raporu (EPAR)", _EMA + "virbagen-omega")],
     "ornipural-nedir": [("AB Veteriner İlaç Veri Tabanı – Ornipural (Vetoquinol)", _EUDB + "600000035530")],
@@ -1043,4 +1116,6 @@ KAYNAK = {
 }
 for _x in ILAC_POSTS:
     _x["sources"] = KAYNAK[_x["slug"]]
-    _x["updated"] = "2026-12-11"
+    _x["updated"] = max("2026-12-11", _x["date"])
+    if _x["slug"] in ("atopica-kedi-nedir", "cytopoint-nedir"):  # Cyclavance bilgisi eklendi
+        _x["updated"] = "2026-12-16"

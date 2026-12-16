@@ -386,10 +386,12 @@ REVIEWER = dict(name="Dr. Gökay Yeşilovalı", title="Veteriner Hekim, küçük
                 url="https://animare.vet/tr/hakkimizda/")
 # 2026-12-11: 32 yazının tamamı Dr. Gökay Yeşilovalı tarafından onaylandı (kullanıcı iletti; kontrol listesi:
 # https://claude.ai/artifact/3v3zTSgLYNNKretSN1VZFE). Yeni yazılar onaylanana kadar bu kümeye eklenmez.
+# 2026-12-16: cyclavance-nedir ve Cyclavance eklenen 5 rehber Dr. Gökay Yeşilovalı tarafından onaylandı (kullanıcı iletti).
 REVIEWED = {
     "atopica-kedi-nedir",
     "buzdolabinda-saklanan-veteriner-ilaclari",
     "cerenia-nedir",
+    "cyclavance-nedir",
     "cytopoint-mi-apoquel-mi",
     "cytopoint-nedir",
     "easotic-kulak-damlasi-nedir",

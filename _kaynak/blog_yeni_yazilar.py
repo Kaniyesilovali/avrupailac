@@ -381,7 +381,7 @@ YENI_POSTS = [
         title="Cytopoint mi Apoquel mi? Köpeklerde Kaşıntı Tedavisinde İki Seçenek",
         seo_title="Cytopoint mi Apoquel mi?",
         desc="Cytopoint (lokivetmab) ile Apoquel (oklasitinib) arasındaki farklar: nasıl etki eder, nasıl verilir, kimler için uygun ve yan etkileri neler?",
-        date="2026-12-11", updated="2026-12-11", cat="Dermatoloji ve Kulak",
+        date="2026-12-11", updated="2026-12-16", cat="Dermatoloji ve Kulak",
         summary="Cytopoint ve Apoquel, köpeklerde alerjik kaşıntıyı kontrol eden iki farklı ilaçtır. Cytopoint, kaşıntı sinyalini taşıyan IL-31'i hedefleyen ve ayda bir klinikte yapılan bir enjeksiyondur. Apoquel ise her gün ağızdan verilen bir tablettir ve birkaç farklı kaşıntı ve iltihap sinyalini baskılar. Apoquel 12 aydan küçük ve 3 kg'dan hafif köpeklerde kullanılmaz.",
         sections=[
             ("Cytopoint ile Apoquel arasındaki fark nedir?",
@@ -406,6 +406,7 @@ YENI_POSTS = [
              "<p>Apoquel'in Avrupa ürün bilgisine göre bağışıklığı baskılanmış veya ilerleyen kötü huylu tümörü olan köpeklerde kullanılmaması gerekir. Avrupa İlaç kataloğunda Apoquel bulunmuyor; bu ilaç için veteriner hekiminize danışın.</p>"),
             ("Hangisi daha etkili?",
              "<p>İki ilacın etkinliği köpeğe göre değişir. Bazı köpekler birine, bazıları diğerine daha iyi yanıt verir. Bir ilaçtan yeterli sonuç alınamadığında hekimler diğerine geçmeyi değerlendirir. Sonuçları karşılaştırmanın en iyi yolu, hekiminizle kaşıntıyı 0–10 arası puanlayarak haftalık takip etmektir.</p>"
+             "<p>Bu iki ilacın dışında, kronik atopik dermatitte siklosporin içeren <a href=\"../urun/cyclavance.html\">Cyclavance</a> da bir seçenektir. Etkisi daha yavaş başlar; klinik yanıt genellikle 4–8 hafta içinde alınır.</p>"
              "<p>Her iki ilaç da kaşıntıyı kontrol eder ama alerjinin nedenini ortadan kaldırmaz. Pire kontrolü, besin alerjisi araştırması ve deri enfeksiyonlarının tedavisi her iki durumda da gereklidir.</p>"),
             ("Yan etkileri nelerdir?",
              "<p><strong>Cytopoint:</strong> Seyrek olarak kusma, ishal, halsizlik ve enjeksiyon yerinde tepki görülebilir. Çok seyrek alerjik reaksiyon bildirilmiştir.</p>"
@@ -424,8 +425,9 @@ YENI_POSTS = [
             ("EMA – Cytopoint, Avrupa Kamu Değerlendirme Raporu (EPAR)", "https://www.ema.europa.eu/en/medicines/veterinary/EPAR/cytopoint"),
             ("Avrupa Komisyonu – Apoquel ürün bilgisi (Ek I)", "https://ec.europa.eu/health/documents/community-register/2013/20130912126630/anx_126630_en.pdf"),
             ("Long term use of lokivetmab (Cytopoint®) in atopic dogs (2025)", "https://pubmed.ncbi.nlm.nih.gov/40133889/"),
+            ("VMD – Cyclavance 100 mg/ml ürün bilgisi (2024)", "https://www.vmd.defra.gov.uk/ProductInformationDatabase/files/SPC_Documents/SPC_2529786.PDF"),
         ],
-        products=["cytopoint"],
+        products=["cytopoint", "cyclavance"],
     ),
 
     # ------------------------------------------------------------------ Librela yan etkileri (paylaşılabilir)

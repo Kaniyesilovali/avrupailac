@@ -114,7 +114,7 @@ POSTS = [
         title="Köpeklerde Kaşıntı ve Atopik Dermatit: Nedenleri ve Tedavi Yolları",
         seo_title="Köpeklerde Kaşıntı ve Atopik Dermatit Tedavisi",
         desc="Köpeğiniz sürekli kaşınıyor, patilerini yalıyor mu? Pire, besin alerjisi, atopik dermatit ve kulak enfeksiyonları gibi kaşıntı nedenleri ile tedavi seçenekleri.",
-        date="2026-12-10", updated="2026-12-11", cat="Dermatoloji ve Kulak",
+        date="2026-12-10", updated="2026-12-16", cat="Dermatoloji ve Kulak",
         summary="Köpeklerde kronik kaşıntının en sık nedenleri pire alerjisi, besin alerjisi ve atopik dermatittir; bunlara sıklıkla bakteri veya maya (Malassezia) enfeksiyonları eşlik eder. Tanı, diğer nedenlerin sırayla elenmesiyle konur. Tedavi; kaşıntının kontrolü, enfeksiyonların giderilmesi ve deri bariyerinin desteklenmesinden oluşur.",
         sections=[
             ('Köpekler neden sürekli kaşınır?',
@@ -134,12 +134,13 @@ POSTS = [
             ('Köpeklerde atopik dermatit nasıl tedavi edilir?',
              "<p>Atopik dermatit genellikle ömür boyu yönetim gerektirir. Tedavi köpeğe göre şekillenir:</p>"
              "<ul><li><strong>Kaşıntının kontrolü:</strong> Kaşıntı sinyalinde rol oynayan interlökin-31'i (IL-31) hedefleyen <a href=\"../urun/cytopoint.html\">Cytopoint (lokivetmab)</a>, deri altına tek enjeksiyonla uygulanır ve etkisi genellikle 4–8 hafta sürer.</li>"
+             "<li><strong>Bağışıklık yanıtının düzenlenmesi:</strong> Kronik atopik dermatitte siklosporin içeren <a href=\"../urun/cyclavance.html\">Cyclavance</a> ağızdan verilir. Etkisi kademeli ortaya çıkar; klinik yanıt genellikle 4–8 hafta içinde alınır.</li>"
              "<li><strong>Kulak iltihabı:</strong> Dış kulak iltihabında hekimin önerisiyle <a href=\"../urun/easotic.html\">Easotic</a> gibi kombine kulak preparatları kullanılabilir.</li>"
              "<li><strong>Deri bariyerinin desteklenmesi:</strong> Omega-3 ve omega-6 yağ asitleri içeren <a href=\"../urun/megaderm.html\">Megaderm</a> gibi tamamlayıcılar ve uygun şampuanlar deri bariyerini destekler.</li>"
              "<li><strong>Düzenli pire koruması:</strong> Alerjik köpeklerde pire koruması yıl boyu aksatılmamalıdır.</li></ul>"),
-            ('Güncel kılavuzlar ne öneriyor?', '<p>Uluslararası Hayvan Alerjik Hastalıkları Komitesi (ICADA), 2026\'da köpeklerde atopik dermatit tedavi kılavuzunu 2015\'ten bu yana ilk kez kapsamlı biçimde güncelledi. Yeni kılavuz tedaviyi iki aşamaya ayırıyor: alevlenmede kaşıntıyı ve lezyonları hızla kontrol etmek (reaktif tedavi), ardından alevlenmeleri önlemek için düzenli bakım (proaktif tedavi).</p><table><thead><tr><th>Seçenek</th><th>Nasıl etki eder</th><th>Kılavuzdaki yeri</th></tr></thead><tbody><tr><td>Lokivetmab (<a href="../urun/cytopoint.html">Cytopoint</a>)</td><td>Kaşıntı sinyali IL-31\'i nötralize eder; tek enjeksiyon, 4–8 hafta</td><td>Alevlenmede ve bakımda güçlü öneri, özellikle kaşıntının ön planda olduğu köpeklerde</td></tr><tr><td>Siklosporin</td><td>Bağışıklık yanıtını baskılar; ağızdan</td><td>Uzun süreli kontrol</td></tr><tr><td>Kortikosteroidler</td><td>Hızlı iltihap baskılama</td><td>Alevlenmede; uzun süreli kullanımda yan etki nedeniyle dikkat</td></tr><tr><td>Esansiyel yağ asitleri (<a href="../urun/megaderm.html">Megaderm</a>)</td><td>Deri bariyerini destekler</td><td>Destekleyici bakım</td></tr></tbody></table><p>Karşılaştırmalı çalışmalarda lokivetmabın kaşıntıyı azaltmada siklosporinden geri kalmadığı ve daha iyi tolere edildiği bildirilmiştir. Hangi seçeneğin uygun olduğuna köpeğinizi muayene eden hekim karar verir.</p>'),
+            ('Güncel kılavuzlar ne öneriyor?', '<p>Uluslararası Hayvan Alerjik Hastalıkları Komitesi (ICADA), 2026\'da köpeklerde atopik dermatit tedavi kılavuzunu 2015\'ten bu yana ilk kez kapsamlı biçimde güncelledi. Yeni kılavuz tedaviyi iki aşamaya ayırıyor: alevlenmede kaşıntıyı ve lezyonları hızla kontrol etmek (reaktif tedavi), ardından alevlenmeleri önlemek için düzenli bakım (proaktif tedavi).</p><table><thead><tr><th>Seçenek</th><th>Nasıl etki eder</th><th>Kılavuzdaki yeri</th></tr></thead><tbody><tr><td>Lokivetmab (<a href="../urun/cytopoint.html">Cytopoint</a>)</td><td>Kaşıntı sinyali IL-31\'i nötralize eder; tek enjeksiyon, 4–8 hafta</td><td>Alevlenmede ve bakımda güçlü öneri, özellikle kaşıntının ön planda olduğu köpeklerde</td></tr><tr><td>Siklosporin (<a href="../urun/cyclavance.html">Cyclavance</a>)</td><td>Bağışıklık yanıtını baskılar; ağızdan</td><td>Uzun süreli kontrol</td></tr><tr><td>Kortikosteroidler</td><td>Hızlı iltihap baskılama</td><td>Alevlenmede; uzun süreli kullanımda yan etki nedeniyle dikkat</td></tr><tr><td>Esansiyel yağ asitleri (<a href="../urun/megaderm.html">Megaderm</a>)</td><td>Deri bariyerini destekler</td><td>Destekleyici bakım</td></tr></tbody></table><p>Karşılaştırmalı çalışmalarda lokivetmabın kaşıntıyı azaltmada siklosporinden geri kalmadığı ve daha iyi tolere edildiği bildirilmiştir. Hangi seçeneğin uygun olduğuna köpeğinizi muayene eden hekim karar verir.</p>'),
             ("Kediler için kısa not",
-             "<p>Kedilerde de kronik alerjik dermatit görülür; yüz ve boyunda kaşıntı, kabuklanma ve aşırı yalamaya bağlı tüy kaybı tipik bulgulardır. Kedilerde kullanılan seçeneklerden biri siklosporin içeren <a href=\"../urun/atopica-kedi.html\">Atopica oral solüsyondur</a>. Kedilere köpek ürünleri kullanılmamalıdır.</p>"),
+             "<p>Kedilerde de kronik alerjik dermatit görülür; yüz ve boyunda kaşıntı, kabuklanma ve aşırı yalamaya bağlı tüy kaybı tipik bulgulardır. Kedilerde siklosporin içeren <a href=\"../urun/atopica-kedi.html\">Atopica oral solüsyon</a> veya <a href=\"../urun/cyclavance.html\">Cyclavance 5 ml</a> kullanılabilir. Kedilere yalnızca köpekler için ruhsatlı ürünler verilmemelidir.</p>"),
             ('Cytopoint nereden bulunur?', '<p>Cytopoint, Türkiye\'de bulmakta zorlanılan veteriner ilaçlarından biridir. Avrupa İlaç\'ta Cytopoint için stok ve fiyatı WhatsApp\'tan sorabilir, Kıbrıs\'a gelmeden ayırtabilir ve Gönyeli / Lefkoşa\'daki Animare Veteriner Kliniği\'nden teslim alabilirsiniz.</p><p>Ayrıntılar için <a href="../urun/cytopoint.html">Cytopoint ürün sayfasına</a> ve <a href="../turkiyede-bulunmayan-veteriner-ilaclari.html">Türkiye\'de bulunmayan veteriner ilaçları</a> sayfasına bakabilirsiniz.</p>'),
         ],
         faqs=[
@@ -152,8 +153,9 @@ POSTS = [
             ('Mueller RS ve ark. Treatment of Canine Atopic Dermatitis: Updated Guidelines From ICADA. Veterinary Dermatology, 2026', 'https://onlinelibrary.wiley.com/doi/full/10.1111/vde.70128'),
             ('Olivry T ve ark. Treatment of canine atopic dermatitis: 2015 updated guidelines from ICADA. BMC Veterinary Research', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4537558/'),
             ('Long term use of lokivetmab (Cytopoint) in atopic dogs', 'https://www.ncbi.nlm.nih.gov/pmc/articles/PMC11938560/'),
+            ("VMD – Cyclavance 100 mg/ml ürün bilgisi (2024)", "https://www.vmd.defra.gov.uk/ProductInformationDatabase/files/SPC_Documents/SPC_2529786.PDF"),
         ],
-        products=["cytopoint", "megaderm", "easotic"],
+        products=["cytopoint", "cyclavance", "megaderm", "easotic"],
     ),
     dict(
         slug="kopeklerde-leishmaniasis",
@@ -288,7 +290,7 @@ POSTS = [
         title="Buzdolabında Saklanan Veteriner İlaçları: Teslim Alırken ve Evde Nelere Dikkat Etmeli?",
         seo_title="Buzdolabında Saklanan Veteriner İlaçları",
         desc="Cytopoint, Librela, Solensia, Stelfonta ve Virbagen Omega gibi 2–8 °C'de saklanan veteriner ilaçlarını klinikten eve taşıma ve evde saklama rehberi.",
-        date="2026-12-10", updated="2026-12-11", cat="Kullanım Rehberi",
+        date="2026-12-10", updated="2026-12-16", cat="Kullanım Rehberi",
         summary="Monoklonal antikorlar ve bazı biyolojik ürünler 2–8 °C'de saklanmalı ve dondurulmamalıdır. Klinikten teslim alırken yanınızda soğutucu çanta getirin, ürünü eve varınca hemen buzdolabının orta rafına koyun. Donmuş, uzun süre sıcakta kalmış veya görünümü değişmiş ürünleri kullanmadan önce veteriner hekiminize danışın.",
         sections=[
             ('Hangi veteriner ilaçları buzdolabında saklanır?',
@@ -313,7 +315,7 @@ POSTS = [
             ('İlaç donarsa veya sıcakta kalırsa ne yapmalı?',
              "<p>Ürün donmuşsa, uzun süre sıcakta kaldıysa, içeriği bulanıklaştıysa ya da içinde partikül görüyorsanız ürünü kullanmayın ve veteriner hekiminize danışın. Elektrik kesintisinde buzdolabının kapısını açmamak, içerideki ısının birkaç saat korunmasına yardımcı olur.</p>"),
             ("Oda sıcaklığında saklanan ama dikkat isteyen ürünler",
-             "<p>Bazı ürünler buzdolabı gerektirmez ama özel dikkat ister. Örneğin <a href=\"../urun/palladia.html\">Palladia</a> gibi antikanser tabletler bölünmemeli, ezilmemeli ve eldivenle tutulmalıdır; gebe veya emziren kişilerin bu ilaçlara dokunmaması önerilir. Tüm ilaçları ambalajında yazan saklama koşullarına uygun ve çocukların ulaşamayacağı yerde tutun.</p>"),
+             "<p>Bazı ürünler buzdolabı gerektirmez ama özel dikkat ister. Örneğin <a href=\"../urun/palladia.html\">Palladia</a> gibi antikanser tabletler bölünmemeli, ezilmemeli ve eldivenle tutulmalıdır; gebe veya emziren kişilerin bu ilaçlara dokunmaması önerilir. <a href=\"../urun/cyclavance.html\">Cyclavance</a> ise buzdolabına konulmaz; 15 °C'nin altında jelimsi bir görünüm alabilir, bu değişiklik 25 °C'ye kadar olan sıcaklıklarda geri döner. Tüm ilaçları ambalajında yazan saklama koşullarına uygun ve çocukların ulaşamayacağı yerde tutun.</p>"),
         ],
         faqs=[
             ("Buzdolabındaki veteriner ilacını yanlışlıkla dondurdum, kullanabilir miyim?", "Monoklonal antikorlar ve aşı benzeri biyolojik ürünlerde donma etkinliği bozabilir. Ürünü kullanmadan önce veteriner hekiminize danışın."),
@@ -323,6 +325,7 @@ POSTS = [
         sources=[
             ('Solensia — Avrupa veteriner ilaç veritabanı ürün bilgisi', 'https://medicines.health.europa.eu/veterinary/lt/documents/download/3455711e-d844-4138-8c36-7d6707cc3b1a'),
             ('UK VMD — Librela ürün bilgisinde yer alan önemli güvenlik bilgileri', 'https://www.gov.uk/government/publications/in-depth-assessment-of-selected-adverse-events-for-librela-solution-for-injection-for-dogs/important-safety-information-listed-in-the-product-information-for-librela'),
+            ("VMD – Cyclavance 100 mg/ml ürün bilgisi (2024)", "https://www.vmd.defra.gov.uk/ProductInformationDatabase/files/SPC_Documents/SPC_2529786.PDF"),
         ],
         products=["cytopoint", "librela", "solensia"],
     ),
