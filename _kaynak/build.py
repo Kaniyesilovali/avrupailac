@@ -264,9 +264,6 @@ def _merge(products):
 
 PRODUCTS = _merge(PRODUCTS)
 
-# Ana sayfada ve alt bilgide öne çıkan, görseli olan ürünler
-FEATURED = ["librela", "cytopoint", "solensia", "cerenia", "easotic", "megaderm"]
-
 FAQ = [
     ("Sipariş", [
         ("Nasıl sipariş verebilirim?", "Ürün sayfasındaki <strong>“WhatsApp ile Sipariş Ver”</strong> butonuna tıklayın. Ürün adı ve adet bilgisi hazır bir mesajla WhatsApp'ta açılır; mesajı göndermeniz yeterlidir. Ekibimiz siparişinizi onaylar ve hazır olduğunda klinikten ne zaman teslim alabileceğinizi bildirir."),
@@ -460,7 +457,8 @@ def page(path, title, desc, body, schema=None, og_type="website", active="", ima
         for u, n in NAV)
     mob_links = "".join(f'<a href="{r}{u}" class="block rounded-lg px-3 py-2.5 text-ink-700 hover:bg-mint-50">{n}</a>' for u, n in NAV)
     foot_links = "".join(f'<li><a href="{r}{u}" class="hover:text-white">{n}</a></li>' for u, n in NAV)
-    foot_prod = "".join(f'<li><a href="{r}urun/{p["slug"]}.html" class="hover:text-white">{p["name"]}</a></li>' for p in (PBY[s] for s in FEATURED[:5]))
+    foot_prod = "".join(f'<li class="break-inside-avoid pb-2 leading-snug"><a href="{r}urun/{p["slug"]}.html" class="hover:text-white">{p["name"]}</a></li>'
+                        for p in sorted(PRODUCTS, key=lambda p: p["name"].lower()))  # tüm katalog, alfabetik; yeni ürün kendiliğinden eklenir
     ilac_slugs = {x["slug"] for x in ILAC_POSTS}
     foot_post = lambda x: f'<li class="break-inside-avoid pb-2.5 leading-snug"><a href="{r}blog/{x["slug"]}.html" class="hover:text-white">{esc(short_title(x["title"]))}</a></li>'
     foot_konu = "".join(foot_post(x) for x in POSTS if x["slug"] not in ilac_slugs)
@@ -536,13 +534,13 @@ gtag("consent", "default", {{ad_storage: "denied", ad_user_data: "denied", ad_pe
 </main>
 
 <footer class="bg-forest-900 text-mint-100/80 mt-24">
-  <div class="mx-auto max-w-6xl px-4 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
+  <div class="mx-auto max-w-6xl px-4 py-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.1fr_0.8fr_1.9fr_1.1fr]">
     <div>
       <div class="mb-4">{brand_lockup(r, light=True)}</div>
       <p class="text-sm leading-relaxed">Köpek ve kediler için veteriner ilaçları ve tamamlayıcı ürünlerin tanıtımı. Fiyat ve sipariş için WhatsApp'tan yazın, klinikten teslim alın.</p>
     </div>
     <div><h2 class="text-white font-semibold mb-3">Sayfalar</h2><ul class="space-y-2 text-sm">{foot_links}</ul></div>
-    <div><h2 class="text-white font-semibold mb-3">Ürünler</h2><ul class="space-y-2 text-sm">{foot_prod}</ul></div>
+    <div><h2 class="text-white font-semibold mb-3">Ürünler</h2><ul class="columns-2 gap-6 text-sm">{foot_prod}</ul></div>
     <div>
       <h2 class="text-white font-semibold mb-3">İletişim</h2>
       <address class="not-italic text-sm space-y-2">

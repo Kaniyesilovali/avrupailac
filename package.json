@@ -5,7 +5,7 @@
     "build:html": "python3 _kaynak/build.py",
     "build:css": "tailwindcss -i assets/css/input.css -o assets/css/site.css --minify",
     "watch:css": "tailwindcss -i assets/css/input.css -o assets/css/site.css --watch",
-    "build": "npm run build:html && npm run build:css",
+    "build": "npm run build:html && npm run build:css && python3 _kaynak/surum.py",
     "dist": "npm run build && python3 _kaynak/dist.py"
   },
   "devDependencies": {
