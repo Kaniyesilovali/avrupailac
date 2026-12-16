@@ -157,7 +157,7 @@ POSTS = [
     ),
     dict(
         slug="kopeklerde-leishmaniasis",
-        title="Köpeklerde Leishmaniasis (Kala-azar): Belirtiler, Tedavi ve İlaçlar",
+        title="Köpeklerde Leishmaniasis: Belirtiler, Tedavi ve İlaçlar",
         seo_title="Köpeklerde Leishmaniasis: Belirtiler ve Tedavi",
         desc="Köpeklerde leishmaniasis nasıl bulaşır, belirtileri nelerdir, nasıl tedavi edilir? Türkiye ve Kıbrıs yaygınlık verileri, ilaçlar ve korunma.",
         date="2026-12-10", updated="2026-12-11", cat="Antiparaziter",

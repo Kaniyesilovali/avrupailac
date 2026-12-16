@@ -717,7 +717,7 @@ ILAC_POSTS += [
         seo_title="Milteforan Nedir? Köpeklerde Leishmaniasis",
         desc="Milteforan nedir, köpeklerde leishmaniasis tedavisinde nasıl kullanılır? Miltefosinin etkisi, yemekle verilmesinin önemi, yan etkileri ve güvenli kullanım.",
         date=D, cat="Antiparaziter",
-        summary="Milteforan nedir: Köpeklerde leishmaniasis (kala-azar) tedavisinde kullanılan, miltefosin içeren ağızdan verilen bir solüsyondur. Leishmania parazitinin hücre zarını bozarak çoğalmasını engeller. Yemekle birlikte verilir; tedavi genellikle başka bir ilaçla birlikte planlanır ve ömür boyu takip gerektirir. Gebe kişiler ürüne temas etmemelidir.",
+        summary="Milteforan nedir: Köpeklerde leishmaniasis tedavisinde kullanılan, miltefosin içeren ağızdan verilen bir solüsyondur. Leishmania parazitinin hücre zarını bozarak çoğalmasını engeller. Yemekle birlikte verilir; tedavi genellikle başka bir ilaçla birlikte planlanır ve ömür boyu takip gerektirir. Gebe kişiler ürüne temas etmemelidir.",
         sections=[
             ("Milteforan nedir?",
              "<p><strong>Milteforan nedir</strong> sorusunu genellikle köpeğine leishmaniasis tanısı konmuş sahipler sorar. Milteforan, Virbac tarafından üretilen ve etken madde olarak <strong>miltefosin</strong> içeren bir oral solüsyondur. Köpeklerde leishmaniasisin tedavisinde kullanılır.</p>"

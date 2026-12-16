@@ -9,6 +9,7 @@ from blog_ilac_rehberleri import ILAC_POSTS
 OUT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # proje kökü
 SITE = "https://avrupailac.animare.vet"
 BRAND = "Avrupa İlaç"
+OG_IMAGE = "assets/img/og-animare.jpg"  # sosyal paylaşım görseli; _kaynak/og_gorsel.py üretir
 
 
 def brand_lockup(r, light=False):
@@ -408,7 +409,7 @@ REVIEWED = {
 
 ORG = {
     "@type": ["Organization", "LocalBusiness", "VeterinaryCare"], "@id": SITE + "/#org", "name": BRAND, "legalName": "Animare Veteriner Kliniği", "url": SITE + "/",
-    "logo": SITE + "/assets/img/animare-logo.png", "image": SITE + "/assets/img/og-image.jpg",
+    "logo": SITE + "/assets/img/animare-logo.png", "image": f"{SITE}/{OG_IMAGE}",
     "email": EMAIL, "telephone": PHONE,
     "address": {"@type": "PostalAddress", "streetAddress": "ŞHT Hüseyin Amca Cad. Mar 101 Dük: 1", "addressLocality": "Gönyeli", "addressRegion": "Lefkoşa, KKTC", "addressCountry": "CY"},
     "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "telephone": PHONE,
@@ -431,7 +432,7 @@ def breadcrumb(items):
 
 def page(path, title, desc, body, schema=None, og_type="website", active="", image=None):
     depth = path.count("/")
-    og_image = image or f"{SITE}/assets/img/og-image.jpg"
+    og_image = image or f"{SITE}/{OG_IMAGE}"
     og_dims = "" if image else '\n<meta property="og:image:width" content="1200">\n<meta property="og:image:height" content="630">'
     r = "../" * depth
     canonical = SITE + "/" + ("" if path == "index.html" else path)
@@ -1043,7 +1044,7 @@ def build_blog_index():
                    "inLanguage": "tr-TR", "publisher": {"@id": SITE + "/#org"},
                    "blogPost": [{"@type": "BlogPosting", "headline": x["title"], "url": f"{SITE}/blog/{x['slug']}.html", "datePublished": x["date"],
                                   "dateModified": x.get("updated", x["date"]), "author": {"@id": SITE + "/#org"},
-                                  "image": next((img_url(PBY[s]) for s in x["products"] if img_url(PBY[s])), f"{SITE}/assets/img/og-image.jpg")} for x in POSTS]}
+                                  "image": next((img_url(PBY[s]) for s in x["products"] if img_url(PBY[s])), f"{SITE}/{OG_IMAGE}")} for x in POSTS]}
     body = f"""
 {crumbs([("Ana Sayfa", "index.html"), ("Rehberler", "blog.html")], r)}
 <section class="mx-auto max-w-6xl px-4 pt-6">
@@ -1088,7 +1089,7 @@ def build_post(post):
         {"@type": "BlogPosting", "@id": f"{SITE}/{url}#post", "headline": post["title"], "description": post["desc"],
          "datePublished": post["date"], "dateModified": updated, "inLanguage": "tr-TR",
          "author": {"@id": SITE + "/#org"}, "publisher": {"@id": SITE + "/#org"},
-         "mainEntityOfPage": f"{SITE}/{url}", "image": post_img or f"{SITE}/assets/img/og-image.jpg",
+         "mainEntityOfPage": f"{SITE}/{url}", "image": post_img or f"{SITE}/{OG_IMAGE}",
          "articleSection": post["cat"], "isPartOf": {"@id": SITE + "/blog.html#blog"},
          "mentions": [{"@type": entity_type(x), "name": x["name"], "url": f"{SITE}/urun/{x['slug']}.html"} for x in prods],
          **({"citation": [{"@type": "CreativeWork", "name": n, "url": u} for n, u in post["sources"]]} if post.get("sources") else {})},
@@ -1289,7 +1290,6 @@ HERO = """<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 480">
 <g transform="translate(360 330)"><rect width="130" height="64" rx="18" fill="#fff"/><circle cx="32" cy="32" r="18" fill="#25d366"/><path d="M24 33l5 5 10-11" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="22" width="56" height="8" rx="4" fill="#c3d9ff"/><rect x="58" y="36" width="38" height="8" rx="4" fill="#dfeaff"/></g>
 </svg>"""
 
-OG = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630"><rect width="1200" height="630" fill="#1a2332"/><circle cx="1000" cy="120" r="260" fill="#1261d4"/><rect x="80" y="90" width="96" height="96" rx="28" fill="#eff6ff"/><path d="M128 112v52M102 138h52" stroke="#1261d4" stroke-width="13" stroke-linecap="round"/><text x="80" y="320" font-family="Georgia,serif" font-size="88" fill="#fff">{BRAND}</text><text x="80" y="400" font-family="Arial,sans-serif" font-size="38" fill="#c3d9ff">Veteriner ilaçları · WhatsApp ile sipariş</text></svg>"""
 
 CSS = r"""/* Avrupa İlaç – Tailwind kaynak dosyası. Derleme: npm run build:css -> assets/css/site.css */
 @import "tailwindcss";
@@ -1561,9 +1561,6 @@ def build_static():
     write("assets/css/input.css", CSS)
     write("assets/js/main.js", JS)
     write("assets/img/hero.svg", HERO)
-    write("assets/img/og-image.svg", OG)
-    # og-image.jpg (sosyal paylaşım görseli) bu SVG'nin 1200×630 render'ıdır ve elle üretilip repoda tutulur.
-    # OG değişirse yeniden üretin: Chrome --headless --window-size=1200,630 --screenshot ile render edip JPG'ye çevirin.
     for p in PRODUCTS:
         if not p["img"]:
             write(f"assets/img/urun/{p['slug']}.svg", product_svg(p))
