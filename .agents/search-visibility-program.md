@@ -128,7 +128,10 @@ Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam d
 - 2026-12-11 — Faz 4 hekim onayı kapanmadan Faz 5'e geçildi (kullanıcı kararı). Risk düşük: teknik denetim içerikten bağımsız.
 - 2026-12-11 — Hekim onayı 32 yazının tamamı için kullanıcı aracılığıyla geldi; onay belgede işaretlenmedi, kullanıcı beyanı esas alındı. REVIEWED açık liste (32 slug); yeni yazı onaylanana kadar listeye eklenmez.
 - 2026-12-11 — Analitik GA4 yerine GTM kapsayıcısıyla kuruldu (kullanıcı GTM kimliği verdi). Consent Mode v2 varsayılan reddedildi + çerez bandı: Türkiye'den gelen ziyaretçiler için KVKK güvenli varsayılan.
-- 2026-12-11 — Ürün şeması Drug oldu: fiyat yayınlanmadığı için Product zengin sonucu zaten mümkün değildi; Drug, Search Console hatası üretmez ve etken madde/form bilgisini yapay zekaya taşır.
+- 2026-12-29 — **Drug → Substance (önceki kararı düzeltir).** Zengin Sonuçlar Testi Drug düğümlerini "Ürün snippet'i" olarak doğrulayıp kritik hata verdi ("offers, review veya aggregateRating belirtilmelidir"): schema.org'da Drug ve DietarySupplement Product alt tipi. Fiyat/yorum yayınlanmadığı için Product dışı Substance seçildi; activeIngredient korundu, form/ambalaj/tür/üretici/kategori `disambiguatingDescription`'a taşındı. Yerel doğrulama: 59 blok, Product alt tipi düğüm 0, sözlük hatası 0.
+- 2026-12-11 — (geçersiz, yukarıya bkz.) Ürün şeması Drug oldu: fiyat yayınlanmadığı için Product zengin sonucu zaten mümkün değildi; Drug, Search Console hatası üretmez ve etken madde/form bilgisini yapay zekaya taşır.
+- 2026-12-29 — Cloudflare adımı da ertelendi (GPTBot, managed robots.txt, e-posta gizleme değişmedi; kullanıcı kararı). GPTBot ve ClaudeBot 403 sürüyor; Faz 6 gate'i (bot erişimi) açık kalarak devam ediliyor.
+- 2026-12-29 — Bing Webmaster Tools ve ClaudeBot erişimi ertelendi (kullanıcı kararı). Cloudflare adımında yalnızca GPTBot açılacak + managed robots.txt kapatılacak. Risk: Claude ve (Bingbot 406 sürdükçe) Bing/ChatGPT arama/Copilot siteyi tarayamayabilir; Perplexity, OAI-SearchBot ve Google açık.
 - 2026-12-11 — Apoquel ve Glucantime katalogda yok; karşılaştırma yazılarında bu açıkça yazıldı, rakip ilacın avantajları da belirtildi (4b dürüstlük kuralı).
 
 ## Açık İşler
@@ -144,7 +147,8 @@ Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam d
 - [x] PageSpeed (Lighthouse yerel) — 2026-12-29, tüm şablonlar mobil ≥94, CWV geçiyor
 - [ ] Rich Results Test (ana sayfa, ürün, yazı, SSS) — Faz 5, kullanıcı
 - [ ] Search Console → Sayfalar: kaç sayfa dizinde? Dizine eklenmeyenler için URL denetimi + dizine ekleme isteği (ana sayfa, hub, 5 öncelikli yazı) — Faz 5, kullanıcı
-- [ ] Bing Webmaster Tools'a site + sitemap ekle (ChatGPT arama ve Copilot Bing dizinini kullanır; Search Console'dan içe aktarılabilir) — Faz 5
+- [ ] Bing Webmaster Tools: meta etiket yayında (2e4dfc7/6e46263) ama doğrulama başarısız. **Sebep: `bingbot` ve `BingPreview` user-agent'ı ile istek 406 Not Acceptable** (2026-12-29; tarayıcı/Googlebot/msnbot 200). 406 sayfası Cloudflare'in değil, büyük olasılıkla barındırma sunucusunun güvenlik modülünün (ModSecurity/Imunify360). Bingbot engelliyse Bing dizini → ChatGPT arama + Copilot siteyi göremez. Yapılacak: Cloudflare Security → Events'te bingbot'a bak; orada yoksa barındırma desteğine yaz. Geçici doğrulama: Bing DNS CNAME yöntemi (Cloudflare DNS) — Faz 5, kullanıcı
+- [ ] Search Console içe aktarma Bing'de boş döndü — büyük olasılıkla farklı Google hesabı
 - [x] Küçük erişilebilirlik: `.chip-n` aktif rozet beyaz zemin/mavi yazı; logo bağlantısında aria-label kaldırıldı, alt="Animare Avrupa İlaç"; logo WebP (`<picture>`, 24→15 KB) — 2026-12-29, yerel Lighthouse erişilebilirlik 100, yayında (6fdc8af)
 - [x] 4 karşılaştırma yazısına ItemList şeması (`compared` alanı → `#karsilastirma`; katalogdaki ilaç ürün sayfasına bağlı, Apoquel/Glucantime/cerrahi yalnızca adla) — 2026-12-29, yayında (6fdc8af)
 

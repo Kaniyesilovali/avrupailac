@@ -317,12 +317,15 @@ def product_faqs(p):
             (f"{p['name']} içinde hangi etken madde var?", f"{p['name']}, etken madde olarak {p['active']} içerir. Ambalaj: {p['size']}, form: {p['form'].lower()}.")]
 
 
-SUPPLEMENTS = {"megaderm"}
 
 
 def entity_type(p):
-    """Veteriner ilaçları Drug, besin takviyesi DietarySupplement (schema.org)."""
-    return "DietarySupplement" if p["slug"] in SUPPLEMENTS else "Drug"
+    """schema.org tipi: Substance (MedicalEntity).
+    Drug ve DietarySupplement schema.org'da Product alt tipi; Google bunları ürün snippet'i olarak
+    doğrular ve offers/review/aggregateRating ister. Sitede fiyat ve yorum yayınlanmadığı için
+    (2026-12-29 Zengin Sonuçlar Testi: kritik hata) Product dışı Substance kullanılır;
+    activeIngredient korunur."""
+    return "Substance"
 
 
 def img_file(p):
@@ -952,13 +955,11 @@ def build_product(p):
     schema = [
         breadcrumb([("Ana Sayfa", ""), ("Ürünler", "urunler.html"), (p["name"], url)]),
         {"@type": entity_type(p), "@id": f"{SITE}/{url}#product", "name": product_label(p), "description": p["short"],
-         "url": f"{SITE}/{url}", "image": f"{SITE}/assets/img/urun/{img_file(p)}", "isProprietary": True,
-         "activeIngredient": p["active"], **({"dosageForm": p["form"]} if entity_type(p) == "Drug" else {}),
-         **({"manufacturer": {"@type": "Organization", "name": p["maker"]}} if p["maker"] else {}),
-         "additionalProperty": [{"@type": "PropertyValue", "name": "Kategori", "value": p["cat"]},
-                                {"@type": "PropertyValue", "name": "Form", "value": p["form"]},
-                                {"@type": "PropertyValue", "name": "Ambalaj", "value": p["size"]},
-                                {"@type": "PropertyValue", "name": "Hedef tür", "value": p["species"]}]},
+         "url": f"{SITE}/{url}", "image": f"{SITE}/assets/img/urun/{img_file(p)}",
+         "activeIngredient": p["active"],
+         "disambiguatingDescription": " · ".join(x for x in (
+             f"Kategori: {p['cat']}", f"Form: {p['form']}", f"Ambalaj: {p['size']}", f"Hedef tür: {p['species']}",
+             f"Üretici: {p['maker']}" if p["maker"] else "") if x)},
         faq_schema(faqs),
     ]
     benefits = "".join(f'<li class="flex gap-2.5">{icon("check", "w-5 h-5 text-forest-500 shrink-0 mt-0.5")}<span>{b}</span></li>' for b in p["uses"])
@@ -1117,7 +1118,7 @@ def build_post(post):
         def compared_item(name, active, slug):
             if active is None:
                 return {"@type": "MedicalProcedure", "name": name}
-            item = {"@type": "Drug", "name": name, "activeIngredient": active}
+            item = {"@type": "Substance", "name": name, "activeIngredient": active}
             if slug:
                 item["url"] = f"{SITE}/urun/{slug}.html"
             return item
