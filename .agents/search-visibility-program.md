@@ -101,7 +101,7 @@ Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam d
 | 19 | Köpek leishmania tedavisi Kıbrıs | ❌ | Türkiye Parazitoloji Derg., vetrehberi.com, Ankara Üni. tezi |
 | 20 | Kedi osteoartrit iğnesi | ❌ | ACVS, FDA, VCA, PetMD, OMÜ, Milliyet |
 
-**Sonuç: 0/20.** Site bu arama dizininde hiç yok (`avrupailac.animare.vet` ve marka sorgusu sonuç vermedi) — sorun içerik değil, dizine eklenme.
+**Sonuç: 0/20.** Site Claude'un kullandığı arama dizininde yok. **Google'da ise dizinde:** Search Console 2026-12-29 — site haritası 58 URL başarılı, 56 sayfa dizinde, 3 dizin dışı (404 ×1, standart etiketli alternatif ×1, taranıp eklenmemiş ×1). 3 ayda 50 tıklama / 1,65 B gösterim; ilk sorgular: milteforan (5/85), solensia türkiye (4/8), immiticide fiyat (2/4), palladia (1/58), milteforan 90 ml fiyat, palladia 10 mg. Gösterimler ~18 Ara'da günde ~270 zirve, 22 Ara sonrası günde ~10–25.
 
 **Gözlemler:**
 - Baskın kaynak: AB Veteriner İlaç Veri Tabanı (medicines.health.europa.eu) — 11/20 sorguda. Bizim yazılar zaten buna atıf veriyor; doğru kaynak seçimi.
@@ -145,8 +145,8 @@ Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam d
 - [ ] Rich Results Test (ana sayfa, ürün, yazı, SSS) — Faz 5, kullanıcı
 - [ ] Search Console → Sayfalar: kaç sayfa dizinde? Dizine eklenmeyenler için URL denetimi + dizine ekleme isteği (ana sayfa, hub, 5 öncelikli yazı) — Faz 5, kullanıcı
 - [ ] Bing Webmaster Tools'a site + sitemap ekle (ChatGPT arama ve Copilot Bing dizinini kullanır; Search Console'dan içe aktarılabilir) — Faz 5
-- [x] Küçük erişilebilirlik: `.chip-n` aktif rozet beyaz zemin/mavi yazı; logo bağlantısında aria-label kaldırıldı, alt="Animare Avrupa İlaç"; logo WebP (`<picture>`, 24→15 KB) — 2026-12-29, yerel Lighthouse erişilebilirlik 100, yayında değil
-- [x] 4 karşılaştırma yazısına ItemList şeması (`compared` alanı → `#karsilastirma`; katalogdaki ilaç ürün sayfasına bağlı, Apoquel/Glucantime/cerrahi yalnızca adla) — 2026-12-29, yayında değil
+- [x] Küçük erişilebilirlik: `.chip-n` aktif rozet beyaz zemin/mavi yazı; logo bağlantısında aria-label kaldırıldı, alt="Animare Avrupa İlaç"; logo WebP (`<picture>`, 24→15 KB) — 2026-12-29, yerel Lighthouse erişilebilirlik 100, yayında (6fdc8af)
+- [x] 4 karşılaştırma yazısına ItemList şeması (`compared` alanı → `#karsilastirma`; katalogdaki ilaç ürün sayfasına bağlı, Apoquel/Glucantime/cerrahi yalnızca adla) — 2026-12-29, yayında (6fdc8af)
 
 - [ ] Türkiye'den gelenler için "Kıbrıs'a gelmeden ayırtın / depodan temin" akışı sitede anlatılmalı — Faz 4
 - [x] Blog yazılarında hekim onayı (Person şeması + animare.vet profil bağlantısı) ve "Son güncelleme" tarihi — 2026-12-11

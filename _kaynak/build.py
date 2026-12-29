@@ -470,6 +470,7 @@ def page(path, title, desc, body, schema=None, og_type="website", active="", ima
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="msvalidate.01" content="8CDA55A07A4963563B59CC82222ACA63">
 <script>
 window.dataLayer = window.dataLayer || [];
 function gtag(){{dataLayer.push(arguments);}}
