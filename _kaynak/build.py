@@ -314,6 +314,34 @@ def availability_answer(p):
 PRODUCT_UPDATED = "2026-12-29"
 
 
+# Saklama koşulu yalnızca doğrulanmış ürünler için (kaynak: hekim onaylı
+# blog/buzdolabinda-saklanan-veteriner-ilaclari tablosu). Listede olmayan ürüne saklama satırı yazılmaz.
+STORAGE = {
+    "librela": "2–8 °C (buzdolabı); dondurmayın, orijinal kutusunda ışıktan koruyun",
+    "solensia": "2–8 °C (buzdolabı); dondurmayın, orijinal kutusunda ışıktan koruyun",
+    "cytopoint": "2–8 °C (buzdolabı)",
+    "stelfonta": "2–8 °C (buzdolabı)",
+    "virbagen-omega": "2–8 °C (buzdolabı)",
+}
+
+
+def product_facts_table(p, sources, r):
+    """'Temel bilgiler' tablosu (AEO: tablo + resmi kaynak). Yalnızca ürün verisi ve doğrulanmış kaynaklar."""
+    rows = [("Etken madde", p["active"]), ("Form", p["form"]), ("Ambalaj", p["size"]),
+            ("Hedef tür", p["species"]), ("Üretici", p["maker"] or "–"), ("Kategori", p["cat"])]
+    if p["slug"] in STORAGE:
+        rows.append(("Saklama", STORAGE[p["slug"]] +
+                     f' (<a href="{r}blog/buzdolabinda-saklanan-veteriner-ilaclari.html">ayrıntı</a>)'))
+    if sources:
+        n, u = sources[0]
+        rows.append(("Resmi bilgi kaynağı", f'<a href="{u}" rel="noopener" target="_blank">{esc(n)}</a>'))
+    rows += [("Kıbrıs'ta temin", "Avrupa İlaç / Animare Veteriner Kliniği, Gönyeli – Lefkoşa; klinikten teslim, kargo yok"),
+             ("Fiyat", "Sitede yayınlanmaz; güncel fiyat ve stok WhatsApp'tan")]
+    body = "".join(f'<tr><th scope="row">{k}</th><td>{v}</td></tr>' for k, v in rows)
+    return (f'<h2>{p["name"]} hakkında temel bilgiler</h2>'
+            f'<table><caption class="sr-only">{esc(p["name"])} temel bilgiler</caption><tbody>{body}</tbody></table>')
+
+
 def product_summary(p):
     """Ürün sayfası 'Kısaca' kutusu (AEO, hedef 40–60 kelime): ne olduğu + etken madde + nasıl temin edilir.
     Yalnızca ürün verisindeki bilgiler kullanılır; ruhsat iddiası yapılmaz."""
@@ -1035,6 +1063,7 @@ def build_product(p):
     <div class="answer-box"><p class="answer-label">Kısaca</p><p>{product_summary(p)}</p></div>
     <h2>{p['name']} nedir?</h2>
     {desc}
+    {product_facts_table(p, sources, r)}
     <h2>{p['name']} Türkiye'de var mı, nereden bulunur?</h2>
     <p>{availability_answer(p)}</p>
     <p>Türkiye'den gelecekseniz geliş tarihinizi ve ihtiyacınız olan kutu sayısını önceden yazmanız yeterli. Tedavi boyunca birden fazla kutu gerekiyorsa tek seferde ayırabiliriz. Türkiye'de bulmakta zorlanılan diğer ilaçlar için <a href="{r}turkiyede-bulunmayan-veteriner-ilaclari.html">Türkiye'de bulunmayan veteriner ilaçları</a> sayfamıza bakabilirsiniz.</p>
