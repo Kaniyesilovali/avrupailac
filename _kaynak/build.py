@@ -358,6 +358,18 @@ def product_guide(p):
     return next((x for x in POSTS if x["slug"].endswith("-nedir") and p["slug"] in x["products"]), None)
 
 
+def product_item_list(name, page_url, products):
+    """Ürün listesi sayfaları için ItemList: sayfadaki görünür sırayla; her öğede ürün sayfası
+    bağlantısı + etken madde ve kısa açıklama (yapay zeka motorları listeyi tek parça okuyabilsin)."""
+    return {"@type": "ItemList", "@id": f"{SITE}/{page_url}#urunler", "name": name,
+            "numberOfItems": len(products),
+            "itemListElement": [
+                {"@type": "ListItem", "position": i, "url": f"{SITE}/urun/{p['slug']}.html", "name": p["name"],
+                 "item": {"@type": entity_type(p), "@id": f"{SITE}/urun/{p['slug']}.html#product",
+                          "name": product_label(p), "activeIngredient": p["active"], "description": p["short"]}}
+                for i, p in enumerate(products, 1)]}
+
+
 def product_faqs(p):
     return [(f"{p['name']} Türkiye'de var mı, nereden bulunur?", availability_answer(p)),
             ("Kıbrıs'a gelmeden önce ayırtabilir miyim?", f"Evet. Geliş tarihinizi ve ihtiyacınız olan kutu sayısını WhatsApp'tan yazın; {p['name']} stoktaysa sizin için ayırırız, stokta değilse temin süresini bildiririz. Ürünü klinikte teslim alıp ödemeyi orada yapabilirsiniz."),
@@ -881,8 +893,7 @@ def build_products():
     filters = '<button type="button" class="chip is-active" data-filter="all" aria-pressed="true">Tüm kategoriler</button>' + "".join(
         f'<button type="button" class="chip" data-filter="{c}" aria-pressed="false">{c}</button>' for c in cats)
     cards = "".join(f'<div data-cat="{p["cat"]}" data-species="{" ".join(sp[p["slug"]])}" class="flex">{product_card(p, r)}</div>' for p in PRODUCTS)
-    item_list = {"@type": "ItemList", "name": "Ürünler", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/urun/{p['slug']}.html", "name": p["name"]} for i, p in enumerate(PRODUCTS)]}
+    item_list = product_item_list("Ürünler", "urunler.html", PRODUCTS)
     body = f"""
 {crumbs([("Ana Sayfa", "index.html"), ("Ürünler", "urunler.html")], r)}
 <section class="mx-auto max-w-6xl px-4 pt-6">
@@ -909,10 +920,11 @@ def build_hub():
     Ruhsat iddiası yok; taşıma/gümrük yönlendirmesi yok (kullanıcı kararları, 2026-12-11)."""
     r = ""
     cats = list(dict.fromkeys(p["cat"] for p in PRODUCTS))
+    ordered = [p for c in cats for p in PRODUCTS if p["cat"] == c]  # tablo ve ItemList aynı sırada
     rows = "".join(
         f'<tr><td><a href="urun/{p["slug"]}.html" class="font-semibold text-forest-700 hover:underline">{p["name"]}</a></td>'
         f'<td>{p["short"]}</td><td>{p["species"]}</td></tr>'
-        for c in cats for p in PRODUCTS if p["cat"] == c)
+        for p in ordered)
     faqs = [
         ("Türkiye'de bulamadığım veteriner ilacını nereden bulabilirim?",
          "Librela, Palladia, Milteforan ve Cytopoint gibi Türkiye'de bulmakta zorlanılan ilaçlar için Avrupa İlaç'a WhatsApp'tan yazabilirsiniz. Stok ve fiyatı bildiririz; ürünü Kıbrıs'a gelmeden ayırtıp Gönyeli / Lefkoşa'daki Animare Veteriner Kliniği'nden teslim alırsınız."),
@@ -925,8 +937,8 @@ def build_hub():
         ("Fiyatlar neden sitede yazmıyor?",
          "Fiyatlar stok ve kur durumuna göre değiştiği için sitede yayınlanmıyor. Güncel fiyatı WhatsApp'tan sorduğunuzda mesai saatlerinde ortalama 15 dakikada yanıt veriyoruz."),
     ]
-    item_list = {"@type": "ItemList", "name": "Türkiye'de bulmakta zorlanılan veteriner ilaçları", "itemListElement": [
-        {"@type": "ListItem", "position": i + 1, "url": f"{SITE}/urun/{p['slug']}.html", "name": p["name"]} for i, p in enumerate(PRODUCTS)]}
+    item_list = product_item_list("Türkiye'de bulmakta zorlanılan veteriner ilaçları",
+                                  "turkiyede-bulunmayan-veteriner-ilaclari.html", ordered)
     summary = ("Librela, Palladia, Milteforan, Cytopoint ve Solensia gibi Türkiye'de bulmakta zorlanılan veteriner ilaçlarını "
                "Kıbrıs'tan temin edebilirsiniz. Avrupa İlaç'a WhatsApp'tan yazın, stok ve fiyatı öğrenin, ilacı Kıbrıs'a gelmeden ayırtın "
                "ve Gönyeli / Lefkoşa'daki Animare Veteriner Kliniği'nden teslim alın. Kargo ile gönderim yapılmaz.")
