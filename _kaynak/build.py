@@ -20,7 +20,8 @@ def brand_lockup(r, light=False):
     letters = "".join('<span class="w-1.5"></span>' if ch == " " else f"<span>{ch}</span>"
                       for ch in BRAND.upper())
     return (f'<span class="inline-flex flex-col gap-1 leading-none">'
-            f'<img src="{r}assets/img/{img}" alt="Animare" width="175" height="32" class="h-7 sm:h-8 w-auto">'
+            f'<picture class="block"><source srcset="{r}assets/img/{img[:-4]}.webp" type="image/webp">'
+            f'<img src="{r}assets/img/{img}" alt="Animare {BRAND}" width="175" height="32" class="h-7 sm:h-8 w-auto"></picture>'
             f'<span class="flex justify-between font-sans text-[10px] sm:text-[11px] font-semibold {color}" aria-hidden="true">{letters}</span>'
             f'</span>')
 GTM_ID = "GTM-N29FR2BD"     # Google Tag Manager kapsayıcısı (GA4 etiketi GTM panelinden bağlanır)
@@ -517,7 +518,7 @@ gtag("consent", "default", {{ad_storage: "denied", ad_user_data: "denied", ad_pe
 
 <header class="sticky top-0 z-40 border-b border-mint-200/70 bg-cream/90 backdrop-blur">
   <div class="mx-auto max-w-6xl px-4 h-16 flex items-center justify-between gap-4">
-    <a href="{r}index.html" class="flex items-center shrink-0" aria-label="{BRAND} ana sayfa">
+    <a href="{r}index.html" class="flex items-center shrink-0">
       {brand_lockup(r)}
     </a>
     <nav class="hidden lg:flex items-center gap-1 text-[15px]" aria-label="Ana menü">{nav_links}</nav>
@@ -1109,6 +1110,22 @@ def build_post(post):
          **({"citation": [{"@type": "CreativeWork", "name": n, "url": u} for n, u in post["sources"]]} if post.get("sources") else {})},
         faq_schema(post["faqs"]),
     ]
+    if post.get("compared"):
+        # Karşılaştırma yazıları: karşılaştırılan seçenekler ItemList olarak (yapay zeka motorları için).
+        # Katalogdaki ilaç ürün sayfasına bağlanır; katalogda olmayan ilaç/işlem yalnızca adıyla.
+        def compared_item(name, active, slug):
+            if active is None:
+                return {"@type": "MedicalProcedure", "name": name}
+            item = {"@type": "Drug", "name": name, "activeIngredient": active}
+            if slug:
+                item["url"] = f"{SITE}/urun/{slug}.html"
+            return item
+        schema.append({"@type": "ItemList", "@id": f"{SITE}/{url}#karsilastirma",
+                       "name": f"{post['title']}: karşılaştırılan seçenekler",
+                       "itemListOrder": "https://schema.org/ItemListUnordered",
+                       "numberOfItems": len(post["compared"]),
+                       "itemListElement": [{"@type": "ListItem", "position": i, "item": compared_item(*c)}
+                                           for i, c in enumerate(post["compared"], 1)]})
     if post["slug"] in REVIEWED:
         schema.append({"@type": "WebPage", "@id": f"{SITE}/{url}", "url": f"{SITE}/{url}", "lastReviewed": updated,
                        "reviewedBy": {"@type": "Person", "name": REVIEWER["name"], "jobTitle": REVIEWER["title"], "url": REVIEWER["url"]}})
@@ -1370,7 +1387,7 @@ body { font-feature-settings: "ss01"; }
 .chip.is-active { background: #1261d4; border-color: #1261d4; color: #fff; }
 .chip { gap: .4rem; }
 .chip-n { font-size: .75rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; background: #dfeaff; color: #1261d4; }
-.chip.is-active .chip-n { background: rgba(255,255,255,.2); color: #fff; }
+.chip.is-active .chip-n { background: #fff; color: #1261d4; }
 .filter-label { min-width: 4.5rem; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6b7280; }
 
 .spec { background: #fff; border: 1px solid #dfeaff; border-radius: .9rem; padding: .7rem .85rem; }

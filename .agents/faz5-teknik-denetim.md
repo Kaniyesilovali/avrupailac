@@ -73,3 +73,27 @@ Zorunlu alan eksikleri: {'Organization eksik: url': 17}   # manufacturer düğü
 | Product | ↪ Drug (fiyat yok; özellikler `additionalProperty`'de) |
 | Karşılaştırmalar için ItemList | ☐ 4 karşılaştırma yazısına eklenebilir — Faz 6 |
 | HowTo | n/a — Google HowTo zengin sonucunu kaldırdı; adımlar numaralı listede |
+
+## Performans ölçümü (Lighthouse 13.9.1, 2026-12-29)
+
+PageSpeed Insights API'nin anahtarsız kotası dolu olduğundan aynı motor (Lighthouse) yerelde, canlı siteye karşı çalıştırıldı. Mobil = Lighthouse varsayılan yavaş 4G + CPU kısıtı.
+
+| Sayfa | Mobil P / A / BP / SEO | Mobil LCP · CLS · TBT | Masaüstü P |
+|---|---|---|---|
+| Ana sayfa | 97–98* / 100 / 100 / 100 | 1,8–1,9 sn · 0 · 20–30 ms | 96 |
+| Türkiye'de bulunmayan (hub) | 94 / 100 / 100 / 100 | 2,1 sn · 0 · 20 ms | 92 |
+| Ürünler | 98 / 96 / 100 / 100 | 1,9 sn · 0,001 · 10 ms | 96 |
+| Ürün (Cyclavance) | 95 / 100 / 100 / 100 | 2,3 sn · 0 · 10 ms | 98 |
+| Yazı (köpeklerde leishmaniasis) | 97 / 100 / 100 / 100 | 1,9 sn · 0,053 · 10 ms | 99 |
+
+\* İlk koşu 65 verdi (TBT 2.580 ms, "atfedilemeyen" ana iş parçacığı süresi, robots.txt zaman aşımı) — Chrome'un soğuk başlangıcı; iki tekrar 97 ve 98. Gerçek sorun değil.
+
+Core Web Vitals eşikleri (LCP < 2,5 sn, CLS < 0,1) tüm şablonlarda geçiyor. Saha verisi (CrUX) henüz yok — trafik az.
+
+**Küçük bulgular (kritik değil):**
+- Renk kontrastı: `.chip-n` (beyaz metin, #4181dd zemin, 9 pt) 3,88:1 — 4,5:1 gerekir. Ürünler sayfası.
+- `label-content-name-mismatch` (10/10 sayfa): başlıktaki logo bağlantısı `aria-label="Avrupa İlaç ana sayfa"`, görünen metin "AVRUPA İLAÇ" — ekran okuyucu/ajan için küçük tutarsızlık.
+- `animare-logo.png` (24 KB) WebP/AVIF ile ~22 KB kazanç.
+- GTM 189 KB aktarım, kullanılmayan JS uyarısı — beklenen, ana iş parçacığına etkisi ~40 ms.
+
+**Rich Results Test:** hâlâ bekliyor (tarayıcı gerektiriyor, kullanıcı).

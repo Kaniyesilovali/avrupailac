@@ -139,6 +139,7 @@ YENI_POSTS = [
             ("EMA – Palladia, Avrupa Kamu Değerlendirme Raporu (EPAR)", "https://www.ema.europa.eu/en/medicines/veterinary/EPAR/palladia"),
         ],
         products=["palladia", "stelfonta"],
+        compared=[("Stelfonta", "tigilanol tiglat", "stelfonta"), ("Palladia", "toseranib fosfat", "palladia")],
     ),
 
     # ------------------------------------------------------------------ Cushing
@@ -319,6 +320,7 @@ YENI_POSTS = [
             ("AB Veteriner İlaç Veri Tabanı – Milteforan 20 mg/ml oral solüsyon", "https://medicines.health.europa.eu/veterinary/en/600000993036"),
         ],
         products=["milteforan"],
+        compared=[("Milteforan", "miltefosin", "milteforan"), ("Glucantime", "meglumin antimonyat", None), ("Allopurinol", "allopurinol", None), ("Domperidon", "domperidon", None)],
     ),
 
     # ------------------------------------------------------------------ Suprelorin mi cerrahi mi (4b)
@@ -373,6 +375,7 @@ YENI_POSTS = [
             ("EMA CVMP – Suprelorin 9,4 mg değerlendirme özeti", "https://www.ema.europa.eu/en/documents/smop/cvmp-post-authorisation-summary-positive-opinion-suprelorin-ii-0032-g_en.pdf"),
         ],
         products=["suprelorin"],
+        compared=[("Suprelorin", "deslorelin", "suprelorin"), ("Cerrahi kısırlaştırma", None, None)],
     ),
 
     # ------------------------------------------------------------------ Cytopoint mi Apoquel mi (4b)
@@ -428,6 +431,7 @@ YENI_POSTS = [
             ("VMD – Cyclavance 100 mg/ml ürün bilgisi (2024)", "https://www.vmd.defra.gov.uk/ProductInformationDatabase/files/SPC_Documents/SPC_2529786.PDF"),
         ],
         products=["cytopoint", "cyclavance"],
+        compared=[("Cytopoint", "lokivetmab", "cytopoint"), ("Apoquel", "oklasitinib", None)],
     ),
 
     # ------------------------------------------------------------------ Librela yan etkileri (paylaşılabilir)

@@ -2,7 +2,7 @@
 
 **Rota:** greenfield (site 2026-12-13'ten beri yayında)
 **Başlangıç:** 2026-12-11
-**Son güncelleme:** 2026-12-11 (9 yazı + ana sayfa)
+**Son güncelleme:** 2026-12-29 (bot erişimi yeniden kontrol edildi)
 **Mevcut faz:** 5 — Teknik SEO + yapılandırılmış veri (Cloudflare bot engeli bekliyor)
 **Öncelik:** dengeli
 
@@ -14,7 +14,7 @@
 | Site tipi | yerel e-ticaret kataloğu (fiyatsız, WhatsApp siparişi, klinikten teslim) |
 | Çok dilli | hayır (tr) |
 | Kapasite | Claude içerik + kod üretir, kullanıcı her fazda onaylar |
-| Yapay zeka bot erişimi | **Yerel `robots.txt` açık, canlıda ENGELLİ.** Cloudflare: GPTBot, ClaudeBot, PerplexityBot → 403; managed robots.txt eğitim botlarını `Disallow` ediyor. OAI-SearchBot 200. Kullanıcı Cloudflare panelinden düzeltecek. Yeniden kontrol 2026-12-13: değişmedi (GPTBot/ClaudeBot/PerplexityBot 403, managed robots.txt hâlâ var) |
+| Yapay zeka bot erişimi | **Yerel `robots.txt` açık, canlıda ENGELLİ.** Cloudflare: GPTBot, ClaudeBot, PerplexityBot → 403; managed robots.txt eğitim botlarını `Disallow` ediyor. OAI-SearchBot 200. Kullanıcı Cloudflare panelinden düzeltecek. Yeniden kontrol 2026-12-13: değişmedi. **Yeniden kontrol 2026-12-29: kısmi düzelme** — PerplexityBot 200 (açıldı), OAI-SearchBot 200, Googlebot 200; GPTBot ve ClaudeBot hâlâ 403. Cloudflare managed robots.txt hâlâ önde: GPTBot, ClaudeBot, Google-Extended, CCBot, Applebot-Extended için `Disallow: /` (bizim `Allow` satırlarımız altta kalıyor, çelişkili) |
 
 ## Faz Durumu
 
@@ -31,7 +31,7 @@
 | 4d | Ücretsiz araç | free-tools | ☐ / n/a | |
 | 5a | Teknik denetim | seo-audit | ⏸ | `.agents/faz5-teknik-denetim.md`; kod hataları kapandı, Cloudflare bot engeli açık (kullanıcı eylemi) |
 | 5b | Yapılandırılmış veri | schema | ▶ | 57 blok schema.org'a karşı geçerli; Rich Results Test yayın sonrası |
-| 6 | AEO + GEO | ai-seo | ☐ | |
+| 6 | AEO + GEO | ai-seo | ▶ | Adım 1 temel ölçüm (Claude araması) 2026-12-29: 0/20; ChatGPT/Perplexity/Google AI Modu sütunları kullanıcıda |
 | 7 | Site dışı otorite | directory-submissions, public-relations, community-marketing, social | ☐ | |
 | 8 | Ölçüm | analytics | ▶ | GTM-N29FR2BD 57 sayfada; Consent Mode v2 (varsayılan reddedildi) + çerez bandı; `whatsapp_click`, `phone_click` dataLayer olayları. GTM'de GA4 etiketleri kullanıcıda |
 | 9 | Dönüşüm | cro, popups, signup, emails, ab-testing | ☐ | |
@@ -41,7 +41,8 @@ Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam d
 
 ## Mevcut Faz
 
-**Faz 5 (2026-12-11):** Çıkış kriteri: kritik teknik hatalar kapalı + her şablonda geçerli JSON-LD + doğrulama çıktısı kayıtlı.
+**Faz 5 (2026-12-11, durum 2026-12-29):** 2026-12-13 sonrası eklenenler: Cyclavance ürünü + "nedir" rehberi (c7d9b31, 7f3402f), Animare logo/favicon/OG görseli, alt menüde tüm ürünler. Cyclavance rehberi ve güncellenen 5 rehber 2026-12-16 hekim onaylı (kullanıcı iletti, build.py notu); REVIEWED kümesinde.
+ Çıkış kriteri: kritik teknik hatalar kapalı + her şablonda geçerli JSON-LD + doğrulama çıktısı kayıtlı.
 - ✅ Yerel: kırık bağlantı 0, H1/canonical/lang/OG tam, 9 meta açıklama kısaltıldı, liste sayfalarında H2 eklendi.
 - ✅ Şema: Product→Drug/DietarySupplement (fiyatsız Product Google'da hata verirdi), PetStore→LocalBusiness+VeterinaryCare, hekim onayında `reviewedBy`. schema.org doğrulaması: 0 sözlük hatası.
 - ⏸ **Engel:** Cloudflare yapay zeka bot engeli (PerplexityBot dahil 403) — kullanıcı panelden kapatacak. Rich Results Test ve PageSpeed yayın sonrası.
@@ -75,7 +76,43 @@ Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam d
 
 ## GEO Temel Ölçümü (Faz 6 Adım 1)
 
-Henüz ölçülmedi.
+**2026-12-29 — Claude web araması (ABD dizini), 20 sorgu.** Site 16 gündür yayında.
+
+| # | Sorgu | Avrupa İlaç alıntılandı mı | Kim alıntılandı / ne döndü |
+|---|---|:-:|---|
+| 1 | Palladia var mı | ❌ | Alakasız (Palladium, oyunlar) — motor ilacı tanımıyor |
+| 2 | Palladia Türkiye'de neden yok | ❌ | Alakasız |
+| 3 | Palladia nereden alınır | ❌ | Alakasız; TİTCK "Pallada" göz damlası |
+| 4 | Milteforan nereden alınır | ❌ | AB veteriner ilaç DB, vivapets (PT), apotea (SE) |
+| 5 | Milteforan Türkiye'de var mı | ❌ | AB veteriner ilaç DB (Kıbrıs'ta ruhsatlı) |
+| 6 | Leishmania ilacı nasıl temin edilir | ❌ | CDC, WHO, MSD (insan leishmaniasis) |
+| 7 | Librela Türkiye'de var mı | ❌ | AB DB, drugs.com, Zoetis |
+| 8 | Librela Kıbrıs | ❌ | AB DB (Kıbrıs'ta ruhsatlı), UK eczaneleri |
+| 9 | Librela yan etkileri | ❌ | FDA, UK VMD, PMC, Zoetis, GoodRx, Wikipedia |
+| 10 | Cytopoint Türkiye'de ruhsatlı mı | ❌ | AB DB, EMA, dvm360 |
+| 11 | Cytopoint KKTC | ❌ | EMA EPAR, Wikipedia, UK VMD |
+| 12 | Solensia kedi nereden bulunur | ❌ | AB DB, UK eczaneleri, Covetrus |
+| 13 | Immiticide nereden alınır | ❌ | grovet, Boehringer, ABD/IT eczaneleri |
+| 14 | Vetoryl nereden alınır | ❌ | ABD eczaneleri (1800petmeds, Petco), PT eczanesi |
+| 15 | Suprelorin Türkiye | ❌ | AB DB, ACC-D, Wikipedia |
+| 16 | Stelfonta nedir | ❌ | Alakasız (yazı tipleri) — motor ilacı tanımıyor |
+| 17 | Kıbrıs'ta veteriner ilaçları nereden alınır | ❌ | EMA, businessincyprus.gov.cy, Cyprus Today (2018) |
+| 18 | Türkiye'de bulunmayan veteriner ilaçları | ❌ | Tarım ve Orman Bakanlığı, FAOLEX, DergiPark |
+| 19 | Köpek leishmania tedavisi Kıbrıs | ❌ | Türkiye Parazitoloji Derg., vetrehberi.com, Ankara Üni. tezi |
+| 20 | Kedi osteoartrit iğnesi | ❌ | ACVS, FDA, VCA, PetMD, OMÜ, Milliyet |
+
+**Sonuç: 0/20.** Site bu arama dizininde hiç yok (`avrupailac.animare.vet` ve marka sorgusu sonuç vermedi) — sorun içerik değil, dizine eklenme.
+
+**Gözlemler:**
+- Baskın kaynak: AB Veteriner İlaç Veri Tabanı (medicines.health.europa.eu) — 11/20 sorguda. Bizim yazılar zaten buna atıf veriyor; doğru kaynak seçimi.
+- Türkçe "nereden alınır / Türkiye'de var mı" sorgularında Türkçe kaynak neredeyse yok; motorlar "veterinerinize danışın" diye bitiriyor. Boşluk açık, rakip yok.
+- Palladia ve Stelfonta'yı motor tanımıyor (tamamen alakasız sonuç) → en kolay kazanılacak sorgular.
+- Tek Türkçe rakip izi: vetrehberi.com (leishmania), Milliyet (eklem). Rakip profillerindeki siteler hiç çıkmadı.
+- Kısıt: araç ABD dizini kullanıyor; Türkiye'den yapılan aramada sonuçlar farklı olabilir.
+
+**Kullanıcının doldurması gereken (ChatGPT · Perplexity · Google AI Modu):** aynı 20 sorgu, sıfır oturum/gizli pencere. Her hücreye: ✅ alıntılandı / ⚪ adı geçti / ❌ yok + alıntılanan ilk kaynak. Tablo: `.agents/research/geo-temel-olcum-2026-12.md`
+
+**Tekrar ölçüm:** 2027-01-29 (aylık).
 
 ## Kararlar
 
@@ -104,8 +141,12 @@ Henüz ölçülmedi.
 - [ ] **Cloudflare:** AI Crawl Control'de PerplexityBot/ClaudeBot/GPTBot'a izin ver; managed robots.txt'i kapat (avrupailac + animare.vet) — Faz 5, kullanıcı
 - [x] Search Console: URL ön eki mülkü, HTML dosyasıyla doğrulandı (`google6cf53fcfb238a7dc.html` silinmemeli), sitemap gönderildi (2026-12-13)
 - [ ] Search Console ↔ GA4 bağlantısı — Faz 8, kullanıcı
-- [ ] Rich Results Test + PageSpeed çıktısını `.agents/faz5-teknik-denetim.md`'ye ekle — Faz 5
-- [ ] 4 karşılaştırma yazısına ItemList şeması — Faz 6
+- [x] PageSpeed (Lighthouse yerel) — 2026-12-29, tüm şablonlar mobil ≥94, CWV geçiyor
+- [ ] Rich Results Test (ana sayfa, ürün, yazı, SSS) — Faz 5, kullanıcı
+- [ ] Search Console → Sayfalar: kaç sayfa dizinde? Dizine eklenmeyenler için URL denetimi + dizine ekleme isteği (ana sayfa, hub, 5 öncelikli yazı) — Faz 5, kullanıcı
+- [ ] Bing Webmaster Tools'a site + sitemap ekle (ChatGPT arama ve Copilot Bing dizinini kullanır; Search Console'dan içe aktarılabilir) — Faz 5
+- [x] Küçük erişilebilirlik: `.chip-n` aktif rozet beyaz zemin/mavi yazı; logo bağlantısında aria-label kaldırıldı, alt="Animare Avrupa İlaç"; logo WebP (`<picture>`, 24→15 KB) — 2026-12-29, yerel Lighthouse erişilebilirlik 100, yayında değil
+- [x] 4 karşılaştırma yazısına ItemList şeması (`compared` alanı → `#karsilastirma`; katalogdaki ilaç ürün sayfasına bağlı, Apoquel/Glucantime/cerrahi yalnızca adla) — 2026-12-29, yayında değil
 
 - [ ] Türkiye'den gelenler için "Kıbrıs'a gelmeden ayırtın / depodan temin" akışı sitede anlatılmalı — Faz 4
 - [x] Blog yazılarında hekim onayı (Person şeması + animare.vet profil bağlantısı) ve "Son güncelleme" tarihi — 2026-12-11

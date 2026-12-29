@@ -63,7 +63,7 @@ body { font-feature-settings: "ss01"; }
 .chip.is-active { background: #1261d4; border-color: #1261d4; color: #fff; }
 .chip { gap: .4rem; }
 .chip-n { font-size: .75rem; font-weight: 700; padding: .05rem .45rem; border-radius: 999px; background: #dfeaff; color: #1261d4; }
-.chip.is-active .chip-n { background: rgba(255,255,255,.2); color: #fff; }
+.chip.is-active .chip-n { background: #fff; color: #1261d4; }
 .filter-label { min-width: 4.5rem; font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: #6b7280; }
 
 .spec { background: #fff; border: 1px solid #dfeaff; border-radius: .9rem; padding: .7rem .85rem; }
