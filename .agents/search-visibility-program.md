@@ -63,6 +63,8 @@ Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam d
 
 **Sonraki adım:** Hekim gözden geçirmesi → `REVIEWED` kümesine ekleme (Faz 4'ü kapatır). Ardından Faz 5 (teknik denetim + şema).
 
+**Faz 6 Adım 2–3 denetimi (2026-12-29):** 33 yazı: "Kısaca" 40–60 kelime ✅ (33/33), sorgu kalıbında H2 çoğunlukta ✅, tarih + hekim satırı ✅. Zayıf: 17 "nedir" rehberinde tablo 0 ve kaynak 1–2 (Princeton: kaynak +%40, istatistik +%37). 17 ürün sayfası: Kısaca kutusu yok, görünür tarih yok, kaynak yok, H2'lerin 2/9'u soru kalıbında — Search Console tıklamaları ürün sorgularından ("palladia 10 mg", "milteforan 90 ml fiyat", "immiticide fiyat"). "fiyat" sorgularına sayfalarda doğrudan yanıt yok. Ayrıntı: scratchpad denetim çıktısı (kalıcı değil); öneri sırası: (1) ürün sayfaları şablonu — ✅ 2026-12-29 yerelde: "Kısaca" kutusu 41–59 kelime (17/17), görünür "Son güncelleme" + WebPage `dateModified`, rehberden resmi kaynaklar (1–3) + `citation`, H2'ler soru kalıbında; 59 blok geçerli, (2) "fiyat" SSS — zaten vardı (product_faqs), (3) rehberlere "bir bakışta" tablo + AB veteriner ilaç DB kaynağı (hekim onaylı metne ekleme → yeniden onay gerekebilir).
+
 ## Taşınanlar
 
 **Dağıtım hedefleri** (Faz 1a → Faz 7)
@@ -130,6 +132,7 @@ Durum: ☐ bekliyor · ▶ sürüyor · ✅ tamam · ⏸ engelli · n/a kapsam d
 - 2026-12-11 — Analitik GA4 yerine GTM kapsayıcısıyla kuruldu (kullanıcı GTM kimliği verdi). Consent Mode v2 varsayılan reddedildi + çerez bandı: Türkiye'den gelen ziyaretçiler için KVKK güvenli varsayılan.
 - 2026-12-29 — **Drug → Substance (önceki kararı düzeltir).** Zengin Sonuçlar Testi Drug düğümlerini "Ürün snippet'i" olarak doğrulayıp kritik hata verdi ("offers, review veya aggregateRating belirtilmelidir"): schema.org'da Drug ve DietarySupplement Product alt tipi. Fiyat/yorum yayınlanmadığı için Product dışı Substance seçildi; activeIngredient korundu, form/ambalaj/tür/üretici/kategori `disambiguatingDescription`'a taşındı. Yerel doğrulama: 59 blok, Product alt tipi düğüm 0, sözlük hatası 0.
 - 2026-12-11 — (geçersiz, yukarıya bkz.) Ürün şeması Drug oldu: fiyat yayınlanmadığı için Product zengin sonucu zaten mümkün değildi; Drug, Search Console hatası üretmez ve etken madde/form bilgisini yapay zekaya taşır.
+- 2026-12-29 — ChatGPT/Perplexity/Google AI Modu elle ölçüm tablosu atlandı (kullanıcı kararı); temel ölçüm yalnızca Claude sütunu + Search Console sorguları. Risk: bu platformlarda sonradan etki kanıtlanamaz.
 - 2026-12-29 — Cloudflare adımı da ertelendi (GPTBot, managed robots.txt, e-posta gizleme değişmedi; kullanıcı kararı). GPTBot ve ClaudeBot 403 sürüyor; Faz 6 gate'i (bot erişimi) açık kalarak devam ediliyor.
 - 2026-12-29 — Bing Webmaster Tools ve ClaudeBot erişimi ertelendi (kullanıcı kararı). Cloudflare adımında yalnızca GPTBot açılacak + managed robots.txt kapatılacak. Risk: Claude ve (Bingbot 406 sürdükçe) Bing/ChatGPT arama/Copilot siteyi tarayamayabilir; Perplexity, OAI-SearchBot ve Google açık.
 - 2026-12-11 — Apoquel ve Glucantime katalogda yok; karşılaştırma yazılarında bu açıkça yazıldı, rakip ilacın avantajları da belirtildi (4b dürüstlük kuralı).

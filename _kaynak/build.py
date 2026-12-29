@@ -309,6 +309,27 @@ def availability_answer(p):
             f"Kargo ile gönderim yapılmaz.")
 
 
+# Ürün sayfası şablonunun son içerik değişikliği (görünür "Son güncelleme" + şemada dateModified).
+# Ürün metni veya şablon değişince güncelleyin.
+PRODUCT_UPDATED = "2026-12-29"
+
+
+def product_summary(p):
+    """Ürün sayfası 'Kısaca' kutusu (AEO, hedef 40–60 kelime): ne olduğu + etken madde + nasıl temin edilir.
+    Yalnızca ürün verisindeki bilgiler kullanılır; ruhsat iddiası yapılmaz."""
+    active = p["active"].split("(")[0].strip()
+    text = (f"{p['name']} nedir: {p['short']} Etken maddesi {active[0].lower() + active[1:]}, formu {p['form'].lower()}, "
+            f"hedef tür: {p['species'].lower()}. Türkiye'de bulmakta zorlanılan {p['name']} için stok ve fiyatı WhatsApp'tan "
+            f"sorabilir, Kıbrıs'a gelmeden ayırtıp Lefkoşa'daki Animare Veteriner Kliniği'nden teslim alabilirsiniz")
+    shipping = "; kargo ile gönderim yapılmaz."
+    return text + shipping if len((text + shipping).split()) <= 60 else text + "."
+
+
+def product_guide(p):
+    """Ürünün '... nedir' rehberi (hekim onaylı, resmi kaynaklı); yoksa None."""
+    return next((x for x in POSTS if x["slug"].endswith("-nedir") and p["slug"] in x["products"]), None)
+
+
 def product_faqs(p):
     return [(f"{p['name']} Türkiye'de var mı, nereden bulunur?", availability_answer(p)),
             ("Kıbrıs'a gelmeden önce ayırtabilir miyim?", f"Evet. Geliş tarihinizi ve ihtiyacınız olan kutu sayısını WhatsApp'tan yazın; {p['name']} stoktaysa sizin için ayırırız, stokta değilse temin süresini bildiririz. Ürünü klinikte teslim alıp ödemeyi orada yapabilirsiniz."),
@@ -950,6 +971,12 @@ def build_product(p):
         '<label class="block text-sm font-medium text-ink-700">Seçenek<select data-variant class="mt-1.5 block w-full rounded-xl border border-mint-200 bg-white px-3 py-2.5 text-ink-900">'
         + "".join(f'<option value="{esc(v["order"])}">{esc(v["label"])}</option>' for v in p["variants"]) + "</select></label>")
     faqs = product_faqs(p)
+    guide = product_guide(p)
+    sources = guide["sources"] if guide and guide.get("sources") else []
+    sources_html = ("" if not sources else
+        '<h2>Kaynaklar</h2><ol class="text-sm">' +
+        "".join(f'<li><a href="{u}" rel="noopener" target="_blank">{esc(n)}</a></li>' for n, u in sources) + "</ol>" +
+        (f'<p class="text-sm">Ayrıntılı bilgi: <a href="{r}blog/{guide["slug"]}.html">{guide["title"]}</a></p>' if guide else ""))
     related = ([x for x in PRODUCTS if x["cat"] == p["cat"] and x["slug"] != p["slug"]] +
                [x for x in PRODUCTS if x["cat"] != p["cat"]])[:3]
     schema = [
@@ -960,6 +987,9 @@ def build_product(p):
          "disambiguatingDescription": " · ".join(x for x in (
              f"Kategori: {p['cat']}", f"Form: {p['form']}", f"Ambalaj: {p['size']}", f"Hedef tür: {p['species']}",
              f"Üretici: {p['maker']}" if p["maker"] else "") if x)},
+        {"@type": "WebPage", "@id": f"{SITE}/{url}", "url": f"{SITE}/{url}", "name": product_label(p),
+         "inLanguage": "tr-TR", "dateModified": PRODUCT_UPDATED, "mainEntity": {"@id": f"{SITE}/{url}#product"},
+         **({"citation": [{"@type": "CreativeWork", "name": n, "url": u} for n, u in sources]} if sources else {})},
         faq_schema(faqs),
     ]
     benefits = "".join(f'<li class="flex gap-2.5">{icon("check", "w-5 h-5 text-forest-500 shrink-0 mt-0.5")}<span>{b}</span></li>' for b in p["uses"])
@@ -976,6 +1006,7 @@ def build_product(p):
     <p class="eyebrow">{p['cat']} · {p['form']}</p>
     <h1 class="mt-2 font-display text-4xl sm:text-5xl text-forest-900 leading-tight">{p['name']}</h1>
     <p class="mt-4 text-lg text-ink-700 leading-relaxed">{p['short']}</p>
+    <p class="mt-3 text-sm text-ink-500">{BRAND} · Son güncelleme: <time datetime="{PRODUCT_UPDATED}">{trdate(PRODUCT_UPDATED)}</time></p>
     <dl class="mt-6 grid grid-cols-2 gap-3 text-sm">
       <div class="spec col-span-2"><dt>Etken madde</dt><dd>{p['active']}</dd></div>
       <div class="spec"><dt>Form</dt><dd>{p['form']}</dd></div>
@@ -1001,20 +1032,22 @@ def build_product(p):
 
 <section class="mx-auto max-w-6xl px-4 mt-16 grid lg:grid-cols-[2fr_1fr] gap-10">
   <div class="prose-site">
+    <div class="answer-box"><p class="answer-label">Kısaca</p><p>{product_summary(p)}</p></div>
     <h2>{p['name']} nedir?</h2>
     {desc}
     <h2>{p['name']} Türkiye'de var mı, nereden bulunur?</h2>
     <p>{availability_answer(p)}</p>
     <p>Türkiye'den gelecekseniz geliş tarihinizi ve ihtiyacınız olan kutu sayısını önceden yazmanız yeterli. Tedavi boyunca birden fazla kutu gerekiyorsa tek seferde ayırabiliriz. Türkiye'de bulmakta zorlanılan diğer ilaçlar için <a href="{r}turkiyede-bulunmayan-veteriner-ilaclari.html">Türkiye'de bulunmayan veteriner ilaçları</a> sayfamıza bakabilirsiniz.</p>
-    <h2>Kullanım alanları</h2>
+    <h2>{p['name']} ne için kullanılır?</h2>
     <ul class="!list-none !pl-0 space-y-2.5">{benefits}</ul>
-    <h2>Etken madde</h2>
+    <h2>{p['name']} etken maddesi nedir?</h2>
     <p>{p['active']}</p>
-    <h2>Kullanım</h2>
+    <h2>{p['name']} nasıl kullanılır?</h2>
     <p>Doz, uygulama yolu ve tedavi süresi hayvanın türüne, vücut ağırlığına ve klinik durumuna göre belirlenir. Ürünle birlikte gelen prospektüsü okuyunuz ve veteriner hekiminizin önerisine göre kullanınız.</p>
     <div class="note"><strong>Uyarılar:</strong> Yalnızca hayvanlarda kullanım içindir. Çocukların ulaşamayacağı yerde, ambalaj üzerinde belirtilen saklama koşullarında muhafaza ediniz. Son kullanma tarihi geçmiş ürünleri kullanmayınız.</div>
     <h2>Sık sorulan sorular</h2>
     <div class="grid gap-4 not-prose">{faq_block(faqs)}</div>
+    {sources_html}
   </div>
   <aside class="space-y-6">
     <div class="rounded-2xl bg-mint-100 p-6">
